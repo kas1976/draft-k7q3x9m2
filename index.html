@@ -90,7 +90,13 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
   .lang,header.top nav{display:none}
   body{background:#fff;font-size:12.5pt}
   h2{break-after:avoid;margin-top:36px}
-  .shot,.opt,table,.bench figure,ol.find li{break-inside:avoid}
+  header.top{display:none}
+  h1{margin-top:0}
+  h3{break-after:avoid}
+  .shot,.shot.phone{display:block}
+  .shot .frame{max-width:66%;margin-bottom:14px;break-inside:avoid}
+  .shot.phone .frame{max-width:42%}
+  .opt,table,.bench figure,ol.find li{break-inside:avoid}
   .frame{box-shadow:none}
 }
 </style>
