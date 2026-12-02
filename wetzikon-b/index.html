@@ -389,7 +389,7 @@ footer a{color:#fff}
       <ul class="facts">
         <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span><b>Chirurgie &amp; Anästhesie</b>Zwei Hausärzte mit Facharzttitel: Chirurgie FMH und Anästhesiologie FMH.</span></li>
         <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span><b>Röntgen im Haus</b>Digitale Röntgenuntersuchungen direkt in der Praxis.</span></li>
-        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span><b>Gut erreichbar</b>Bus 852 und 853, kostenlose Parkplätze inklusive Rollstuhlplatz.</span></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span><b>Gut erreichbar</b>Bus 852 ab Bahnhof Wetzikon, kostenlose Parkplätze inklusive Rollstuhlplatz.</span></li>
       </ul>
     </div>
   </div>
@@ -520,24 +520,12 @@ footer a{color:#fff}
       <div class="box">
         <h3>Mit Bus oder Auto</h3>
         <ul>
-          <li><strong>Bus 852</strong> via Robenhausen</li>
-          <li><strong>Bus 853</strong> via Bahnhofstrasse</li>
+          <li><strong>Bus 852</strong> ab Bahnhof Wetzikon, Haltestellen Robenhausen und Buchgrindel</li>
           <li><strong>Parkplätze kostenlos</strong>, inklusive Rollstuhlplatz, beschriftet mit «Besucher Arzt»</li>
         </ul>
       </div>
       <div class="box mapbox" id="mapbox">
-        <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="800" height="300" fill="#e9e2d4"/>
-          <path d="M-20 210 C160 190 300 240 470 200 S720 150 830 170" fill="none" stroke="#fff" stroke-width="22"/>
-          <path d="M260 -20 C280 80 330 150 400 205 S470 290 480 330" fill="none" stroke="#fff" stroke-width="14"/>
-          <path d="M560 -20 C540 60 600 120 590 180" fill="none" stroke="#fff" stroke-width="10"/>
-          <path d="M-20 80 C120 60 200 100 300 70" fill="none" stroke="#fff" stroke-width="10"/>
-        </svg>
-        <div class="mapcta">
-          <strong>Buchgrindelstrasse 12, 8620 Wetzikon</strong>
-          <button type="button" class="btn btn-deep" id="mapload">Karte laden (Google Maps)</button>
-          <small>Erst beim Klick werden Daten an Google übertragen.</small>
-        </div>
+        <iframe src="https://www.google.com/maps?q=Buchgrindelstrasse+12,+8620+Wetzikon&output=embed" title="Karte: Buchgrindelstrasse 12, 8620 Wetzikon" loading="lazy" referrerpolicy="no-referrer"></iframe>
       </div>
       <p class="revlink"><a href="https://www.google.com/maps/search/?api=1&query=Praxen+Buchgrindel+Buchgrindelstrasse+12+8620+Wetzikon" rel="noopener noreferrer">Bewertungen auf Google ansehen</a></p>
       <div class="box sister">
@@ -554,7 +542,7 @@ footer a{color:#fff}
     <span>© Praxen Buchgrindel, Wetzikon</span>
     <a href="#" title="folgt">Impressum</a>
     <a href="#" title="folgt">Datenschutz</a>
-    <span>Diese Website setzt keine Tracking-Cookies.</span>
+    <span>Diese Website setzt selbst keine Cookies. Die Karte stammt von Google Maps.</span>
     <span class="draft-tag">Entwurf</span>
   </div>
 </footer>
@@ -653,7 +641,7 @@ var MAP_ADDRESS = "Buchgrindelstrasse 12, 8620 Wetzikon";
   });
 
   /* Karte: Google wird erst nach dem Klick geladen */
-  $("mapload").addEventListener("click",function(){
+  ($("mapload")||document.createElement("b")).addEventListener("click",function(){
     var fr=document.createElement("iframe");
     fr.title="Karte: "+MAP_ADDRESS;fr.referrerPolicy="no-referrer";
     fr.src="https://www.google.com/maps?q="+encodeURIComponent(MAP_ADDRESS)+"&output=embed";

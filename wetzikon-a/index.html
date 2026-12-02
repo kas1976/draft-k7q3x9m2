@@ -191,7 +191,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--alarm);b
 .map .load small{font-family:var(--display);font-size:.84rem;color:#3F5957;line-height:1.3;flex:1 1 12em}
 .mapcap{font-family:var(--display);font-size:.84rem;color:#B9D2CA;margin:10px 0 0}
 .sister{border-top:1px solid rgba(234,242,238,.22);padding:34px 0 72px}
-.sister .place{max-width:34em}
+.sister .place{max-width:none}
 .place{display:grid;grid-template-columns:34px 1fr;gap:14px}
 .place svg{width:34px;height:34px}
 .place h3{font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:8px}
@@ -526,8 +526,7 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
           <p>Buchgrindelstrasse 12<br>8620 Wetzikon<br><a class="num" href="tel:+41434880355">043 488 03 55</a> · <a href="mailto:info@praxen-buchgrindel.ch">info@praxen-buchgrindel.ch</a></p>
           <p class="mailnote">Aus Datenschutzgründen geben wir per E-Mail keine medizinischen Auskünfte. Bitte rufen Sie uns an.</p>
           <ul class="reach" aria-label="Anfahrt">
-            <li><b>Bus 852</b><span>via Robenhausen</span></li>
-            <li><b>Bus 853</b><span>via Bahnhofstrasse</span></li>
+            <li><b>Bus 852</b><span>ab Bahnhof Wetzikon, Haltestellen Robenhausen und Buchgrindel</span></li>
             <li><b>Parkieren</b><span>Kostenlose Parkplätze inklusive Rollstuhlplatz, beschriftet «Besucher Arzt».</span></li>
           </ul>
           <div class="links">
@@ -538,29 +537,9 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
       </div>
       <div>
         <div class="map" id="map">
-          <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gezeichnete Lageskizze: Buchgrindelstrasse 12 in Wetzikon. Nicht massstäblich.">
-            <rect width="480" height="360" fill="#DCE6D6"/>
-            <path fill="#C6C883" d="M0,0H210L120,150L0,118Z"/>
-            <path fill="#A8B974" d="M300,0H480V96L352,128Z"/>
-            <path fill="#C9D8C2" d="M0,214L150,236L96,360H0Z"/>
-            <path fill="#A8B974" d="M330,232L480,196V360H286Z"/>
-            <path d="M-10,150C120,196 250,150 490,120" fill="none" stroke="#F8FAF7" stroke-width="26"/>
-            <path d="M250,-10C236,90 262,220 236,370" fill="none" stroke="#F8FAF7" stroke-width="15"/>
-            <path d="M-10,150C120,196 250,150 490,120" fill="none" stroke="#9FB3AE" stroke-width="1.2" stroke-dasharray="9 9"/>
-            <g fill="#4E857B"><path d="M70,96Q61,74 70,52Q79,74 70,96Z"/><path d="M92,104Q84,86 92,66Q100,86 92,104Z"/><path d="M398,206Q389,184 398,160Q407,184 398,206Z"/><path d="M420,200Q413,184 420,166Q427,184 420,200Z"/><path d="M168,300Q159,278 168,254Q177,278 168,300Z"/></g>
-            <g fill="#F5F0E3"><path d="M150,112v-16h22v16z"/><path d="M196,108v-14h18v14z"/><path d="M300,86v-15h20v15z"/><path d="M356,184v-15h22v15z"/><path d="M188,214v-15h20v15z"/></g>
-            <g fill="#7A3F26"><path d="M148,96l13,-9l13,9z"/><path d="M194,94l11,-8l11,8z"/><path d="M298,71l12,-8l12,8z"/><path d="M354,169l13,-9l13,9z"/><path d="M186,199l12,-8l12,8z"/></g>
-            <text x="44" y="165" font-family="Jost,system-ui,sans-serif" font-size="13" font-weight="500" fill="#3F5957" letter-spacing="1.5" transform="rotate(14 44 165)">BUCHGRINDELSTRASSE</text>
-            <path fill="#F5F0E3" d="M286,128v-26h44v26z"/><path fill="#7A3F26" d="M282,102l26,-17l26,17z"/><rect x="294" y="109" width="8" height="9" fill="#FFD46B"/><rect x="314" y="109" width="8" height="9" fill="#FFD46B"/>
-            <path fill="#B85C22" d="M308,74C290,52 284,40 284,28a24,24 0 0 1 48,0C332,40 326,52 308,74Z"/><circle cx="308" cy="28" r="15" fill="#F8FAF7"/>
-            <text x="308" y="34" text-anchor="middle" font-family="Jost,system-ui,sans-serif" font-size="16" font-weight="600" fill="#0F2A2A">12</text>
-          </svg>
-          <div class="load">
-            <button type="button" id="mapBtn">Karte laden (Google Maps)</button>
-            <small>Erst beim Klick werden Daten an Google übertragen.</small>
-          </div>
+          <iframe src="https://www.google.com/maps?q=Buchgrindelstrasse+12,+8620+Wetzikon&output=embed" title="Google Maps: Buchgrindelstrasse 12, 8620 Wetzikon" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
-        <p class="mapcap" id="mapCap">Lageskizze, nicht massstäblich.</p>
+        <p class="mapcap" id="mapCap">Karte von Google Maps.</p>
       </div>
     </div>
     <div class="sister">
@@ -582,7 +561,7 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
     <span>© Praxen Buchgrindel, Wetzikon</span>
     <a href="#" title="folgt">Impressum</a>
     <a href="#" title="folgt">Datenschutz</a>
-    <span>Diese Website setzt keine Tracking-Cookies.</span>
+    <span>Diese Website setzt selbst keine Cookies. Die Karte stammt von Google Maps.</span>
     <span class="draft">Entwurf</span>
   </div>
 </footer>
@@ -911,7 +890,7 @@ document.getElementById("rxForm").addEventListener("submit",function(e){
 document.getElementById("rxForm").addEventListener("input",function(e){ if(e.target.value.trim()) e.target.removeAttribute("aria-invalid"); });
 
 /* ================= map: nothing from Google until asked ================= */
-document.getElementById("mapBtn").addEventListener("click",function(){
+ (document.getElementById("mapBtn")||document.createElement("b")).addEventListener("click",function(){
   var box=document.getElementById("map"), f=document.createElement("iframe");
   f.src="https://www.google.com/maps?q=Buchgrindelstrasse+12,+8620+Wetzikon&output=embed";
   f.title="Google Maps: Buchgrindelstrasse 12, 8620 Wetzikon"; f.loading="lazy"; f.referrerPolicy="no-referrer"; f.tabIndex=0;
