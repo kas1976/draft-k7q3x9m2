@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausarztpraxis in Wetzikon – Praxen Buchgrindel, Dr. Antonescu und Dr. Lazar</title>
+<meta name="description" content="Praxen Buchgrindel, Ihre Hausarztpraxis in Wetzikon: Dr. Stefan Antonescu und Dr. Patricia Lazar. Labor, EKG, Ultraschall, digitales Röntgen, Impfungen und Hausbesuche. Termine telefonisch unter 043 488 03 55.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:"Jost";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/jost-latin.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/newsreader-latin.woff2) format("woff2")}
+:root{
+  --paper:#EEF3F0; --paper2:#F8FAF7; --mist:#D6E6E4;
+  --ink:#0F2A2A; --ink2:#3F5957; --line:#C3D2CE;
+  --pine:#1F4D43; --teal:#4E857B; --lake:#9CC7CF;
+  --copper:#B85C22; --copper2:#E09A45; --alarm:#B8321F;
+  /* scene (overwritten by JS per time of day) */
+  --sky:#BCD8DD; --sky2:#CFE3E2; --sky3:#E2EEE6; --orb:#F6D36B;
+  --alps:#A9C6CC; --snow:#E9F1EE; --bachtel:#7FA8A4; --mid:#4E857B;
+  --water:#9CC7CF; --glint:#E3F0EC; --field:#A8B974; --field2:#C6C883; --field3:#8FA866;
+  --near:#1F4D43; --fore:#102E2A; --trunk:#0E2925; --trunkhi:#5F7F79;
+  --leaf1:#C46A2B; --leaf2:#E09A45; --leaf3:#8E4A22;
+  --house:#F5F0E3; --roof:#7A3F26; --win:#3B4B49; --vwin:transparent;
+  --cloud:#EDF4F0; --stars:0; --beacon:transparent;
+  --hero-ink:#0F2A2A; --hero-ink2:#2F4B4A; --label:#0F2A2A;
+  --display:"Jost",system-ui,sans-serif; --text:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1.125rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px;border-radius:2px;box-shadow:0 0 0 3px #fff}
+.way :focus-visible,footer :focus-visible,.bar :focus-visible,.demo :focus-visible{outline-color:var(--copper2);box-shadow:none}
+::selection{background:#E9B46E;color:#0F2A2A}
+input,textarea{caret-color:var(--copper)}
+::placeholder{color:#5F7572;opacity:1}
+h1,h2,h3{text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.018em;line-height:1.04;margin:0}
+h2{font-size:clamp(2rem,3.6vw,3rem)}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
+
+/* ---------- notice (holiday / absence), filled from NOTICE in the script ---------- */
+.notice{background:#143A33;color:#EAF2EE;font-family:var(--display);font-size:.96rem;line-height:1.35}
+.notice[hidden]{display:none}
+.notice .wrap{display:flex;align-items:baseline;gap:12px;padding-top:11px;padding-bottom:11px}
+.notice p{margin:0}
+.notice .tag{flex:none;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid #6F958B;border-radius:999px;padding:1px 9px;color:#C4D8D1}
+.notice .tag:empty{display:none}
+.notice a{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.notice :focus-visible{outline-color:var(--copper2);box-shadow:none}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;margin-bottom:-72px;z-index:40;color:var(--hero-ink);transition:background .3s,color .3s,box-shadow .3s}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:.01em}
+.brand svg{width:22px;height:22px;flex:none}
+.top nav{margin-left:14px;display:flex;gap:4px;font-family:var(--display);font-size:.98rem}
+.top nav a{text-decoration:none;padding:12px 11px;border-bottom:0;background:linear-gradient(currentColor,currentColor) no-repeat 11px calc(100% - 9px)/0 1px}
+.top nav a:hover,.top nav a:focus-visible{background-size:calc(100% - 22px) 1px}
+.top .tel{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;text-decoration:none;background:var(--paper2);color:#0F2A2A;border:1.5px solid var(--paper2);border-radius:999px;padding:10px 18px;font-size:.98rem;margin-left:auto;white-space:nowrap}
+.top.scrolled{background:rgba(238,243,240,.96);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top.scrolled .tel{background:var(--pine);border-color:var(--pine);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:max(640px,min(calc(100svh - 56px - var(--nh,0px)),62vw));background:var(--sky);color:var(--hero-ink);overflow:hidden;transition:background 1.2s}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene *{transition:fill 1.2s,stroke 1.2s,opacity 1.2s}
+.scene.tall .b0,.scene.tall .b2{display:none}
+/* text sits in the sky; the phone plate stands on the dark foreground so the drawing stays free */
+.hero .wrap{padding-top:108px}
+.hero h1,.hero .sub{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.6rem,min(5.2vw,8.4vh),4.3rem);max-width:10.5em;font-weight:500}
+.hero h1 em{font-style:normal;display:block}
+.hero .sub{max-width:33em;margin:18px 0 0;color:var(--hero-ink);font-size:1.16rem;line-height:1.5}
+.call{position:absolute;z-index:2;left:max(32px,calc(50% - 558px));bottom:28px;display:inline-flex;flex-wrap:wrap;align-items:flex-end;gap:12px 34px;max-width:100%;background:var(--paper2);color:#0F2A2A;padding:16px 24px 16px;border-radius:4px;box-shadow:0 1px 0 rgba(15,42,42,.08),0 20px 40px -26px rgba(8,30,28,.6)}
+.call small{display:block;font-family:var(--display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#3F5957;margin-bottom:2px}
+.call .big{font-family:var(--display);font-weight:600;font-size:clamp(2rem,3.4vw,2.7rem);line-height:1;text-decoration:none;font-variant-numeric:tabular-nums;border-bottom:2px solid currentColor;padding-bottom:4px;display:inline-block}
+.status{font-family:var(--display);font-size:1.02rem;display:flex;align-items:flex-start;gap:9px;padding-bottom:6px;max-width:20em;line-height:1.35}
+.dot{width:11px;height:11px;border-radius:50%;background:#7C8C89;flex:none;margin-top:.42em}
+.is-open .dot{background:#2E8B57;box-shadow:0 0 0 4px rgba(46,139,87,.22)}
+.status b{font-weight:600}
+.status{margin:0}
+.status .sos-line{display:block;font-size:.92rem;color:#3F5957;margin-top:2px}
+.status .sos-line a{color:#0F2A2A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.demo{position:absolute;right:20px;bottom:28px;z-index:3;display:flex;align-items:center;gap:4px;font-family:var(--display);font-size:.78rem;letter-spacing:.04em;color:#fff;background:rgba(8,24,24,.82);border:1px dashed rgba(255,255,255,.55);border-radius:999px;padding:4px 6px 4px 5px}
+.demo b{font-weight:600;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:var(--copper2);color:#0F2A2A;border-radius:999px;padding:3px 9px}
+.demo span{margin:0 4px 0 6px}
+.demo button{font:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:6px 10px;min-height:32px;cursor:pointer}
+.demo button[aria-pressed=true]{background:#fff;color:#0F2A2A}
+
+/* ---------- doctors ---------- */
+.docs{position:relative;z-index:3;background:var(--paper)}
+.docs .wrap{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:72px;align-items:center;padding-top:80px}
+.card{background:var(--paper2);padding:28px 28px 26px;border-radius:4px;box-shadow:0 1px 0 rgba(15,42,42,.08),0 24px 48px -28px rgba(8,30,28,.55)}
+.card h2{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:#2F6B60;font-weight:500;margin-bottom:20px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.doc figure{margin:0 0 14px;width:100%;max-width:200px;aspect-ratio:1/1;position:relative;overflow:hidden;border-radius:999px 999px 4px 4px;background:#E3ECE7;isolation:isolate}
+.doc img{display:block;width:100%;height:100%;filter:grayscale(1) contrast(1.06) brightness(1.04);mix-blend-mode:multiply}
+.doc figure::after{content:"";position:absolute;inset:0;background:#1F4D43;mix-blend-mode:screen;pointer-events:none}
+.doc .t{font-family:var(--display);font-size:.86rem;color:var(--ink2)}
+.doc h3{font-size:1.32rem;font-weight:600;margin:1px 0 8px;letter-spacing:-.01em}
+.doc ul{list-style:none;margin:0;padding:0;font-size:.98rem;line-height:1.35;color:var(--ink2)}
+.doc li+li{margin-top:2px;color:var(--pine);font-weight:500}
+.intro p{max-width:30em;margin:18px 0 0;color:var(--ink2)}
+.facts{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-top:1px solid var(--line);padding-top:22px}
+.facts b{display:block;font-family:var(--display);font-weight:600;font-size:1.02rem;margin-bottom:4px}
+.facts li{font-size:.98rem;line-height:1.4;color:var(--ink2)}
+
+/* ---------- gut zu wissen ---------- */
+.docs .know{display:block;padding-top:72px;padding-bottom:96px}
+.know h2{font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+.know dl{margin:20px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;border-top:2px solid var(--ink)}
+.know dl>div{padding:16px 0 0}
+.know dt{font-family:var(--display);font-weight:600;font-size:1.02rem}
+.know dd{margin:4px 0 0;font-size:1rem;line-height:1.4;color:var(--ink)}
+.know dd.tbd{font-style:italic;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.know dd.tbd::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid #6F8580;flex:none}
+
+/* ---------- ridge dividers ---------- */
+section[id]{scroll-margin-top:64px}
+.sos{scroll-margin-top:96px}
+.ridge{display:block;width:100%;height:56px;margin-bottom:-1px}
+
+/* ---------- services ---------- */
+.serv{background:var(--paper2);padding:44px 0 104px}
+.serv .head{margin-bottom:52px}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.group h3{font-size:1.3rem;font-weight:600;padding-bottom:14px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+.group h3 svg{width:15px;height:15px;flex:none;transform:translateY(1px)}
+.group ul{list-style:none;margin:0;padding:0}
+.group li{padding:13px 0;border-bottom:1px solid var(--line);line-height:1.3}
+.group li small{display:block;font-size:.9rem;color:var(--ink2);margin-top:2px}
+
+/* ---------- hours ---------- */
+.hours{background:var(--mist);padding:44px 0 104px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:start;margin-top:40px}
+.arc{width:100%;height:auto;display:block;overflow:visible}
+.arc text{font-family:var(--display);font-variant-numeric:tabular-nums;fill:var(--ink)}
+.week{width:100%;border-collapse:collapse;font-family:var(--display);font-variant-numeric:tabular-nums;font-size:1.06rem}
+.week th{font-weight:500;text-align:left;padding:13px 0 13px 12px;width:38%}
+.week td{padding:13px 12px 13px 0;text-align:right}
+.week tr{border-bottom:1px solid rgba(15,42,42,.16);cursor:default}
+.week tr.sel{background:rgba(255,255,255,.55)}
+.week tr.today th::after{content:"heute";margin-left:10px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--pine);color:#fff;padding:2px 7px;border-radius:999px;vertical-align:2px}
+.week .muted{color:var(--ink2)}
+.hnote{font-size:.98rem;color:var(--ink2);margin:16px 0 0;max-width:30em}
+.sos{margin-top:34px;background:var(--paper2);border:1.5px solid var(--alarm);border-radius:4px;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:center}
+.sos p{margin:0;font-family:var(--display);font-size:.98rem;line-height:1.3}
+.sos a{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;text-decoration:none;white-space:nowrap}
+.sos .n1{font-size:1.75rem;color:var(--alarm)}
+.sos .n2{font-size:1.75rem;background:var(--alarm);color:#fff;padding:0 14px;border-radius:999px;justify-self:end}
+.sos hr{grid-column:1/-1;border:0;border-top:1px solid var(--line);margin:8px 0;width:100%}
+
+/* ---------- prescription ---------- */
+.rx{background:var(--paper);padding:44px 0 104px}
+.rx .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:72px;align-items:start}
+.rx p{color:var(--ink2);max-width:26em}
+.rx .fine{font-size:.96rem;border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 20px;background:var(--paper2);padding:32px;border-radius:4px}
+label{display:block;font-family:var(--display);font-size:.92rem;font-weight:500}
+label.full{grid-column:1/-1}
+label i{font-style:normal;font-weight:400;color:var(--ink2)}
+input,textarea{display:block;width:100%;margin-top:7px;font:inherit;font-family:var(--display);font-size:1.05rem;color:var(--ink);background:#fff;border:1px solid #6F8580;border-radius:3px;padding:11px 12px}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--copper);outline-offset:1px;border-color:var(--ink);box-shadow:none}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--alarm);border-width:2px}
+.btn{font-family:var(--display);font-weight:600;font-size:1.05rem;background:var(--pine);color:#fff;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;justify-self:start}
+.btn:hover{background:var(--ink)}
+.done{grid-column:1/-1;margin:0;font-family:var(--display);font-size:.98rem;color:var(--pine);background:var(--mist);padding:12px 14px;border-radius:3px}
+.done[hidden]{display:none}
+
+/* ---------- way / sister ---------- */
+.way{background:var(--pine);color:#EAF2EE;padding:44px 0 0}
+.way h2{color:#fff}
+.section-svg{display:block;width:100%;height:auto;margin-top:36px}
+.section-svg text{font-family:var(--display);fill:#CFE2DB;letter-spacing:.12em}
+.places{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;padding:34px 0 56px;align-items:start}
+.place .mailnote{font-size:.95rem;color:#C9DCD5;max-width:26em}
+.reach{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid rgba(234,242,238,.22);display:grid;gap:12px}
+.reach li{display:grid;grid-template-columns:5.6em 1fr;gap:12px;color:#D3E3DD;line-height:1.4}
+.reach b{font-family:var(--display);font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.links{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin-top:20px}
+.links .quiet{font-family:var(--display);font-size:.92rem;color:#C9DCD5;padding:10px 0}
+.map{position:relative;border-radius:4px;overflow:hidden;background:#E8EEE6;aspect-ratio:4/3;color:#0F2A2A}
+.map svg,.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map .load{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 12px;background:rgba(248,250,247,.94);display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.map .load button{font-family:var(--display);font-weight:600;font-size:1rem;background:var(--pine);color:#fff;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer}
+.map .load button:hover{background:var(--ink)}
+.map .load small{font-family:var(--display);font-size:.84rem;color:#3F5957;line-height:1.3;flex:1 1 12em}
+.mapcap{font-family:var(--display);font-size:.84rem;color:#B9D2CA;margin:10px 0 0}
+.sister{border-top:1px solid rgba(234,242,238,.22);padding:34px 0 72px}
+.sister .place{max-width:34em}
+.place{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.place svg{width:34px;height:34px}
+.place h3{font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:8px}
+.place p{margin:0 0 12px;color:#D3E3DD;line-height:1.45}
+.place .go{font-family:var(--display);font-weight:500;color:#fff;padding:10px 0;display:inline-block}
+
+footer{background:#143A33;color:#C4D8D1;font-family:var(--display);font-size:.92rem;padding:22px 0 26px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}
+footer a{padding:11px 0}
+footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padding:1px 10px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+
+.bar{display:none}
+.sub-m{display:none}
+
+@media (max-width:900px){
+  body{font-size:1.06rem;padding-bottom:64px}
+  .wrap{padding:0 20px}
+  .top nav,.top .tel{display:none}
+  .top{margin-bottom:-60px}
+  .top .wrap{height:60px}
+  .notice{font-size:.92rem}
+  .notice .wrap{padding-top:9px;padding-bottom:9px}
+  .hero{min-height:max(620px,min(calc(100svh - 64px - var(--nh,0px)),116vw))}
+  /* the plate stands on a dark band below the drawing, so the closed-state text never covers the village */
+  .hero{background:var(--fore)}
+  .scene{height:calc(100% - 110px)}
+  .hero .wrap{padding-top:88px}
+  .hero h1{font-size:clamp(2.5rem,6.6vw,3.5rem)}
+  .hero .sub{font-size:1.1rem;max-width:26em;margin:14px 0 0}
+  .call{left:20px;bottom:24px;max-width:calc(100% - 40px)}
+  /* the header row is empty on the right below 900px: the demo control sits there */
+  .top{pointer-events:none}
+  .top .brand{pointer-events:auto}
+  .demo{right:20px;bottom:auto;top:10px;font-size:.74rem}
+  .status{max-width:none}
+  .demo button{padding:6px 8px}
+  .demo span{display:none}
+  .docs .wrap,.groups,.hgrid,.rx .wrap,.places{grid-template-columns:1fr;gap:36px}
+  .docs .wrap{padding-top:44px}
+  .docs .know{padding-top:48px;padding-bottom:64px}
+  .know dl{grid-template-columns:1fr 1fr;gap:0 28px}
+  .know dl>div{padding:14px 0 6px}
+  .card{padding:22px 20px}
+  .duo{gap:16px}
+  .doc h3{font-size:1.12rem}
+  .facts{grid-template-columns:1fr;gap:14px}
+  .serv,.hours,.rx{padding:28px 0 68px}
+  .serv .head{margin-bottom:30px}
+  .groups{gap:34px}
+  .hgrid{margin-top:26px}
+  .week{font-size:.95rem}
+  .week th{width:32%;padding-left:8px}
+  .week td{padding-right:8px;white-space:nowrap}
+  .week tr.today th::after{display:block;margin:3px 0 0;width:max-content}
+  .section-svg .geo{display:none}
+  form{grid-template-columns:1fr;padding:22px 18px}
+  .sos{grid-template-columns:1fr}
+  .sos .n2{justify-self:start}
+  .places{padding:26px 0 40px}
+  .sister{padding:28px 0 52px}
+  .ridge{height:34px}
+  footer .draft{margin-left:0}
+  .bar{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.05fr;position:fixed;inset:auto 0 0 0;z-index:50;background:var(--ink);font-family:var(--display);font-weight:500}
+  .bar a{color:#fff;text-decoration:none;text-align:center;padding:19px 4px;font-size:.98rem;border-left:1px solid rgba(255,255,255,.16)}
+  .bar a:first-child{background:#A44F1A;border:0;font-weight:600}
+  .bar a:last-child{color:#FFD9CF}
+}
+@media (max-width:699px){
+  /* narrow: the cloud bars would run behind the intro line */
+  .scene.tall .clouds{display:none}
+}
+@media (min-width:600px) and (max-width:900px){
+  /* tablet: two columns wherever the content is short enough to carry them */
+  .hero .sub{max-width:min(26em,68vw)}
+  .card{padding:26px 26px 28px}
+  .duo{gap:28px}
+  .intro p{max-width:34em}
+  .facts{grid-template-columns:repeat(3,1fr);gap:22px}
+  .arc{max-width:470px;margin:0 auto}
+  .sos{grid-template-columns:1fr auto}
+  .sos .n2{justify-self:end}
+  form{grid-template-columns:1fr 1fr;padding:28px}
+  .rx p{max-width:34em}
+}
+@media (min-width:700px) and (max-width:900px){
+  .know dl{grid-template-columns:repeat(4,1fr);gap:0 16px}
+  .know dt{font-size:.96rem}
+  .groups{grid-template-columns:repeat(3,1fr);gap:26px}
+  .group h3{font-size:1.12rem;min-height:3.3em;align-items:flex-end}
+  .group li{-webkit-hyphens:auto;hyphens:auto;font-size:1rem}
+  .hgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:28px}
+  .arc{margin-top:8px}
+  .sos{grid-template-columns:1fr;padding:18px 20px}
+  .sos .n2{justify-self:start}
+  .doc{display:grid;grid-template-columns:minmax(0,150px) 1fr;grid-template-rows:1fr auto auto auto;column-gap:18px}
+  .doc figure{margin:0;grid-column:1;grid-row:1/5;align-self:end}
+  .doc .t{grid-column:2;grid-row:2}
+  .doc h3{grid-column:2;grid-row:3}
+  .doc ul{grid-column:2;grid-row:4}
+}
+@media (max-width:480px){
+  /* phone: the landscape fills the first screen, text sits in the sky */
+  .hero{min-height:max(calc(100svh - 64px - var(--nh,0px)),200vw)}
+  /* phone: the drawing ends above the fixed bar, the demo control sits on the dark band */
+  .scene{height:calc(100% - 44px)}
+  .scene .b0,.scene .b2{display:none}
+  .hero .wrap{position:relative;z-index:2;padding-top:78px}
+  .hero h1{font-size:min(8.6vw,2.2rem)}
+  .hero .sub{display:none}
+  .sub-m{display:block}
+  .call{position:static;margin-top:18px;gap:10px 36px;padding:14px 16px;display:flex;max-width:21.5rem}
+  .call .big{font-size:2.05rem}
+  .status{padding-bottom:0;font-size:.98rem}
+  .demo{top:auto;right:10px;bottom:70px}
+  .know dl{grid-template-columns:1fr}
+  .know dl>div{display:grid;grid-template-columns:11em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .know dd{margin:0}
+}
+@media (min-width:901px){
+  /* wide: the closed-state text runs in two lines so the plate stays low */
+  .status{max-width:31em}
+}
+@media (min-width:901px) and (max-height:740px){
+  /* short laptop windows: keep the sky for the headline */
+  .hero .sub{display:none}
+  .sub-m{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,.scene *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<!-- Hinweis (Ferien, Abwesenheit): Text steht in der Konstante NOTICE am Anfang des Skripts. NOTICE = null blendet den Balken aus. -->
+<aside class="notice" id="notice" aria-label="Hinweis der Praxis" hidden>
+  <div class="wrap"><span class="tag" id="noticeTag"></span><p id="noticeText"></p></div>
+</aside>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Praxen Buchgrindel, Startseite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 Q11 1.5 21 12 Q11 22.5 3 12Z" fill="currentColor"/><path d="M3 12H21" stroke="var(--paper)" stroke-width="1" opacity=".55"/></svg>
+      Praxen Buchgrindel
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#aerzte">Ärzte</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#zeiten">Sprechstunden</a>
+      <a href="#rezept">Rezept bestellen</a>
+      <a href="#anfahrt">Anfahrt</a>
+    </nav>
+    <a class="tel" href="tel:+41434880355">043 488 03 55</a>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="hero" id="hero">
+  <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: Blick über das Zürcher Oberland mit Bachtel, Pfäffikersee und Buchen im Vordergrund"></svg>
+  <div class="wrap">
+    <h1>Ihre Hausarztpraxis <em>in Wetzikon</em></h1>
+    <p class="sub">Persönliche Beratung zu Ihren Gesundheitsfragen. Bei uns steht der Mensch mit seinen Beschwerden im Vordergrund – wir begleiten Sie bestmöglich.</p>
+    <div class="call">
+      <div>
+        <small>Termine telefonisch</small>
+        <a class="big" href="tel:+41434880355">043 488 03 55</a>
+      </div>
+      <p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText">Sprechstunden siehe unten</span></p>
+    </div>
+  </div>
+  <div class="demo" role="group" aria-label="Demo-Schalter, nur im Entwurf: Tageszeit der Illustration" title="Nur im Entwurf sichtbar. Auf der Live-Seite folgt das Licht der Uhrzeit.">
+    <b>Demo</b><span>Licht testen</span>
+    <button type="button" data-ph="dawn">Morgen</button>
+    <button type="button" data-ph="day">Tag</button>
+    <button type="button" data-ph="dusk">Abend</button>
+    <button type="button" data-ph="night">Nacht</button>
+  </div>
+</section>
+
+<section class="docs" id="aerzte">
+  <div class="wrap">
+    <div class="card">
+      <h2>Ihre Ärzte</h2>
+      <div class="duo">
+        <div class="doc">
+          <figure><img src="antonescu-desk.jpg" width="600" height="600" alt="Porträt von Dr. Stefan Tudor Antonescu"></figure>
+          <div class="t">Dr. med. (RO)</div>
+          <h3>Stefan Tudor Antonescu</h3>
+          <ul><li>Praktischer Arzt FMH</li><li>Facharzt für Chirurgie FMH</li></ul>
+        </div>
+        <div class="doc">
+          <figure><img src="lazar-desk.jpg" width="460" height="460" alt="Porträt von Dr. Patricia Lazar"></figure>
+          <div class="t">Dr. med. (RO)</div>
+          <h3>Patricia Lazar</h3>
+          <ul><li>Praktische Ärztin FMH</li><li>Fachärztin für Anästhesiologie FMH</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="intro">
+      <h2>Zwei Hausärzte mit Facharzttitel</h2>
+      <p class="sub-m">Persönliche Beratung zu Ihren Gesundheitsfragen. Bei uns steht der Mensch mit seinen Beschwerden im Vordergrund – wir begleiten Sie bestmöglich.</p>
+      <p>Die Praxis wurde 2000 im Wetziker Quartier Robenhausen gegründet. Seit dem 1. April 2020 steht sie unter der Leitung von Dr. Lazar und Dr. Antonescu. Beide sind Hausärzte und bringen zusätzlich ihr Fachgebiet mit: Chirurgie und Anästhesiologie.</p>
+      <ul class="facts">
+        <li><b>Chirurgie &amp; Anästhesie</b>Chirurgie FMH und Anästhesiologie FMH unter einem Dach.</li>
+        <li><b>Röntgen im Haus</b>Digitale Röntgen­untersuchungen direkt in der Praxis.</li>
+        <li><b>Hausbesuche</b>Hausbesuche gehören zu unserem Angebot.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap know">
+    <h2>Gut zu wissen</h2>
+    <!-- Vier offene Angaben: Antwort der Praxis einsetzen und die Klasse "tbd" entfernen. -->
+    <dl>
+      <div><dt>Neue Patienten</dt><dd class="tbd">Angabe folgt</dd></div>
+      <div><dt>Sprachen</dt><dd class="tbd">Angabe folgt</dd></div>
+      <div><dt>Versicherungsmodelle</dt><dd class="tbd">Angabe folgt</dd></div>
+      <div><dt>Sichere E-Mail (HIN)</dt><dd class="tbd">Angabe folgt</dd></div>
+    </dl>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background:var(--paper)"><path fill="#F8FAF7" d="M0,56V30C110,12 210,40 350,27C500,13 590,38 750,24C900,11 1030,42 1170,25C1290,12 1380,28 1440,20V56Z"/></svg>
+
+<section class="serv" id="leistungen">
+  <div class="wrap">
+    <div class="head">
+      <h2>Abklären, behandeln, begleiten</h2>
+    </div>
+    <div class="groups">
+      <div class="group">
+        <h3>Abklärung &amp; Diagnostik</h3>
+        <ul>
+          <li>Laboruntersuchungen</li>
+          <li>EKG</li>
+          <li>Sonographie<small>Ultraschall</small></li>
+          <li>Duplexsonographie<small>Abklärung von Venen- und Arterienerkrankungen</small></li>
+          <li>Digitale Röntgenuntersuchungen</li>
+          <li>Schlafapnoe-Abklärungen</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Behandlung</h3>
+        <ul>
+          <li>Impfungen</li>
+          <li>Infusionen</li>
+          <li>Chronische Wundbehandlung</li>
+          <li>Kleine operative Eingriffe</li>
+          <li>Ozontherapie<small>Infiltration und Eigenbluttherapie</small></li>
+          <li>Medikamentenabgabe</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Abklärungen &amp; Hausbesuche</h3>
+        <ul>
+          <li>Präoperative, anästhesiologische Abklärungen</li>
+          <li>Verkehrsmedizinische Untersuchungen<small>Gruppe 1 und 2</small></li>
+          <li>Hausbesuche</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background:var(--paper2)"><path fill="#D6E6E4" d="M0,56V22C140,36 260,10 420,24C560,36 680,14 820,28C980,42 1100,12 1250,22C1340,28 1400,20 1440,26V56Z"/></svg>
+
+<section class="hours" id="zeiten">
+  <div class="wrap">
+    <h2 id="hoursHead">Wann wir für Sie da sind</h2>
+    <div class="hgrid">
+      <div>
+        <svg class="arc" id="arc" viewBox="0 0 600 340" role="img" aria-label="Tagesbogen der Öffnungszeiten"></svg>
+      </div>
+      <div>
+        <table class="week" id="week" aria-label="Öffnungszeiten der Woche"><tbody></tbody></table>
+        <p class="hnote">Termine telefonisch unter <a class="num" href="tel:+41434880355">043 488 03 55</a>. Samstag: Termine nach Vereinbarung.</p>
+        <div class="sos" id="notfall">
+          <p>Medizinischer Notfall ausserhalb der Öffnungszeiten</p>
+          <a class="n1" href="tel:0800336655">0800 33 66 55</a>
+          <hr>
+          <p>Lebensbedrohlicher Notfall</p>
+          <a class="n2" href="tel:144">144</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background:var(--mist)"><path fill="#EEF3F0" d="M0,56V28C100,14 230,38 380,22C520,8 640,34 790,26C940,18 1060,40 1200,24C1310,12 1390,26 1440,18V56Z"/></svg>
+
+<section class="rx" id="rezept">
+  <div class="wrap">
+    <div>
+      <h2>Rezept bestellen</h2>
+      <p>Für Medikamente, die Sie bereits von uns erhalten. Wir melden uns telefonisch, falls etwas unklar ist.</p>
+      <p class="fine">Aus Datenschutzgründen geben wir per E-Mail keine medizinischen Auskünfte. Bitte rufen Sie uns an: <a class="num" href="tel:+41434880355">043 488 03 55</a></p>
+    </div>
+    <form id="rxForm" novalidate>
+      <label>Vorname<input name="vorname" autocomplete="given-name" required></label>
+      <label>Name<input name="name" autocomplete="family-name" required></label>
+      <label>Geburtsdatum<input name="geb" placeholder="TT.MM.JJJJ" inputmode="numeric" autocomplete="bday" required></label>
+      <label>Telefon für Rückfragen<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label class="full">Medikament <i>– Name, Stärke, Packungsgrösse</i><textarea name="med" required></textarea></label>
+      <label class="full">Bemerkung <i>– freiwillig</i><input name="bem"></label>
+      <button class="btn" type="submit">Rezept bestellen</button>
+      <p class="done" id="rxDone" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background:var(--paper)"><path fill="#1F4D43" d="M0,56V34C90,30 150,16 230,12C300,10 360,30 470,34C600,38 700,22 820,20C940,18 1010,36 1120,38C1240,40 1350,20 1440,10V56Z"/></svg>
+
+<section class="way" id="anfahrt">
+  <div class="wrap">
+    <h2>Anfahrt: im Oberland und am See</h2>
+    <svg class="section-svg" id="sect" viewBox="0 0 1200 250" role="img" aria-label="Schematischer Schnitt vom Bachtel über Wetzikon und den Pfannenstiel zum Zürichsee nach Oberrieden">
+      <g id="sectArt"></g>
+      <g class="fit" data-px="11" text-anchor="middle">
+        <text class="geo" x="170" y="24">BACHTEL</text>
+        <text x="392" y="108" style="fill:#fff">WETZIKON</text>
+        <text class="geo" x="640" y="72">PFANNENSTIEL</text>
+        <text x="900" y="238" style="fill:#0F2A2A">ZÜRICHSEE</text>
+        <text x="1014" y="132" style="fill:#fff">OBERRIEDEN</text>
+      </g>
+    </svg>
+    <div class="places">
+      <div class="place">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#E09A45" stroke-width="1.5"/><circle cx="17" cy="17" r="8" fill="#E09A45"/></svg>
+        <div>
+          <h3>Praxen Buchgrindel</h3>
+          <p>Buchgrindelstrasse 12<br>8620 Wetzikon<br><a class="num" href="tel:+41434880355">043 488 03 55</a> · <a href="mailto:info@praxen-buchgrindel.ch">info@praxen-buchgrindel.ch</a></p>
+          <p class="mailnote">Aus Datenschutzgründen geben wir per E-Mail keine medizinischen Auskünfte. Bitte rufen Sie uns an.</p>
+          <ul class="reach" aria-label="Anfahrt">
+            <li><b>Bus 852</b><span>via Robenhausen</span></li>
+            <li><b>Bus 853</b><span>via Bahnhofstrasse</span></li>
+            <li><b>Parkieren</b><span>Kostenlose Parkplätze inklusive Rollstuhlplatz, beschriftet «Besucher Arzt».</span></li>
+          </ul>
+          <div class="links">
+            <a class="go" href="https://www.google.com/maps/dir/?api=1&destination=Buchgrindelstrasse+12,+8620+Wetzikon" rel="noopener">Route planen →</a>
+            <a class="quiet" href="https://www.google.com/maps/search/?api=1&query=Buchgrindelstrasse+12+8620+Wetzikon" rel="noopener">Bewertungen auf Google ansehen</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="map" id="map">
+          <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gezeichnete Lageskizze: Buchgrindelstrasse 12 in Wetzikon. Nicht massstäblich.">
+            <rect width="480" height="360" fill="#DCE6D6"/>
+            <path fill="#C6C883" d="M0,0H210L120,150L0,118Z"/>
+            <path fill="#A8B974" d="M300,0H480V96L352,128Z"/>
+            <path fill="#C9D8C2" d="M0,214L150,236L96,360H0Z"/>
+            <path fill="#A8B974" d="M330,232L480,196V360H286Z"/>
+            <path d="M-10,150C120,196 250,150 490,120" fill="none" stroke="#F8FAF7" stroke-width="26"/>
+            <path d="M250,-10C236,90 262,220 236,370" fill="none" stroke="#F8FAF7" stroke-width="15"/>
+            <path d="M-10,150C120,196 250,150 490,120" fill="none" stroke="#9FB3AE" stroke-width="1.2" stroke-dasharray="9 9"/>
+            <g fill="#4E857B"><path d="M70,96Q61,74 70,52Q79,74 70,96Z"/><path d="M92,104Q84,86 92,66Q100,86 92,104Z"/><path d="M398,206Q389,184 398,160Q407,184 398,206Z"/><path d="M420,200Q413,184 420,166Q427,184 420,200Z"/><path d="M168,300Q159,278 168,254Q177,278 168,300Z"/></g>
+            <g fill="#F5F0E3"><path d="M150,112v-16h22v16z"/><path d="M196,108v-14h18v14z"/><path d="M300,86v-15h20v15z"/><path d="M356,184v-15h22v15z"/><path d="M188,214v-15h20v15z"/></g>
+            <g fill="#7A3F26"><path d="M148,96l13,-9l13,9z"/><path d="M194,94l11,-8l11,8z"/><path d="M298,71l12,-8l12,8z"/><path d="M354,169l13,-9l13,9z"/><path d="M186,199l12,-8l12,8z"/></g>
+            <text x="44" y="165" font-family="Jost,system-ui,sans-serif" font-size="13" font-weight="500" fill="#3F5957" letter-spacing="1.5" transform="rotate(14 44 165)">BUCHGRINDELSTRASSE</text>
+            <path fill="#F5F0E3" d="M286,128v-26h44v26z"/><path fill="#7A3F26" d="M282,102l26,-17l26,17z"/><rect x="294" y="109" width="8" height="9" fill="#FFD46B"/><rect x="314" y="109" width="8" height="9" fill="#FFD46B"/>
+            <path fill="#B85C22" d="M308,74C290,52 284,40 284,28a24,24 0 0 1 48,0C332,40 326,52 308,74Z"/><circle cx="308" cy="28" r="15" fill="#F8FAF7"/>
+            <text x="308" y="34" text-anchor="middle" font-family="Jost,system-ui,sans-serif" font-size="16" font-weight="600" fill="#0F2A2A">12</text>
+          </svg>
+          <div class="load">
+            <button type="button" id="mapBtn">Karte laden (Google Maps)</button>
+            <small>Erst beim Klick werden Daten an Google übertragen.</small>
+          </div>
+        </div>
+        <p class="mapcap" id="mapCap">Lageskizze, nicht massstäblich.</p>
+      </div>
+    </div>
+    <div class="sister">
+      <div class="place">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#E09A45" stroke-width="1.5"/><circle cx="17" cy="17" r="8" fill="#E09A45"/></svg>
+        <div>
+          <h3>Hausarztpraxis Dr. medic. (RO) Lazar, Oberrieden</h3>
+          <p>Unsere Schwesterpraxis am Zürichsee: Dr. Lazar führt auch die Hausarztpraxis in Oberrieden.</p>
+          <a class="go" href="../oberrieden-a/index.html">Zum Entwurf der Website für Oberrieden →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Praxen Buchgrindel, Wetzikon</span>
+    <a href="#" title="folgt">Impressum</a>
+    <a href="#" title="folgt">Datenschutz</a>
+    <span>Diese Website setzt keine Tracking-Cookies.</span>
+    <span class="draft">Entwurf</span>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Schnellzugriff">
+  <a href="tel:+41434880355">Anrufen</a>
+  <a href="#zeiten">Zeiten</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Buchgrindelstrasse+12,+8620+Wetzikon" rel="noopener">Route</a>
+  <a href="#notfall">Notfall</a>
+</nav>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= notice banner =================
+   One constant. Set NOTICE = null to hide the banner.
+   text: the notice (a phone number in it becomes a tel: link). tag: small label, "" for none. */
+var NOTICE = {
+  text: "Beispiel: Die Praxis bleibt vom 24.12. bis 2.1. geschlossen. Notfall: 0800 33 66 55",
+  tag: "Beispiel"
+};
+(function(){
+  var box=document.getElementById("notice");
+  function size(){ document.documentElement.style.setProperty("--nh",(box.hidden?0:box.offsetHeight)+"px"); }
+  if(NOTICE && NOTICE.text){
+    var safe=NOTICE.text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    document.getElementById("noticeText").innerHTML=safe.replace(/0\d{2,3}(?: \d{2,3}){2,3}/g,function(n){ var d=n.replace(/ /g,""); return '<a href="tel:'+(d.indexOf("0800")===0?d:"+41"+d.slice(1))+'">'+n+'</a>'; });
+    document.getElementById("noticeTag").textContent=NOTICE.tag||"";
+    box.hidden=false;
+  }
+  size(); addEventListener("resize",size);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(size);
+})();
+
+var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= time in Zurich ================= */
+/* Test: index.html?now=2026-12-05T10:30 sets the Zurich wall-clock time. */
+var fake = (function(){
+  var m = /[?&]now=(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(location.search); if(!m) return null;
+  return {day:(new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).getUTCDay()+6)%7, min:(+m[4]%24)*60 + +m[5]};
+})();
+function zurich(){
+  if(fake) return {day:fake.day, min:fake.min};
+  var p = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Zurich",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  var o = {}; p.forEach(function(x){o[x.type]=x.value});
+  var d = {Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6}[o.weekday];
+  return {day:d, min:(+o.hour%24)*60 + +o.minute};
+}
+var DAYS = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+var H = [ [[480,720],[780,1050]], [[480,720],[780,1080]], [[480,780]], [[480,720],[780,1050]], [[480,720],[780,960]], [], [] ];
+function fmt(m){ return Math.floor(m/60) + "." + ("0"+m%60).slice(-2); }
+var SOS = '<span class="sos-line">Notfall ausserhalb der Öffnungszeiten: <a href="tel:0800336655">0800 33 66 55</a></span>';
+function nextOpen(z){
+  for(var k=1;k<=7;k++){ var d=(z.day+k)%7; if(H[d].length) return (k===1?"morgen":"am "+DAYS[d])+" ab "+fmt(H[d][0][0])+"\u00a0Uhr"; }
+}
+function status(){
+  var z = zurich(), today = H[z.day], i;
+  for(i=0;i<today.length;i++){
+    if(z.min>=today[i][0] && z.min<today[i][1]) return {open:true, label:"jetzt geöffnet", text:"<b>Jetzt geöffnet</b> bis "+fmt(today[i][1])+"\u00a0Uhr", z:z};
+  }
+  for(i=0;i<today.length;i++){
+    if(z.min<today[i][0]) return {open:false, label:i>0?"Mittagspause":"geschlossen",
+      text:(i>0 ? "<b>Mittagspause</b> – wieder geöffnet ab " : "<b>Geschlossen</b> – heute geöffnet ab ")+fmt(today[i][0])+"\u00a0Uhr"+SOS, z:z};
+  }
+  if(z.day===5) return {open:false, label:"nach Vereinbarung", text:"<b>Heute nur nach Vereinbarung</b> – Sprechstunde wieder "+nextOpen(z)+SOS, z:z};
+  return {open:false, label:"geschlossen", text:"<b>Geschlossen</b> – "+nextOpen(z)+" wieder geöffnet"+SOS, z:z};
+}
+
+/* ================= palettes ================= */
+var PAL = {
+  day:{sky:"#BCD8DD",sky2:"#CFE3E2",sky3:"#E2EEE6",orb:"#F6D36B",alps:"#A9C6CC",snow:"#EAF2EE",bachtel:"#7FA8A4",mid:"#4E857B",water:"#9CC7CF",glint:"#E3F0EC",field:"#A8B974",field2:"#C6C883",field3:"#8FA866",near:"#1F4D43",fore:"#102E2A",trunk:"#0E2925",trunkhi:"#5F7F79",leaf1:"#C46A2B",leaf2:"#E09A45",leaf3:"#8E4A22",house:"#F5F0E3",roof:"#7A3F26",cloud:"#EDF4F0",stars:"0",vwin:"transparent",beacon:"transparent","hero-ink":"#0F2A2A","hero-ink2":"#2F4B4A",label:"#0F2A2A",orbx:968,orby:236,orbxt:1010,orbyt:372},
+  dawn:{sky:"#E6C2C2",sky2:"#F0D2C4",sky3:"#F8E4CA",orb:"#F08E5E",alps:"#C5A6B6",snow:"#F6DDD0",bachtel:"#9788A8",mid:"#5F6F8E",water:"#EBC8C0",glint:"#FBEBD9",field:"#8A9A86",field2:"#A9AE8D",field3:"#74887C",near:"#27394F",fore:"#161F30",trunk:"#131A2A",trunkhi:"#6A6F8C",leaf1:"#B85A2C",leaf2:"#DE8A48",leaf3:"#7C3F2A",house:"#F6E7DA",roof:"#5A3340",cloud:"#FBEADB",stars:"0",vwin:"#FFD46B",beacon:"transparent","hero-ink":"#1B2033","hero-ink2":"#3A3F55",label:"#1B2033",orbx:1010,orby:330},
+  dusk:{sky:"#D8998F",sky2:"#E8B393",sky3:"#F5D19E",orb:"#E55F3C",alps:"#B38A9F",snow:"#EFC4A8",bachtel:"#876C97",mid:"#594D7C",water:"#EFC09C",glint:"#FBE2B8",field:"#77707F",field2:"#8E8388",field3:"#655F78",near:"#30284A",fore:"#1A142F",trunk:"#150F27",trunkhi:"#6C5C88",leaf1:"#C25A2A",leaf2:"#E88B45",leaf3:"#7E3A2C",house:"#F4D9C2",roof:"#4A2B45",cloud:"#F8D6AE",stars:"0",vwin:"#FFD46B",beacon:"transparent","hero-ink":"#22162F","hero-ink2":"#43314D",label:"#22162F",orbx:770,orby:412,orbxm:1010,orbym:436},
+  night:{sky:"#0C1A33",sky2:"#11244A",sky3:"#19335A",orb:"#F3EBCB",alps:"#24406A",snow:"#3C5E8E",bachtel:"#1A3157",mid:"#142848",water:"#2D5280",glint:"#7FA3CB",field:"#11233E",field2:"#152B49",field3:"#0E1E37",near:"#0A1830",fore:"#060F20",trunk:"#050C1A",trunkhi:"#2A3F63",leaf1:"#3B3852",leaf2:"#4E4A66",leaf3:"#2A2A44",house:"#2E456C",roof:"#0B1730",cloud:"#1C3560",stars:"1",vwin:"#FFD46B",beacon:"#FF5A3C","hero-ink":"#F0F4F3","hero-ink2":"#C3D0D6",label:"#F0F4F3",orbx:975,orby:226,orbxt:1040,orbyt:372}
+};
+function phaseNow(){ var m = zurich().min; return m<360?"night": m<510?"dawn": m<990?"day": m<1110?"dusk":"night"; }
+
+/* ================= scene ================= */
+var seed = 11;
+function rnd(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed>>>15, 1|seed); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }
+function rr(a,b){ return a + rnd()*(b-a); }
+function curve(pts){ // smooth y(x) through points
+  return function(x){
+    var i=0; while(i<pts.length-2 && x>pts[i+1][0]) i++;
+    var p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2, t=(x-p1[0])/(p2[0]-p1[0]);
+    t=Math.max(0,Math.min(1,t));
+    var a=p0[1],b=p1[1],c=p2[1],d=p3[1];
+    return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);
+  };
+}
+function f1(n){ return Math.round(n*10)/10; }
+function land(f, off){ off=off||0; var d="M-120,920"; for(var x=-120;x<=1720;x+=8) d+="L"+x+","+f1(f(x)+off); return d+"L1720,920Z"; }
+function strip(f,x0,x1,d0,d1,skew){ var d="",x; for(x=x0;x<=x1;x+=10) d+=(d?"L":"M")+x+","+f1(f(x)+d0); for(x=x1+skew;x>=x0+skew*1.6;x-=10) d+="L"+x+","+f1(f(x)+d1); return d+"Z"; }
+function spruces(f,ranges,hmin,hmax){ var d=""; ranges.forEach(function(r){ for(var x=r[0];x<r[1];x+=rr(4,8)){ var h=rr(hmin,hmax),w=h*.3,y=f(x)+2; d+="M"+f1(x-w)+","+f1(y)+"L"+f1(x)+","+f1(y-h)+"L"+f1(x+w)+","+f1(y)+"Z"; } }); return d; }
+function hedge(f,ranges,r){ var s=""; ranges.forEach(function(q){ for(var x=q[0];x<q[1];x+=rr(r*.9,r*1.5)){ var a=rr(r*.7,r*1.25); s+='<ellipse cx="'+f1(x)+'" cy="'+f1(f(x)-a*.5)+'" rx="'+f1(a)+'" ry="'+f1(a*.8)+'"/>'; } }); return s; }
+function grove(x,y,k){ // fruit trees as cut shapes: one pointed crown each, light side and trunk
+  var s="";
+  [[-15,35,10],[14,40,11],[0,50,13]].forEach(function(c){
+    var cx=x+c[0]*k, h=c[1]*k, w=c[2]*k, b=y+3, t=b-h, m=b-h*.56, f=b-h*.2;
+    s+='<path d="M'+f1(cx-.9*k)+','+f1(b)+'V'+f1(m)+'h'+f1(1.8*k)+'V'+f1(b)+'z"/>';
+    s+='<path d="M'+f1(cx)+','+f1(f)+'Q'+f1(cx-w*1.5)+','+f1(m)+' '+f1(cx)+','+f1(t)+'Q'+f1(cx+w*1.5)+','+f1(m)+' '+f1(cx)+','+f1(f)+'Z"/>';
+    s+='<path fill="var(--mid)" d="M'+f1(cx)+','+f1(f)+'Q'+f1(cx-w*1.5)+','+f1(m)+' '+f1(cx)+','+f1(t)+'Q'+f1(cx-w*.45)+','+f1(m)+' '+f1(cx)+','+f1(f)+'Z"/>';
+  });
+  return s;
+}
+
+var fAlpsPts=[[-120,470],[40,452],[90,462],[150,430],[205,456],[260,440],[330,404],[385,440],[430,426],[492,390],[560,396],[604,422],[660,442],[720,414],[790,384],[850,424],[960,432],[1040,394],[1100,426],[1160,380],[1232,418],[1300,400],[1380,440],[1460,414],[1540,446],[1720,430]];
+var fB=curve([[-120,532],[120,512],[320,523],[520,500],[700,463],[820,425],[900,402],[985,421],[1100,463],[1260,487],[1420,471],[1720,481]]);
+var fM=curve([[-120,576],[100,560],[300,573],[480,549],[660,567],[860,541],[1040,557],[1240,529],[1440,549],[1720,531]]);
+var fF=curve([[-120,641],[150,629],[420,635],[700,625],[950,613],[1200,605],[1450,597],[1720,593]]);
+var fN=curve([[-120,792],[200,752],[480,783],[760,761],[1040,793],[1300,765],[1720,727]]);
+var fG=curve([[-120,852],[300,833],[700,859],[1100,841],[1720,812]]);
+
+function alps(){
+  var d="M-120,920", snow="", p=fAlpsPts, i;
+  for(i=0;i<p.length;i++) d+="L"+p[i][0]+","+p[i][1];
+  d+="L1720,920Z";
+  for(i=1;i<p.length-1;i++){
+    if(p[i][1]<p[i-1][1] && p[i][1]<p[i+1][1]){
+      var a=p[i-1], b=p[i], k=.58;
+      snow+="M"+b[0]+","+b[1]+"L"+f1(b[0]+(a[0]-b[0])*k)+","+f1(b[1]+(a[1]-b[1])*k)+"L"+f1(b[0]-6)+","+f1(b[1]+(a[1]-b[1])*k*.62)+"L"+f1(b[0]+5)+","+f1(b[1]+(a[1]-b[1])*k*.9)+"Z";
+    }
+  }
+  return '<path fill="var(--alps)" d="'+d+'"/><path fill="var(--snow)" d="'+snow+'"/>';
+}
+function house(x,y,w,h,r){ return '<path fill="var(--house)" d="M'+f1(x)+','+f1(y)+'v'+f1(-h)+'h'+f1(w)+'v'+f1(h)+'z"/><path fill="var(--roof)" d="M'+f1(x-2)+','+f1(y-h)+'l'+f1(w/2+2)+','+f1(-r)+'l'+f1(w/2+2)+','+f1(r)+'z"/><rect fill="var(--vwin)" x="'+f1(x+w*.3)+'" y="'+f1(y-h*.72)+'" width="3" height="3.4"/>'; }
+function village(){
+  var s="", spots=[[790,34,18,11,8],[815,44,22,12,9],[842,30,16,10,7],[905,36,20,12,9],[930,48,24,13,10],[958,33,17,10,8],[985,42,19,11,8],[826,62,24,13,10],[892,60,21,12,9]];
+  spots.forEach(function(q){ s+=house(q[0],fF(q[0])+q[1],q[2],q[3],q[4]); });
+  // church
+  var cx=868, cy=fF(cx)+46;
+  s+='<path fill="var(--house)" d="M'+cx+','+f1(cy)+'v-36h9v36z"/><path fill="var(--roof)" d="M'+(cx-1.5)+','+f1(cy-36)+'l6,-22l6,22z"/><path fill="var(--house)" d="M'+(cx+9)+','+f1(cy)+'v-13h24v13z"/><path fill="var(--roof)" d="M'+(cx+9)+','+f1(cy-13)+'l3,-8h20l3,8z"/>';
+  // practice
+  var px=1040, py=f1(fF(1040)+72);
+  s+='<g id="praxis"><path fill="var(--house)" d="M'+px+','+py+'v-20h34v20z"/><path fill="var(--roof)" d="M'+(px-3)+','+f1(py-20)+'l20,-13l20,13z"/><rect class="pw" x="'+(px+6)+'" y="'+f1(py-14)+'" width="6" height="7"/><rect class="pw" x="'+(px+21)+'" y="'+f1(py-14)+'" width="6" height="7"/>';
+  s+='<path d="M'+(px+42)+','+f1(py-10)+'h34" stroke="var(--label)" stroke-width="1.3" fill="none"/><circle cx="'+(px+42)+'" cy="'+f1(py-10)+'" r="2.6" fill="var(--label)"/>';
+  s+='<text id="sceneLabel" class="fit" data-px="13" x="'+(px+84)+'" y="'+f1(py-5.5)+'" fill="var(--label)" style="font-family:var(--display);font-weight:500">Praxis</text></g>';
+  return s;
+}
+function bez(p,t){ var u=1-t; return [u*u*u*p[0]+3*u*u*t*p[2]+3*u*t*t*p[4]+t*t*t*p[6], u*u*u*p[1]+3*u*u*t*p[3]+3*u*t*t*p[5]+t*t*t*p[7]]; }
+function leaf(x,y,ang,L){ var W=L*.3, c=Math.cos(ang), s=Math.sin(ang);
+  function P(a,b){ return f1(x+a*c-b*s)+","+f1(y+a*s+b*c); }
+  return "M"+P(0,0)+"Q"+P(L*.42,-W)+" "+P(L,0)+"Q"+P(L*.42,W)+" "+P(0,0)+"Z"; }
+function beech(){
+  var br=[ [1366,318,1290,280,1190,206,1076,214, 12],
+           [1376,470,1304,440,1216,378,1112,398, 11],
+           [1356,170,1310,150,1262,128,1204,122, 8],
+           [1404,330,1470,300,1540,262,1640,238, 10],
+           [1412,520,1470,500,1540,470,1640,452, 9],
+           [1420,190,1470,160,1520,130,1590,96, 8] ];
+  var woodAll="", leafAll="";
+  br.forEach(function(b,bi){
+    var wood="", L=["","",""], ribs="";
+    wood+='<path d="M'+b[0]+","+b[1]+"C"+b[2]+","+b[3]+" "+b[4]+","+b[5]+" "+b[6]+","+b[7]+'" stroke-width="'+b[8]+'"/>';
+    var n=7, side=1;
+    for(var k=1;k<=n;k++){
+      var t=.22+.78*k/n, p=bez(b,t), q=bez(b,Math.min(1,t+.02)), ang=Math.atan2(q[1]-p[1],q[0]-p[0]);
+      if(t>=1){ var p2=bez(b,.98); ang=Math.atan2(p[1]-p2[1],p[0]-p2[0]); }
+      side=-side;
+      var ta=ang+side*rr(.45,.85)+(k===n?-side*.6:0), len=rr(70,128)*(k===n?1.1:1), bend=side*rr(-.25,.1);
+      var ex=p[0]+Math.cos(ta)*len, ey=p[1]+Math.sin(ta)*len+len*.12, mx=p[0]+Math.cos(ta+bend)*len*.5, my=p[1]+Math.sin(ta+bend)*len*.5;
+      wood+='<path d="M'+f1(p[0])+","+f1(p[1])+"Q"+f1(mx)+","+f1(my)+" "+f1(ex)+","+f1(ey)+'" stroke-width="2.6"/>';
+      var m=Math.round(len/15), ls=1;
+      for(var j=1;j<=m;j++){
+        var u=j/m, v=1-u;
+        var lx=v*v*p[0]+2*v*u*mx+u*u*ex, ly=v*v*p[1]+2*v*u*my+u*u*ey;
+        var da=Math.atan2(2*v*(my-p[1])+2*u*(ey-my), 2*v*(mx-p[0])+2*u*(ex-mx));
+        ls=-ls;
+        var la = j===m ? da : da+ls*rr(.6,.95), ll=rr(21,31)*(j===m?1.1:1), ci=Math.floor(rnd()*3);
+        L[ci]+=leaf(lx,ly,la,ll);
+        ribs+="M"+f1(lx)+","+f1(ly)+"l"+f1(Math.cos(la)*ll*.86)+","+f1(Math.sin(la)*ll*.86);
+      }
+    }
+    woodAll+='<g class="b'+bi+'">'+wood+'</g>';
+    leafAll+='<g class="b'+bi+'"><path fill="var(--leaf3)" d="'+L[2]+'"/><path fill="var(--leaf1)" d="'+L[0]+'"/><path fill="var(--leaf2)" d="'+L[1]+'"/><path d="'+ribs+'" stroke="var(--trunk)" stroke-width=".7" fill="none" opacity=".35"/></g>';
+  });
+  var s='<path fill="var(--trunk)" d="M1560,920C1566,640 1580,330 1572,-20L1570,-430H1614L1618,-20C1624,330 1612,640 1622,920Z"/>';
+  s+='<g fill="none" stroke="var(--trunk)" stroke-linecap="round">'+woodAll+'</g>';
+  s+='<path fill="var(--trunk)" d="M1378,920C1392,700 1364,450 1348,-20L1340,-430H1394L1404,-20C1428,450 1466,700 1482,920Z"/>';
+  s+='<path fill="var(--trunkhi)" d="M1389,920C1402,700 1374,450 1358,-20L1350,-430H1360L1369,-20C1385,450 1413,700 1403,920Z"/>';
+  s+='<path fill="var(--trunkhi)" d="M1567,920C1573,640 1587,330 1579,-20H1586C1593,330 1580,640 1575,920Z" opacity=".6"/>';
+  s+=leafAll;
+  return s;
+}
+function stars(){ var s=""; for(var i=0;i<70;i++) s+='<circle cx="'+f1(rr(0,1600))+'" cy="'+f1(rr(0,380))+'" r="'+f1(rr(.7,1.9))+'"/>'; return s; }
+
+function build(){
+  var s='<defs><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 -.3"/></filter></defs>';
+  s+='<rect x="-120" y="-440" width="1840" height="1360" fill="var(--sky)"/>';
+  s+='<path fill="var(--sky2)" d="M-120,318C300,300 700,326 1100,308C1400,296 1600,310 1720,304V920H-120Z"/>';
+  s+='<path fill="var(--sky3)" d="M-120,396C260,384 640,402 1000,388C1340,376 1560,392 1720,386V920H-120Z"/>';
+  s+='<g fill="#fff" opacity="var(--stars)">'+stars()+'<!--xs--></g>';
+  s+='<g data-d=".04"><circle id="orb" cx="805" cy="205" r="36" fill="var(--orb)"/><circle id="orbcut" cx="820" cy="158" r="31" fill="var(--sky)" opacity="var(--stars)"/></g>';
+  s+='<g class="clouds" data-d=".07" fill="var(--cloud)"><rect x="880" y="262" width="250" height="13" rx="6.5"/><rect x="800" y="284" width="150" height="10" rx="5"/><rect x="1140" y="330" width="170" height="11" rx="5.5"/></g>';
+  s+='<g data-d=".12">'+alps()+'</g>';
+  s+='<g data-d=".2"><path fill="var(--bachtel)" d="'+land(fB)+spruces(fB,[[-120,90],[240,470],[560,880],[925,1250],[1340,1720]],5,10)+'"/>';
+  s+='<path fill="var(--bachtel)" d="M896.6,404L898.8,352h2.4L903.4,404ZM894.5,366h11v3h-11ZM899.4,352v-14h1.2v14Z"/><circle cx="900" cy="337" r="2" fill="var(--beacon)"/></g>';
+  s+='<g data-d=".3"><path fill="var(--mid)" d="'+land(fM)+spruces(fM,[[-120,250],[330,620],[700,1010],[1090,1420],[1500,1720]],10,22)+'"/></g>';
+  s+='<g data-d=".4"><path fill="var(--water)" d="M30,607C120,587 300,586 520,587C760,588 900,591 1016,606C900,624 700,632 500,632C300,632 140,628 30,607Z"/>';
+  s+='<path d="M300,598h200M560,606h190M210,614h150M640,596h90M430,620h120" stroke="var(--glint)" stroke-width="2" stroke-linecap="round" fill="none"/>';
+  s+='<path fill="var(--field)" d="'+land(fF)+'"/>';
+  s+='<path fill="var(--field2)" d="'+strip(fF,60,520,12,40,-26)+strip(fF,330,740,56,100,-40)+strip(fF,1090,1500,12,40,-26)+strip(fF,1180,1720,74,128,-40)+'"/>';
+  s+='<path fill="var(--field3)" d="'+strip(fF,560,760,10,36,-26)+strip(fF,-120,280,58,112,-40)+strip(fF,780,1140,78,126,-40)+strip(fF,1250,1480,44,70,-30)+'"/>';
+  s+='<g fill="var(--mid)">'+hedge(function(x){return fF(x)+53},[[306,712]],4.2)+hedge(function(x){return fF(x)+10},[[1100,1300]],3.6)+hedge(function(x){return fF(x)+112},[[1150,1320]],4.6)+hedge(function(x){return fF(x)+56},[[-40,250]],4.4)+'</g>';
+  s+=village()+'</g>';
+  s+='<g data-d=".62"><path fill="var(--near)" d="'+land(fN)+'"/><g fill="var(--near)">'+[[18,1],[72,.72],[1086,.78],[1150,1.05],[1212,.8],[1266,.66]].map(function(q){return grove(q[0],fN(q[0]),q[1])}).join("")+'</g></g>';
+  s+='<g data-d=".8"><path fill="var(--fore)" d="'+land(fG)+'"/></g>';
+  s+='<g data-d="1">'+beech()+'</g>';
+  s+='<rect x="0" y="-430" width="1600" height="1330" filter="url(#grain)" opacity=".26" style="mix-blend-mode:multiply"/>';
+  var xs=""; for(var i=0;i<46;i++) xs+='<circle cx="'+f1(rr(760,1460))+'" cy="'+f1(rr(-420,0))+'" r="'+f1(rr(.9,2.2))+'"/>';
+  return s.replace("<!--xs-->",xs);
+}
+(function(){
+  var back=curve([[0,120],[120,92],[260,118],[420,96],[560,110],[700,84],[860,112],[1010,98],[1200,60]]);
+  var g=curve([[0,152],[90,110],[170,62],[250,104],[330,138],[392,141],[470,148],[560,122],[640,96],[720,122],[790,164],[822,178],[900,214],[978,178],[1014,165],[1070,140],[1140,100],[1200,80]]);
+  function prof(f){ var d="M0,250"; for(var x=0;x<=1200;x+=6) d+="L"+x+","+f1(f(x)); return d+"L1200,250Z"; }
+  var s='<path fill="#265A4F" d="'+prof(back)+'"/>';
+  s+='<path fill="#6FA6B0" d="M800,180H1000V250H800Z"/><path d="M846,192h60M915,201h44M868,209h40" stroke="#B9DBDD" stroke-width="2" stroke-linecap="round"/>';
+  s+='<path fill="#337064" d="'+prof(g)+spruces(g,[[20,140],[196,300],[520,612],[668,770],[1060,1200]],7,15)+'"/>';
+  s+='<path d="M169,62V34M165,45h8" stroke="#CFE2DB" stroke-width="1.6"/>';
+  s+='<g fill="#EAF2EE">'+[[352,137],[366,139],[380,140],[404,141],[420,143],[436,145],[1000,170],[1028,160],[1040,155]].map(function(q){return '<path d="M'+q[0]+','+(q[1]+2)+'v-7l4,-4l4,4v7z"/>'}).join("")+'</g>';
+  s+='<g fill="#E09A45"><circle cx="392" cy="141" r="7"/><circle cx="1014" cy="165" r="7"/></g><g fill="none" stroke="#E09A45" stroke-width="1.5"><circle cx="392" cy="141" r="14"/><circle cx="1014" cy="165" r="14"/></g>';
+  document.getElementById("sectArt").innerHTML=s;
+})();
+var scene=document.getElementById("scene");
+scene.innerHTML=build();
+
+/* fit svg text to real pixels */
+function fit(){
+  document.querySelectorAll("svg .fit").forEach(function(el){
+    var m=el.ownerSVGElement.getScreenCTM(); if(!m||!m.a) return;
+    el.style.fontSize=(+el.dataset.px/m.a)+"px";
+  });
+}
+var mqp=matchMedia("(max-width:480px)"), tall=false;
+/* three framings of the same drawing: phone, upright (tablet), wide */
+function frame(){
+  var h=scene.getBoundingClientRect(), a=h.width/Math.max(1,h.height), tw=Math.round(Math.min(1150,Math.max(760,1050*a)));
+  tall = !mqp.matches && a<1.18;
+  scene.classList.toggle("tall",tall);
+  scene.setAttribute("viewBox", mqp.matches ? "790 -380 640 1280" : tall ? (1530-tw)+" -150 "+tw+" 1050" : "0 0 1600 900");
+  fit(); if(document.getElementById("orb")) paint();
+}
+mqp.addEventListener("change",frame); addEventListener("resize",frame);
+
+/* phase + status */
+var forced=null;
+function paint(){
+  var ph = forced || phaseNow(), P=PAL[ph], st=status(), root=document.documentElement.style;
+  Object.keys(P).forEach(function(k){ if(k.slice(0,3)!=="orb"||k==="orb") root.setProperty("--"+k,P[k]); });
+  var orb=document.getElementById("orb"), cut=document.getElementById("orbcut");
+  var ox=(mqp.matches&&P.orbxm)||(tall&&P.orbxt)||P.orbx, oy=(mqp.matches&&P.orbym)||(tall&&P.orbyt)||P.orby;
+  orb.setAttribute("cx",ox); orb.setAttribute("cy",oy); orb.setAttribute("r",ph==="night"?30:36);
+  cut.setAttribute("cx",ox+14); cut.setAttribute("cy",oy-9); cut.setAttribute("r",27);
+  document.querySelectorAll(".pw").forEach(function(w){ w.setAttribute("fill", st.open ? "#FFD46B" : (ph==="night"?"#0B1730":"#3B4B49")); });
+  document.getElementById("sceneLabel").textContent = "Praxis – "+st.label;
+  document.getElementById("statusText").innerHTML = st.text;
+  document.getElementById("status").classList.toggle("is-open", st.open);
+  document.querySelectorAll(".demo button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.ph===ph); });
+  return st;
+}
+document.querySelectorAll(".demo button").forEach(function(b){ b.addEventListener("click",function(){ forced=b.dataset.ph; paint(); }); });
+var hp = location.hash.replace("#",""); if(PAL[hp]) forced=hp;
+
+/* ================= hours arc + table ================= */
+var arc=document.getElementById("arc"), tb=document.querySelector("#week tbody"), sel=0;
+function pt(min,r){ var a=Math.PI*(1-(min-360)/840); return [300+r*Math.cos(a), 300-r*Math.sin(a)]; }
+function seg(a,b,r){ var p=pt(a,r), q=pt(b,r); return "M"+f1(p[0])+","+f1(p[1])+"A"+r+","+r+" 0 0 1 "+f1(q[0])+","+f1(q[1]); }
+function drawArc(d, z){
+  var s='<path d="'+seg(360,1200,236)+'" fill="none" stroke="rgba(15,42,42,.22)" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>';
+  s+='<path d="M40,300H560" stroke="rgba(15,42,42,.5)" stroke-width="1.5"/>';
+  H[d].forEach(function(b){
+    s+='<path d="'+seg(b[0],b[1],236)+'" fill="none" stroke="#1F4D43" stroke-width="20"/>';
+    [b[0],b[1]].forEach(function(m,i){ var p=pt(m,272), e=pt(m,223), o=pt(m,249);
+      s+='<path d="M'+f1(e[0])+','+f1(e[1])+'L'+f1(o[0])+','+f1(o[1])+'" stroke="#1F4D43" stroke-width="2"/>';
+      s+='<text x="'+f1(p[0])+'" y="'+f1(p[1]+5)+'" font-size="15" font-weight="500" text-anchor="'+(p[0]<270?"end":p[0]>330?"start":(i?"start":"end"))+'">'+fmt(m)+'</text>'; });
+  });
+  if(d===z.day && z.min>=360 && z.min<=1200){ var n=pt(z.min,236); s+='<circle cx="'+f1(n[0])+'" cy="'+f1(n[1])+'" r="15" fill="#F2B632" stroke="#EEF3F0" stroke-width="4"/>'; }
+  s+='<text x="300" y="222" font-size="34" font-weight="500" text-anchor="middle" letter-spacing="-.5">'+DAYS[d]+'</text>';
+  var line = H[d].length ? H[d].map(function(b){return fmt(b[0])+"–"+fmt(b[1])}).join("  ·  ") : (d===5?"Termine nach Vereinbarung":"geschlossen");
+  s+='<text x="300" y="256" font-size="17" text-anchor="middle" fill-opacity=".8">'+line+'</text>';
+  s+='<text x="40" y="324" font-size="13" fill-opacity=".85">6 Uhr</text><text x="560" y="324" font-size="13" text-anchor="end" fill-opacity=".85">20 Uhr</text><text x="300" y="324" font-size="13" text-anchor="middle" fill-opacity=".85">'+(d===z.day?"heute":"")+'</text>';
+  arc.innerHTML=s;
+  tb.querySelectorAll("tr").forEach(function(r,i){ r.classList.toggle("sel",i===d); });
+}
+function buildWeek(z){
+  var s="";
+  for(var d=0;d<7;d++){
+    var v = H[d].length ? H[d].map(function(b){return fmt(b[0])+"–"+fmt(b[1])}).join(" · ") : (d===5?'<span class="muted">nach Vereinbarung</span>':'<span class="muted">geschlossen</span>');
+    s+='<tr tabindex="0" data-d="'+d+'"'+(d===z.day?' class="today"':'')+'><th scope="row">'+DAYS[d]+'</th><td>'+v+'</td></tr>';
+  }
+  tb.innerHTML=s;
+  tb.querySelectorAll("tr").forEach(function(r){
+    function go(){ drawArc(+r.dataset.d, zurich()); }
+    r.addEventListener("mouseenter",go); r.addEventListener("focus",go); r.addEventListener("click",go);
+  });
+  document.getElementById("week").addEventListener("mouseleave",function(){ drawArc(zurich().day, zurich()); });
+}
+
+/* ================= parallax ================= */
+var layers=[].slice.call(scene.querySelectorAll("[data-d]")), mx=0, sy=0, tick=false;
+function move(){ tick=false; layers.forEach(function(g){ var d=+g.dataset.d; g.setAttribute("transform","translate("+f1(-mx*d*14)+","+f1(sy*(1-d)*.16)+")"); }); }
+function req(){ if(!tick){ tick=true; requestAnimationFrame(move); } }
+var topbar=document.getElementById("top"), hero=document.getElementById("hero");
+addEventListener("scroll",function(){
+  topbar.classList.toggle("scrolled", scrollY > hero.offsetTop+hero.offsetHeight-90);
+  if(!reduce && scrollY<hero.offsetHeight){ sy=scrollY; req(); }
+},{passive:true});
+if(!reduce && matchMedia("(pointer:fine)").matches){
+  hero.addEventListener("pointermove",function(e){ mx=e.clientX/innerWidth-.5; req(); });
+}
+
+/* ================= form ================= */
+document.getElementById("rxForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=e.target, bad=[].filter.call(f.querySelectorAll("[required]"),function(i){return !i.value.trim()}), out=document.getElementById("rxDone");
+  out.hidden=false;
+  [].forEach.call(f.querySelectorAll("[required]"),function(i){ i.setAttribute("aria-invalid", !i.value.trim()); });
+  if(bad.length){ out.textContent="Bitte füllen Sie noch aus: "+bad.map(function(i){return i.closest("label").childNodes[0].textContent.trim()}).join(", ")+"."; bad[0].focus(); return; }
+  /* Entwurf: nothing is sent anywhere. No fetch, no action, no storage. */
+  out.textContent="Entwurf: In der Live-Version wird die Bestellung verschlüsselt an die Praxis übermittelt.";
+});
+
+document.getElementById("rxForm").addEventListener("input",function(e){ if(e.target.value.trim()) e.target.removeAttribute("aria-invalid"); });
+
+/* ================= map: nothing from Google until asked ================= */
+document.getElementById("mapBtn").addEventListener("click",function(){
+  var box=document.getElementById("map"), f=document.createElement("iframe");
+  f.src="https://www.google.com/maps?q=Buchgrindelstrasse+12,+8620+Wetzikon&output=embed";
+  f.title="Google Maps: Buchgrindelstrasse 12, 8620 Wetzikon"; f.loading="lazy"; f.referrerPolicy="no-referrer"; f.tabIndex=0;
+  box.innerHTML=""; box.appendChild(f); f.focus();
+  document.getElementById("mapCap").textContent="Karte von Google Maps.";
+});
+
+/* ================= go ================= */
+frame();
+var st=paint(); buildWeek(st.z); drawArc(st.z.day, st.z);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+setInterval(function(){ var s=paint(); drawArc(s.z.day,s.z); },60000);
+})();
+</script>
+</body>
+</html>

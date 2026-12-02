@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hausarztpraxis in Wetzikon – Praxen Buchgrindel | Dr. Antonescu und Dr. Lazar</title>
+<meta name="description" content="Praxen Buchgrindel, Ihre Hausarztpraxis in Wetzikon: Dr. Stefan Antonescu und Dr. Patricia Lazar. Labor, EKG, Ultraschall, digitales Röntgen und Hausbesuche. Termine telefonisch unter 043 488 03 55.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<style>
+@font-face{font-family:"Jost";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/jost-latin.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/newsreader-latin.woff2) format("woff2")}
+:root{
+  --deep:#14253d; --deep-2:#1d3454; --deepest:#0e1b2e;
+  --accent:#c6a06a; --accent-hover:#d3b07c; --accent-dark:#7d5d30; --accent-soft:#f3ece1;
+  --paper:#fbfaf7; --ink:#1b2430; --muted:#55606e; --line:#e3ddd2; --field:#cfc8bb;
+  --red:#b3271e; --white:#fff;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --wrap:1160px; --r:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font-family:var(--sans);font-size:17.5px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:3px}
+b,strong{font-weight:600}
+figure{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0;color:var(--deep);letter-spacing:-.005em;text-wrap:balance;font-variant-numeric:lining-nums}
+h2{font-size:clamp(30px,3.3vw,42px)}
+h3{font-size:25px}
+p{text-wrap:pretty}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-dark);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16.5px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--sans);transition:background .18s,color .18s,border-color .18s;white-space:nowrap}
+.btn-accent{background:var(--accent);color:var(--deep)}
+.btn-accent:hover{background:var(--accent-hover)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--deep)}
+.btn-deep{background:var(--deep);color:#fff}
+.btn-deep:hover{background:var(--deep-2)}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--deep);padding:10px 16px;z-index:50}
+.skip:focus{left:8px;top:8px}
+
+/* notice */
+.notice{background:var(--accent-soft);color:var(--deep);font-size:15.5px;line-height:1.4;border-bottom:1px solid var(--line)}
+.notice .wrap{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:11px;padding-bottom:11px}
+.notice a{font-weight:600;white-space:nowrap}
+.tag{flex:none;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 10px;opacity:.75}
+
+/* header */
+.top{position:absolute;inset:0 0 auto 0;z-index:5;color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.brand{font-family:var(--serif);font-size:25px;text-decoration:none;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand small{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a.l{text-decoration:none;font-weight:500;font-size:16px;opacity:.92}
+.nav a.l:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nav .btn{min-height:44px;padding:0 22px}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--deep);overflow:hidden}
+.hero-in{position:relative;z-index:2;padding-top:150px;padding-bottom:156px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero-fig img{width:100%;height:auto;max-width:620px;margin-left:auto;aspect-ratio:13/6;object-fit:cover;border-radius:var(--r);filter:saturate(.82) contrast(1.03);box-shadow:0 0 0 6px rgba(255,255,255,.08),0 30px 60px -24px rgba(0,0,0,.6)}
+.hero-fig figcaption{max-width:620px;margin:14px 0 0 auto;font-size:15px;color:rgba(255,255,255,.72)}
+.hero h1{color:#fff;font-size:clamp(42px,4.5vw,61px);line-height:1.06}
+.hero .eyebrow{color:var(--accent)}
+.hero p.sub{max-width:37ch;font-size:19.5px;line-height:1.55;margin:22px 0 30px;color:rgba(255,255,255,.9)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.status{display:flex;align-items:flex-start;gap:12px;margin-top:26px;font-weight:500;font-size:16.5px;line-height:1.45;min-height:48px}
+.status .dot{margin-top:7px}
+.status a{display:block;font-weight:400;font-size:15.5px;color:rgba(255,255,255,.82)}
+.status a b{color:#fff;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa4b0;flex:none}
+.is-open .dot{background:#5fd08f;box-shadow:0 0 0 5px rgba(95,208,143,.22)}
+
+/* contact card */
+.card-row{position:relative;z-index:3;margin-top:-92px}
+.contact{background:#fff;border-radius:var(--r);box-shadow:0 24px 60px -28px rgba(20,37,61,.45);display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.contact>div{padding:30px 30px;display:flex;gap:16px;min-width:0}
+.contact>div+div{border-left:1px solid var(--line)}
+.ico{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:grid;place-items:center;flex:none}
+.contact b.lab{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
+.contact .big{font-family:var(--serif);font-size:29px;color:var(--deep);text-decoration:none;line-height:1.2;font-variant-numeric:lining-nums;white-space:nowrap}
+.contact p{margin:0;font-size:16.5px;line-height:1.5}
+.contact p.sos-line{margin-top:4px;font-size:15.5px;color:var(--muted)}
+.contact p.sos-line a{color:var(--red);font-weight:600;white-space:nowrap}
+.contact a.more{display:inline-block;margin-top:6px;font-weight:600;font-size:15.5px;color:var(--accent-dark)}
+
+/* quick actions */
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.actions a{display:flex;align-items:center;gap:14px;padding:17px 20px;border-radius:var(--r);background:var(--deep);color:#fff;text-decoration:none;font-weight:600;line-height:1.3;transition:transform .18s,background .18s}
+.actions a:hover{background:var(--deep-2);transform:translateY(-2px)}
+.actions a.sos{background:var(--red)}
+.actions a.sos:hover{background:#9c1f17}
+.actions span small{display:block;font-weight:400;font-size:14.5px;opacity:.85;white-space:nowrap}
+
+section{padding:104px 0}
+.sec-head{max-width:680px;margin-bottom:48px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* about */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.about-img{position:relative}
+.about-img .frame{position:relative}
+.about-img img{height:auto;border-radius:var(--r);aspect-ratio:5/4;object-fit:cover;object-position:60% 50%;width:100%;filter:saturate(.55) contrast(1.04)}
+.about-img .frame::before{content:"";position:absolute;left:-18px;bottom:-18px;width:46%;height:46%;border-radius:var(--r);background:var(--accent-soft);z-index:-1}
+.about-img figcaption{font-size:15px;color:var(--muted);margin-top:14px}
+.badge{position:absolute;right:-18px;top:28px;background:var(--deep);color:#fff;border-radius:var(--r);padding:16px 22px;text-align:center}
+.badge b{display:block;font-family:var(--serif);font-size:36px;font-weight:400;line-height:1;color:var(--accent);font-variant-numeric:lining-nums}
+.badge span{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.about p.lead{color:var(--muted);margin:18px 0 0}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.facts li{display:flex;gap:14px;align-items:flex-start;color:var(--muted)}
+.facts svg{color:var(--accent-dark);margin-top:5px}
+.facts b{display:block;color:var(--ink)}
+
+/* gut zu wissen */
+.know{margin-top:88px}
+.know-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:1.05fr repeat(4,1fr)}
+.know-card>*{padding:26px 26px 24px;min-width:0}
+.know-card>*+*{border-left:1px solid var(--line)}
+.know-title{display:flex;flex-direction:column;justify-content:center;background:var(--accent-soft);border-radius:var(--r) 0 0 var(--r)}
+.know-title .eyebrow{margin:0 0 6px}
+.know-title h3{font-size:27px}
+.know-item b{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px;hyphens:auto}
+.know-item .val{display:block;font-family:var(--serif);font-size:21px;line-height:1.25;color:var(--deep);overflow-wrap:anywhere}
+.know-item .val a{text-decoration-thickness:1px}
+.know-item .tbd{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:16px;font-style:italic;color:#7b8591}
+.know-item .tbd::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+.know-item small{display:block;margin-top:8px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+
+/* services */
+.band{background:var(--accent-soft)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{background:#fff;border-radius:var(--r);padding:34px 32px 30px;border:1px solid var(--line);display:flex;flex-direction:column}
+.svc .ico{margin-bottom:20px}
+.svc h3{font-size:24px}
+.svc ul{list-style:none;padding:0;margin:18px 0 0}
+.svc li{padding:11px 0;border-top:1px solid var(--line);font-weight:500;font-size:17px;line-height:1.4}
+.svc li small{display:block;font-weight:400;color:var(--muted);font-size:15px}
+.svc .foot{margin:auto 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:15.5px;color:var(--muted)}
+.svc .foot a{color:var(--deep);font-weight:600;white-space:nowrap}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:32px;justify-content:center}
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px 28px 32px;text-align:center}
+.doc .ph{width:200px;height:200px;border-radius:50%;overflow:hidden;margin:0 auto 22px;border:5px solid var(--accent-soft);background:var(--deep)}
+.doc .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.03)}
+.doc .t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.doc h3{margin:6px 0 12px;font-size:27px}
+.doc p{margin:0;color:var(--muted);font-size:16.5px}
+.doc p b{color:var(--accent-dark)}
+
+/* hours */
+.deep{background:var(--deep);color:#fff}
+.deep h2{color:#fff}
+.deep .eyebrow{color:var(--accent)}
+.hours>*{min-width:0}
+.hours{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums;margin-top:28px}
+td,th{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.16);text-align:left;font-size:17.5px;font-weight:400;white-space:nowrap}
+th{font-weight:600;width:36%}
+td:last-child{text-align:right}
+td.off{color:rgba(255,255,255,.62)}
+th .ds{display:none}
+tr.today th,tr.today td{color:var(--accent)}
+tr.today th::after{content:"Heute";margin-left:10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--deep);padding:3px 9px;border-radius:999px;vertical-align:2px}
+.note{color:rgba(255,255,255,.8);font-size:16px;margin:18px 0 0}
+.note a{color:#fff;white-space:nowrap}
+.sos-card{background:#fff;color:var(--ink);border-radius:var(--r);padding:32px;border-top:6px solid var(--red);scroll-margin-top:40px}
+.sos-card b.lab{font-size:16px;display:block;line-height:1.35}
+.sos-card a.n{font-family:var(--serif);font-size:42px;line-height:1.15;color:var(--deep);text-decoration:none;display:block;margin:8px 0 20px;font-variant-numeric:lining-nums;white-space:nowrap}
+.sos-card .life{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:18px;font-weight:600;color:var(--red);line-height:1.3}
+.sos-card .life a{font-family:var(--serif);font-size:32px;line-height:1.3;background:var(--red);color:#fff;text-decoration:none;border-radius:999px;padding:2px 24px;font-variant-numeric:lining-nums;flex:none}
+
+/* form */
+.formgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:start}
+.formgrid .intro{color:var(--muted);margin:18px 0 0}
+.small{font-size:15.5px;color:var(--muted)}
+.small a,.nb{white-space:nowrap}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+label{font-weight:600;font-size:15.5px;display:block}
+label input,label textarea{margin-top:7px;display:block}
+label.full{grid-column:1/-1}
+label span{font-weight:400;color:var(--muted)}
+input,textarea{font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1.5px solid var(--field);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+input.bad,textarea.bad{border-color:var(--red)}
+textarea{min-height:104px;resize:vertical}
+form .btn{justify-self:start}
+.msg{grid-column:1/-1;margin:0;padding:14px 16px;border-radius:10px;font-size:16px;line-height:1.45}
+.msg.err{background:#fbeceb;color:#8c1d16;font-weight:500}
+.msg.draft{background:var(--accent-soft);color:var(--deep)}
+.msg.draft b{font-weight:600}
+
+/* route */
+.route{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px}
+.box h3{margin-bottom:14px}
+.box p{margin:0 0 6px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{padding:10px 0;border-top:1px solid var(--line)}
+.box li:first-child{border-top:0;padding-top:0}
+.mapbox{grid-column:1/-1;position:relative;padding:0;overflow:hidden;min-height:320px;display:grid;place-items:center}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapcta{position:relative;background:#fff;border-radius:var(--r);padding:22px 26px;display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:0 18px 40px -20px rgba(20,37,61,.5);margin:24px}
+.mapcta small{color:var(--muted);font-size:14.5px}
+.revlink{grid-column:1/-1;margin:0;font-size:16px}
+.sister{background:var(--deep);color:#fff;border-color:transparent;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap}
+.sister .eyebrow{color:var(--accent);margin:0}
+.sister h3{margin:4px 0 0;color:#fff}
+
+footer{background:var(--deepest);color:rgba(255,255,255,.78);padding:30px 0;font-size:15.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+footer a{color:#fff}
+.draft-tag{margin-left:auto;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+.mbar{display:none}
+
+@media (max-width:1100px){
+  .know-card{grid-template-columns:repeat(4,1fr)}
+  .know-title{grid-column:1/-1;border-radius:var(--r) var(--r) 0 0;padding-top:20px;padding-bottom:18px}
+  .know-title+.know-item{border-left:0}
+  .know-item{border-top:1px solid var(--line)}
+  .nav{gap:22px}
+}
+@media (max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:36px;padding-top:128px}
+  .hero-fig img,.hero-fig figcaption{max-width:none}
+  .hero p.sub{max-width:46ch}
+  .nav a.l{display:none}
+  .contact>div{flex-direction:column;gap:12px;padding:24px 22px}
+  .contact .big{font-size:26px}
+  .actions{grid-template-columns:1fr 1fr}
+  .about,.hours,.formgrid,.route{grid-template-columns:1fr;gap:40px}
+  .about-img img{aspect-ratio:16/9;object-position:50% 50%}
+  .cols{grid-template-columns:1fr}
+  .svc .foot{margin-top:18px}
+  .badge{right:12px}
+  .know{margin-top:64px}
+  .know-card{grid-template-columns:1fr 1fr}
+  .know-item:nth-child(odd){border-left:1px solid var(--line)}
+  .know-item:nth-child(even){border-left:0}
+  section{padding:76px 0}
+  .mapbox{grid-column:auto}
+}
+@media (max-width:720px){
+  .contact{grid-template-columns:1fr}
+  .contact>div{flex-direction:row;gap:16px}
+  .contact>div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:620px){
+  body{font-size:17px;padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:70px}
+  .wrap{padding-left:20px;padding-right:20px}
+  .notice{font-size:14.5px}
+  .notice .wrap{align-items:flex-start;justify-content:flex-start;padding-top:10px;padding-bottom:10px}
+  .notice .tag{margin-top:1px}
+  .top .wrap{height:68px}
+  .brand{font-size:23px}
+  .brand small{display:none}
+  .nav .btn{display:none}
+  .hero-in{padding-top:92px;padding-bottom:128px;gap:32px}
+  .hero h1{font-size:clamp(38px,11.4vw,46px)}
+  .hero p.sub{font-size:18px;margin:18px 0 26px}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .actions{gap:10px;margin-top:14px}
+  .actions a{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 14px 13px;font-size:16px}
+  .actions span small{font-size:13.5px}
+  section{padding:64px 0}
+  .sec-head{margin-bottom:32px}
+  .about-img .frame::before{left:-10px;bottom:-10px}
+  .badge{right:10px;top:14px;padding:12px 16px}
+  .badge b{font-size:30px}
+  .know-card{grid-template-columns:1fr}
+  .know-card>*{padding:18px 20px}
+  .know-item:nth-child(odd){border-left:0}
+  .team{grid-template-columns:1fr}
+  .svc{padding:26px 22px 22px}
+  form{grid-template-columns:1fr;padding:22px 20px}
+  .box{padding:26px 22px}
+  .sos-card{padding:24px 22px}
+  .sos-card a.n{font-size:36px}
+  .sos-card .life a{font-size:28px;padding:2px 18px}
+  td,th{font-size:16px;padding:13px 0}
+  th{width:auto}
+  th .dl{display:none}
+  th .ds{display:inline}
+  tr.today th::after{font-size:10.5px;padding:2px 7px;margin-left:8px}
+  .sister .btn{width:100%;justify-content:center}
+  footer .wrap{gap:8px 22px}
+  .draft-tag{margin-left:0}
+  .mbar{display:grid;grid-template-columns:1.3fr 1fr 1fr;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--deep);box-shadow:0 -8px 24px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom)}
+  .mbar a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .mbar a:first-child{background:var(--accent);color:var(--deep)}
+  .mbar a+a{border-left:1px solid rgba(255,255,255,.16)}
+}
+@media (max-width:350px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .actions span small{white-space:normal}
+  td .dl{display:none}
+  .mapcta{margin:12px;padding:18px 14px}
+  .mapcta .btn{white-space:normal;padding:8px 18px;font-size:15.5px}
+  .sos-card a.n{font-size:32px}
+  td,th{font-size:15px}
+  .contact>div{padding:20px 18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#praxis">Zum Inhalt</a>
+
+<div class="notice" id="notice" role="note" hidden><div class="wrap"><span class="tag" id="noticeTag" hidden></span><span id="noticeText"></span></div></div>
+
+<main id="top">
+<div class="hero">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">Praxen Buchgrindel <small>Wetzikon</small></a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a class="l" href="#praxis">Praxis</a>
+        <a class="l" href="#leistungen">Leistungen</a>
+        <a class="l" href="#team">Team</a>
+        <a class="l" href="#zeiten">Sprechstunden</a>
+        <a class="l" href="#anfahrt">Anfahrt</a>
+        <a class="btn btn-accent" href="tel:+41434880355"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>043 488 03 55</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap hero-in">
+   <div>
+    <p class="eyebrow">Hausarztpraxis · Robenhausen</p>
+    <h1>Ihre Hausarztpraxis in Wetzikon</h1>
+    <p class="sub">Persönliche Beratung zu Ihren Gesundheitsfragen. Bei uns steht der Mensch mit seinen Beschwerden im Vordergrund – wir begleiten Sie bestmöglich.</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="tel:+41434880355"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Termin vereinbaren</a>
+      <a class="btn btn-ghost" href="#rezept">Rezept bestellen</a>
+    </div>
+    <div class="status" id="status" aria-live="polite"><span class="dot"></span><span><span id="statusText">Termine telefonisch unter 043 488 03 55</span><a id="statusSos" href="tel:0800336655" hidden>Notfall ausserhalb der Öffnungszeiten: <b>0800 33 66 55</b></a></span></div>
+   </div>
+   <figure class="hero-fig">
+    <img src="team.jpg" width="1300" height="600" alt="Dr. Stefan Antonescu, Dr. Patricia Lazar und zwei Praxisassistentinnen am Empfang">
+    <figcaption>Dr. Antonescu, Dr. Lazar und das Praxisteam am Empfang.</figcaption>
+   </figure>
+  </div>
+</div>
+
+<div class="wrap card-row">
+  <div class="contact">
+    <div>
+      <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+      <div><b class="lab">Termine telefonisch</b><a class="big" href="tel:+41434880355">043 488 03 55</a><p>Samstag: Termine nach Vereinbarung</p></div>
+    </div>
+    <div>
+      <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span>
+      <div><b class="lab">Adresse</b><p><strong>Buchgrindelstrasse 12</strong><br>8620 Wetzikon</p><a class="more" href="#anfahrt">Anfahrt und Parkplätze</a></div>
+    </div>
+    <div>
+      <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <div><b class="lab">Heute</b><p><strong id="todayHours">Montag bis Freitag</strong><br><span id="todayNote">Sprechstunden siehe unten</span></p><p class="sos-line" id="todaySos" hidden>Notfall: <a href="tel:0800336655">0800 33 66 55</a></p><a class="more" href="#zeiten">Alle Sprechstunden</a></div>
+    </div>
+  </div>
+  <div class="actions">
+    <a href="tel:+41434880355"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Anrufen<small>043 488 03 55</small></span></a>
+    <a href="#zeiten"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sprechstunden<small>Montag bis Freitag</small></span></a>
+    <a href="#rezept"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg><span>Rezept bestellen<small>Dauermedikamente</small></span></a>
+    <a class="sos" href="#notfall"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Notfall<small>0800 33 66 55 · 144</small></span></a>
+  </div>
+</div>
+
+<section id="praxis">
+  <div class="wrap about">
+    <figure class="about-img">
+      <div class="frame">
+        <img src="slide-443258.jpg" width="1980" height="600" alt="Sprechzimmer mit Untersuchungsliege und Holzregal">
+        <div class="badge"><b>2000</b><span>gegründet</span></div>
+      </div>
+      <figcaption>Sprechzimmer mit Untersuchungsliege.</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">Die Praxis</p>
+      <h2>Hausärztlich betreut, mit zwei Facharzttiteln im Haus</h2>
+      <p class="lead">Die Praxis im Quartier Robenhausen wurde 2000 gegründet. Seit dem 1.&nbsp;April 2020 führen Dr.&nbsp;Patricia Lazar und Dr.&nbsp;Stefan Antonescu sie gemeinsam.</p>
+      <ul class="facts">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span><b>Chirurgie &amp; Anästhesie</b>Zwei Hausärzte mit Facharzttitel: Chirurgie FMH und Anästhesiologie FMH.</span></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span><b>Röntgen im Haus</b>Digitale Röntgenuntersuchungen direkt in der Praxis.</span></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span><b>Gut erreichbar</b>Bus 852 und 853, kostenlose Parkplätze inklusive Rollstuhlplatz.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap know" id="gut-zu-wissen">
+    <div class="know-card">
+      <div class="know-title"><p class="eyebrow">Auf einen Blick</p><h3>Gut zu wissen</h3></div>
+      <!-- OFFEN: Die vier Angaben unten liefert die Praxis. Wert in .val eintragen, Klasse "tbd" entfernen. -->
+      <div class="know-item"><b>Neue Patienten</b><span class="val"><span class="tbd">Angabe folgt</span></span><small>Aufnahme neuer Patientinnen und Patienten</small></div>
+      <div class="know-item"><b>Sprachen</b><span class="val"><span class="tbd">Angabe folgt</span></span><small>Sprachen in der Sprechstunde</small></div>
+      <div class="know-item"><b>Versicherung</b><span class="val"><span class="tbd">Angabe folgt</span></span><small>Hausarztmodell, Ärztenetze</small></div>
+      <div class="know-item"><b>Sichere E-Mail (HIN)</b><span class="val"><span class="tbd">Angabe folgt</span></span><small>Verschlüsselte Adresse der Praxis</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="leistungen" class="band">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">Leistungen</p>
+      <h2>Abklärung und Behandlung an einem Ort</h2>
+    </div>
+    <div class="cols">
+      <div class="svc">
+        <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></svg></span>
+        <h3>Abklärung &amp; Diagnostik</h3>
+        <ul><li>Laboruntersuchungen</li><li>EKG</li><li>Sonographie<small>Ultraschall</small></li><li>Duplexsonographie<small>Abklärung von Venen- und Arterienerkrankungen</small></li><li>Digitale Röntgenuntersuchungen</li><li>Schlafapnoe-Abklärungen</li></ul>
+      </div>
+      <div class="svc">
+        <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <h3>Behandlung</h3>
+        <ul><li>Impfungen</li><li>Infusionen</li><li>Chronische Wundbehandlung</li><li>Kleine operative Eingriffe</li><li>Ozontherapie<small>Infiltration und Eigenbluttherapie</small></li><li>Medikamentenabgabe</li></ul>
+      </div>
+      <div class="svc">
+        <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></span>
+        <h3>Abklärungen &amp; Hausbesuche</h3>
+        <ul><li>Präoperative, anästhesiologische Abklärungen</li><li>Verkehrsmedizinische Untersuchungen<small>Gruppe 1 und 2</small></li><li>Hausbesuche</li></ul>
+        <p class="foot">Termine telefonisch unter <a href="tel:+41434880355">043 488 03 55</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">Team</p>
+      <h2>Ihre Ärztin, Ihr Arzt</h2>
+    </div>
+    <div class="team">
+      <article class="doc">
+        <div class="ph"><img src="antonescu-desk.jpg" width="600" height="600" alt="Porträt von Dr. Stefan Tudor Antonescu"></div>
+        <div class="t">Dr. med. (RO)</div>
+        <h3>Stefan Tudor Antonescu</h3>
+        <p>Praktischer Arzt FMH<br><b>Facharzt für Chirurgie FMH</b></p>
+      </article>
+      <article class="doc">
+        <div class="ph"><img src="lazar-desk.jpg" width="460" height="460" alt="Porträt von Dr. Patricia Lazar"></div>
+        <div class="t">Dr. med. (RO)</div>
+        <h3>Patricia Lazar</h3>
+        <p>Praktische Ärztin FMH<br><b>Fachärztin für Anästhesiologie FMH</b></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="zeiten" class="deep">
+  <div class="wrap hours">
+    <div>
+      <p class="eyebrow">Sprechstunden</p>
+      <h2>Wann wir für Sie da sind</h2>
+      <table>
+        <tbody id="hoursBody">
+          <tr><th scope="row">Montag</th><td>8.00–12.00</td><td>13.00–17.30</td></tr>
+          <tr><th scope="row">Dienstag</th><td>8.00–12.00</td><td>13.00–18.00</td></tr>
+          <tr><th scope="row">Mittwoch</th><td>8.00–13.00</td><td class="off">geschlossen</td></tr>
+          <tr><th scope="row">Donnerstag</th><td>8.00–12.00</td><td>13.00–17.30</td></tr>
+          <tr><th scope="row">Freitag</th><td>8.00–12.00</td><td>13.00–16.00</td></tr>
+          <tr><th scope="row">Samstag</th><td colspan="2">Termine nach Vereinbarung</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Termine telefonisch unter <a href="tel:+41434880355">043 488 03 55</a>. Samstag: Termine nach Vereinbarung.</p>
+    </div>
+    <div class="sos-card" id="notfall">
+      <b class="lab">Medizinischer Notfall ausserhalb der Öffnungszeiten</b>
+      <a class="n" href="tel:0800336655">0800 33 66 55</a>
+      <div class="life"><span>Lebensbedrohlicher Notfall</span><a href="tel:144">144</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="rezept">
+  <div class="wrap formgrid">
+    <div>
+      <p class="eyebrow">Wiederholungsrezept</p>
+      <h2>Rezept bestellen</h2>
+      <p class="intro">Für Medikamente, die Sie bereits von uns erhalten. Bei Rückfragen rufen wir Sie an.</p>
+      <p class="small">Aus Datenschutzgründen geben wir per <span class="nb">E-Mail</span> keine medizinischen Auskünfte. Bitte rufen Sie uns an: <a href="tel:+41434880355">043 488 03 55</a>.</p>
+    </div>
+    <!-- Entwurf: Das Formular hat keine action und sendet nichts. Der Submit wird im Skript abgefangen. -->
+    <form id="rx" novalidate>
+      <label>Vorname<input name="vorname" autocomplete="given-name" required></label>
+      <label>Name<input name="name" autocomplete="family-name" required></label>
+      <label>Geburtsdatum<input name="geb" placeholder="TT.MM.JJJJ" inputmode="numeric" autocomplete="bday" required></label>
+      <label>Telefon für Rückfragen<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label class="full">Medikament <span>– Name, Stärke und Packungsgrösse</span><textarea name="med" required></textarea></label>
+      <label class="full">Bemerkung <span>– freiwillig</span><input name="bem"></label>
+      <button class="btn btn-deep" type="submit">Rezept anfragen</button>
+      <p class="msg err" id="rxErr" role="alert" hidden>Bitte füllen Sie die markierten Felder aus.</p>
+      <p class="msg draft" id="rxDraft" role="status" hidden><b>Entwurf:</b> In der Live-Version wird die Bestellung verschlüsselt an die Praxis übermittelt.</p>
+    </form>
+  </div>
+</section>
+
+<section id="anfahrt" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Anfahrt &amp; Kontakt</p>
+      <h2>So finden Sie uns</h2>
+    </div>
+    <div class="route">
+      <div class="box">
+        <h3>Adresse</h3>
+        <p><strong>Praxen Buchgrindel</strong><br>Buchgrindelstrasse 12<br>8620 Wetzikon</p>
+        <p style="margin-top:14px">Telefon <a href="tel:+41434880355">043 488 03 55</a><br><a href="mailto:info@praxen-buchgrindel.ch">info@praxen-buchgrindel.ch</a></p>
+        <p style="margin-top:20px"><a class="btn btn-deep" href="https://www.google.com/maps/dir/?api=1&destination=Buchgrindelstrasse+12,+8620+Wetzikon" rel="noopener noreferrer">Route planen</a></p>
+      </div>
+      <div class="box">
+        <h3>Mit Bus oder Auto</h3>
+        <ul>
+          <li><strong>Bus 852</strong> via Robenhausen</li>
+          <li><strong>Bus 853</strong> via Bahnhofstrasse</li>
+          <li><strong>Parkplätze kostenlos</strong>, inklusive Rollstuhlplatz, beschriftet mit «Besucher Arzt»</li>
+        </ul>
+      </div>
+      <div class="box mapbox" id="mapbox">
+        <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="800" height="300" fill="#e9e2d4"/>
+          <path d="M-20 210 C160 190 300 240 470 200 S720 150 830 170" fill="none" stroke="#fff" stroke-width="22"/>
+          <path d="M260 -20 C280 80 330 150 400 205 S470 290 480 330" fill="none" stroke="#fff" stroke-width="14"/>
+          <path d="M560 -20 C540 60 600 120 590 180" fill="none" stroke="#fff" stroke-width="10"/>
+          <path d="M-20 80 C120 60 200 100 300 70" fill="none" stroke="#fff" stroke-width="10"/>
+        </svg>
+        <div class="mapcta">
+          <strong>Buchgrindelstrasse 12, 8620 Wetzikon</strong>
+          <button type="button" class="btn btn-deep" id="mapload">Karte laden (Google Maps)</button>
+          <small>Erst beim Klick werden Daten an Google übertragen.</small>
+        </div>
+      </div>
+      <p class="revlink"><a href="https://www.google.com/maps/search/?api=1&query=Praxen+Buchgrindel+Buchgrindelstrasse+12+8620+Wetzikon" rel="noopener noreferrer">Bewertungen auf Google ansehen</a></p>
+      <div class="box sister">
+        <div><p class="eyebrow">Schwesterpraxis</p><h3>Hausarztpraxis Dr. medic. (RO) Lazar, Oberrieden</h3></div>
+        <a class="btn btn-accent" href="../oberrieden-b/index.html">Zur Praxis in Oberrieden</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Praxen Buchgrindel, Wetzikon</span>
+    <a href="#" title="folgt">Impressum</a>
+    <a href="#" title="folgt">Datenschutz</a>
+    <span>Diese Website setzt keine Tracking-Cookies.</span>
+    <span class="draft-tag">Entwurf</span>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Schnellzugriff">
+  <a href="tel:+41434880355">Anrufen</a>
+  <a href="#zeiten">Zeiten</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Buchgrindelstrasse+12,+8620+Wetzikon" rel="noopener noreferrer">Route</a>
+</nav>
+
+<script>
+/* ---------- Einstellungen der Praxis ---------- */
+
+/* Hinweis ganz oben (Ferien, Abwesenheit). Kein Hinweis: var NOTICE = null;
+   tag ist freiwillig; Telefonnummern im Text werden automatisch anklickbar. */
+var NOTICE = { tag: "Beispiel", text: "Die Praxis bleibt vom 24.12. bis 2.1. geschlossen. Notfall: 0800 33 66 55" };
+
+/* Sprechstunden in Minuten ab Mitternacht, 1 = Montag … 5 = Freitag. */
+var HOURS = {1:[[480,720],[780,1050]],2:[[480,720],[780,1080]],3:[[480,780]],4:[[480,720],[780,1050]],5:[[480,720],[780,960]]};
+/* Samstag ohne feste Sprechstunde, aber Termine nach Vereinbarung. */
+var SATURDAY_BY_APPOINTMENT = true;
+var MAP_ADDRESS = "Buchgrindelstrasse 12, 8620 Wetzikon";
+
+/* ---------- ab hier keine Einstellungen mehr ---------- */
+(function(){
+  var DAYS=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+  var SHORT=["So","Mo","Di","Mi","Do","Fr","Sa"];
+  function $(id){return document.getElementById(id)}
+  function f(m){var h=Math.floor(m/60),x=m%60;return h+"."+(x<10?"0":"")+x}
+  function span(s){return f(s[0])+"–"+f(s[1])}
+
+  /* Hinweisbanner */
+  if(NOTICE&&NOTICE.text){
+    var esc=String(NOTICE.text).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});
+    $("noticeText").innerHTML=esc.replace(/\b0\d{2,3}(?: \d{2,3}){2,3}\b/g,function(n){
+      var d=n.replace(/ /g,"");return '<a href="tel:'+(d.indexOf("0800")===0?d:"+41"+d.slice(1))+'">'+n+"</a>"});
+    if(NOTICE.tag){$("noticeTag").textContent=NOTICE.tag;$("noticeTag").hidden=false}
+    $("notice").hidden=false;
+  }
+
+  /* Uhrzeit in Europe/Zurich; Testuhr: ?now=2026-12-02T12:30 (Zürcher Ortszeit) */
+  function zurichNow(){
+    var m=/[?&]now=(\d{4})-(\d{2})-(\d{2})T(\d{1,2}):(\d{2})/.exec(location.search);
+    if(m)return {d:new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).getUTCDay(),now:(+m[4])*60+ +m[5]};
+    var p={};
+    new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Zurich",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false})
+      .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return {d:{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday],now:(+p.hour%24)*60+ +p.minute};
+  }
+  function nextOpening(d){
+    for(var k=1;k<=7;k++){var nd=(d+k)%7;if(HOURS[nd])return (k===1?"morgen":"am "+DAYS[nd])+" um "+f(HOURS[nd][0][0])+" Uhr"}
+    return "";
+  }
+  function status(d,now){
+    var segs=HOURS[d]||[],i,last;
+    for(i=0;i<segs.length;i++)if(now>=segs[i][0]&&now<segs[i][1])return {open:true,text:"Jetzt geöffnet bis "+f(segs[i][1])+" Uhr"};
+    if(!segs.length){
+      if(d===6&&SATURDAY_BY_APPOINTMENT)return {open:false,text:"Samstag: Termine nur nach Vereinbarung – Sprechstunde wieder "+nextOpening(d).replace(" um "," ab ")};
+      return {open:false,text:"Heute geschlossen – öffnet "+nextOpening(d)};
+    }
+    if(now<segs[0][0])return {open:false,text:"Noch geschlossen – öffnet heute um "+f(segs[0][0])+" Uhr"};
+    for(i=1;i<segs.length;i++)if(now<segs[i][0])return {open:false,text:"Mittagspause – wieder geöffnet ab "+f(segs[i][0])+" Uhr"};
+    last=segs[segs.length-1][1];
+    if(last<=810&&now<1080)return {open:false,text:"Heute Nachmittag geschlossen – öffnet "+nextOpening(d)};
+    return {open:false,text:"Geschlossen – öffnet "+nextOpening(d)};
+  }
+
+  var z=zurichNow(),d=z.d,st=status(d,z.now);
+
+  /* Tabelle */
+  var rows="",i,s,cls;
+  for(i=1;i<=5;i++){
+    s=HOURS[i];if(!s)continue;
+    cls=i===d?' class="today"':"";
+    rows+="<tr"+cls+'><th scope="row"><span class="dl">'+DAYS[i]+'</span><span class="ds" aria-hidden="true">'+SHORT[i]+"</span></th><td>"+span(s[0])+"</td>"+
+      (s[1]?"<td>"+span(s[1])+"</td>":(s[0][1]<=810?'<td class="off"><span class="dl">nachmittags </span>geschlossen</td>':'<td class="off">durchgehend</td>'))+"</tr>";
+  }
+  if(SATURDAY_BY_APPOINTMENT)rows+="<tr"+(d===6?' class="today"':"")+'><th scope="row"><span class="dl">Samstag</span><span class="ds" aria-hidden="true">Sa</span></th><td colspan="2">Termine nach Vereinbarung</td></tr>';
+  $("hoursBody").innerHTML=rows;
+
+  /* Status im Kopf und in der Karte «Heute» */
+  if(st.open)$("status").classList.add("is-open");
+  $("statusText").textContent=st.text;
+  $("statusSos").hidden=st.open;
+  $("todayHours").textContent=HOURS[d]?HOURS[d].map(span).join(" · "):(d===6&&SATURDAY_BY_APPOINTMENT?"Termine nach Vereinbarung":"Geschlossen");
+  $("todayNote").textContent=st.text;
+  $("todaySos").hidden=st.open;
+
+  /* Rezeptformular: sendet nichts (Entwurf) */
+  $("rx").addEventListener("submit",function(e){
+    e.preventDefault();
+    var ok=true;
+    [].forEach.call(this.querySelectorAll("[required]"),function(el){var bad=!el.value.trim();el.classList.toggle("bad",bad);if(bad)ok=false});
+    $("rxErr").hidden=ok;
+    $("rxDraft").hidden=false;
+  });
+
+  /* Karte: Google wird erst nach dem Klick geladen */
+  $("mapload").addEventListener("click",function(){
+    var fr=document.createElement("iframe");
+    fr.title="Karte: "+MAP_ADDRESS;fr.referrerPolicy="no-referrer";
+    fr.src="https://www.google.com/maps?q="+encodeURIComponent(MAP_ADDRESS)+"&output=embed";
+    var b=$("mapbox");b.innerHTML="";b.appendChild(fr);
+  });
+})();
+</script>
+</body>
+</html>
