@@ -96,7 +96,8 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
 @media (max-width:600px){
   table{font-size:13px}
   th{font-size:11px;letter-spacing:0}
-  th,td{padding:8px 7px}
+  th,td{padding:8px 6px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+  td[style]{min-width:0!important}
   td.n{white-space:normal}
   td.yes::before,td.no::before{margin-right:3px}
 }
