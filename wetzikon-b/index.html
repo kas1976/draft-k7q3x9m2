@@ -311,12 +311,12 @@ footer a{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 a[href^="mailto:"]{overflow-wrap:anywhere}
-</style>
+.map:not(:has(iframe)){aspect-ratio:auto;min-height:110px;display:grid;align-items:center}.map .load{position:static}.mapbox:not(:has(iframe)){min-height:100px}#offerBack{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}</style>
 </head>
 <body>
 <a class="skip" href="#praxis">Zum Inhalt</a>
 
-<div class="notice" id="notice" role="note" hidden><div class="wrap"><span class="tag" id="noticeTag" hidden></span><span id="noticeText"></span></div></div>
+<div class="notice" id="notice" role="note" hidden><div class="wrap"><span class="tag" id="noticeTag" hidden></span><span id="noticeText"></span> <a id="offerBack" href="../angebot/#entwuerfe">Entwürfe vergleichen</a></div></div>
 
 <main id="top">
 <div class="hero">
@@ -527,7 +527,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
         </ul>
       </div>
       <div class="box mapbox" id="mapbox">
-        <iframe src="https://www.google.com/maps?q=Buchgrindelstrasse+12,+8620+Wetzikon&output=embed" title="Karte: Buchgrindelstrasse 12, 8620 Wetzikon" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <div class="mapcta"><button class="btn btn-deep" type="button" id="mapload">Karte laden</button><small>Beim Laden wird eine Verbindung zu Google Maps hergestellt.</small></div>
       </div>
       <p class="revlink"><a href="https://www.google.com/maps/search/?api=1&query=Praxen+Buchgrindel+Buchgrindelstrasse+12+8620+Wetzikon" rel="noopener noreferrer">Standort auf Google Maps ansehen</a></p>
       <div class="box sister">
@@ -560,7 +560,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 
 /* Hinweis ganz oben (Ferien, Abwesenheit). Kein Hinweis: var NOTICE = null;
    tag ist freiwillig; Telefonnummern im Text werden automatisch anklickbar. */
-var NOTICE = { tag: "Beispiel", text: "Hier erscheinen aktuelle Ferienmeldungen der Praxis." };
+var NOTICE = { tag: "Beispiel", text: "So könnte Ihr Ferienhinweis aussehen." };
 
 /* Sprechstunden in Minuten ab Mitternacht, 1 = Montag … 5 = Freitag. */
 var HOURS = {1:[[480,720],[780,1050]],2:[[480,720],[780,1080]],3:[[480,780]],4:[[480,720],[780,1050]],5:[[480,720],[780,960]]};
@@ -651,5 +651,14 @@ var MAP_ADDRESS = "Buchgrindelstrasse 12, 8620 Wetzikon";
   });
 })();
 </script>
-</body>
+<script>
+if (new URLSearchParams(location.search).get('offer') === 'en') {
+  const back = document.getElementById('offerBack');
+  back.href = '../angebot/en.html#entwuerfe';
+  back.textContent = 'Compare designs';
+  document.querySelectorAll('a[href^="../"][href$="/index.html"]').forEach(link => {
+    link.search = '?offer=en';
+  });
+}
+</script></body>
 </html>

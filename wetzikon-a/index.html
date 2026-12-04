@@ -324,14 +324,14 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
   *,.scene *{transition:none!important}
 }
 a[href^="mailto:"]{overflow-wrap:anywhere}
-</style>
+.map:not(:has(iframe)){aspect-ratio:auto;min-height:110px;display:grid;align-items:center}.map .load{position:static}.mapbox:not(:has(iframe)){min-height:100px}#offerBack{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}</style>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 
 <!-- Hinweis (Ferien, Abwesenheit): Text steht in der Konstante NOTICE am Anfang des Skripts. NOTICE = null blendet den Balken aus. -->
 <aside class="notice" id="notice" aria-label="Hinweis der Praxis" hidden>
-  <div class="wrap"><span class="tag" id="noticeTag"></span><p id="noticeText"></p></div>
+  <div class="wrap"><span class="tag" id="noticeTag"></span><p id="noticeText"></p><a id="offerBack" href="../angebot/#entwuerfe">Entwürfe vergleichen</a></div>
 </aside>
 
 <header class="top" id="top">
@@ -539,7 +539,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
       </div>
       <div>
         <div class="map" id="map">
-          <iframe src="https://www.google.com/maps?q=Buchgrindelstrasse+12,+8620+Wetzikon&output=embed" title="Google Maps: Buchgrindelstrasse 12, 8620 Wetzikon" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="load"><button type="button" id="mapBtn">Karte laden</button><small>Beim Laden wird eine Verbindung zu Google Maps hergestellt.</small></div>
         </div>
         <p class="mapcap" id="mapCap">Karte von Google Maps.</p>
       </div>
@@ -583,7 +583,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
    One constant. Set NOTICE = null to hide the banner.
    text: the notice (a phone number in it becomes a tel: link). tag: small label, "" for none. */
 var NOTICE = {
-  text: "Hier erscheinen aktuelle Ferienmeldungen der Praxis.",
+  text: "So könnte Ihr Ferienhinweis aussehen.",
   tag: "Beispiel"
 };
 (function(){
@@ -907,5 +907,14 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 setInterval(function(){ var s=paint(); drawArc(s.z.day,s.z); },60000);
 })();
 </script>
-</body>
+<script>
+if (new URLSearchParams(location.search).get('offer') === 'en') {
+  const back = document.getElementById('offerBack');
+  back.href = '../angebot/en.html#entwuerfe';
+  back.textContent = 'Compare designs';
+  document.querySelectorAll('a[href^="../"][href$="/index.html"]').forEach(link => {
+    link.search = '?offer=en';
+  });
+}
+</script></body>
 </html>
