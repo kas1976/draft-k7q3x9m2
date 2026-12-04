@@ -323,6 +323,7 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
   html{scroll-behavior:auto}
   *,.scene *{transition:none!important}
 }
+a[href^="mailto:"]{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -343,7 +344,7 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
       <a href="#aerzte">Ärzte</a>
       <a href="#leistungen">Leistungen</a>
       <a href="#zeiten">Sprechstunden</a>
-      <a href="#rezept">Rezept bestellen</a>
+      <a href="#rezept">Rezept anfragen</a>
       <a href="#anfahrt">Anfahrt</a>
     </nav>
     <a class="tel" href="tel:+41434880355">043 488 03 55</a>
@@ -410,7 +411,7 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
       <div><dt>Neue Patienten</dt><dd class="tbd">Angabe folgt</dd></div>
       <div><dt>Sprachen</dt><dd class="tbd">Angabe folgt</dd></div>
       <div><dt>Versicherungsmodelle</dt><dd class="tbd">Angabe folgt</dd></div>
-      <div><dt>Sichere E-Mail (HIN)</dt><dd class="tbd">Angabe folgt</dd></div>
+      <div><dt>E-Mail</dt><dd><a href="mailto:info@praxen-buchgrindel.ch">info@praxen-buchgrindel.ch</a></dd></div>
     </dl>
   </div>
 </section>
@@ -486,18 +487,19 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
 <section class="rx" id="rezept">
   <div class="wrap">
     <div>
-      <h2>Rezept bestellen</h2>
-      <p>Für Medikamente, die Sie bereits von uns erhalten. Wir melden uns telefonisch, falls etwas unklar ist.</p>
+      <h2>Rezept anfragen</h2>
+      <p>Für bestehende Patientinnen und Patienten dieser Praxis, die ein bereits von uns verschriebenes Medikament erneut benötigen. Wir melden uns telefonisch, falls etwas unklar ist.</p>
       <p class="fine">Aus Datenschutzgründen geben wir per E-Mail keine medizinischen Auskünfte. Bitte rufen Sie uns an: <a class="num" href="tel:+41434880355">043 488 03 55</a></p>
     </div>
     <form id="rxForm" novalidate>
-      <label>Vorname<input name="vorname" autocomplete="given-name" required></label>
-      <label>Name<input name="name" autocomplete="family-name" required></label>
-      <label>Geburtsdatum<input name="geb" placeholder="TT.MM.JJJJ" inputmode="numeric" autocomplete="bday" required></label>
-      <label>Telefon für Rückfragen<input name="tel" type="tel" autocomplete="tel" required></label>
-      <label class="full">Medikament <i>– Name, Stärke, Packungsgrösse</i><textarea name="med" required></textarea></label>
-      <label class="full">Bemerkung <i>– freiwillig</i><input name="bem"></label>
-      <button class="btn" type="submit">Rezept bestellen</button>
+      <p class="full"><strong>Vorschau</strong> · Die Eingabefelder sind deaktiviert.</p>
+      <label>Vorname<input disabled name="vorname" autocomplete="given-name" required></label>
+      <label>Name<input disabled name="name" autocomplete="family-name" required></label>
+      <label>Geburtsdatum<input disabled name="geb" placeholder="TT.MM.JJJJ" inputmode="numeric" autocomplete="bday" required></label>
+      <label>Telefon für Rückfragen<input disabled name="tel" type="tel" autocomplete="tel" required></label>
+      <label class="full">Medikament <i>– Name, Stärke, Packungsgrösse</i><textarea disabled name="med" required></textarea></label>
+      <label class="full">Bemerkung <i>– freiwillig</i><input disabled name="bem"></label>
+      <button class="btn" type="submit" disabled>Rezept anfragen</button>
       <p class="done" id="rxDone" role="status" hidden></p>
     </form>
   </div>
@@ -531,7 +533,7 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
           </ul>
           <div class="links">
             <a class="go" href="https://www.google.com/maps/dir/?api=1&destination=Buchgrindelstrasse+12,+8620+Wetzikon" rel="noopener">Route planen →</a>
-            <a class="quiet" href="https://www.google.com/maps/search/?api=1&query=Buchgrindelstrasse+12+8620+Wetzikon" rel="noopener">Bewertungen auf Google ansehen</a>
+            <a class="quiet" href="https://www.google.com/maps/search/?api=1&query=Buchgrindelstrasse+12+8620+Wetzikon" rel="noopener">Standort auf Google Maps ansehen</a>
           </div>
         </div>
       </div>
@@ -559,8 +561,8 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
 <footer>
   <div class="wrap">
     <span>© Praxen Buchgrindel, Wetzikon</span>
-    <a href="#" title="folgt">Impressum</a>
-    <a href="#" title="folgt">Datenschutz</a>
+    <span>Impressum (folgt zur Aufschaltung)</span>
+    <span>Datenschutz (folgt zur Aufschaltung)</span>
     <span>Diese Website setzt selbst keine Cookies. Die Karte stammt von Google Maps.</span>
     <span class="draft">Entwurf</span>
   </div>
@@ -581,7 +583,7 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
    One constant. Set NOTICE = null to hide the banner.
    text: the notice (a phone number in it becomes a tel: link). tag: small label, "" for none. */
 var NOTICE = {
-  text: "Beispiel: Die Praxis bleibt vom 24.12. bis 2.1. geschlossen. Notfall: 0800 33 66 55",
+  text: "Hier erscheinen aktuelle Ferienmeldungen der Praxis.",
   tag: "Beispiel"
 };
 (function(){

@@ -337,6 +337,7 @@ footer .draft{margin-left:auto;border:1px solid #6C93A6;border-radius:999px;padd
   .doc.solo{grid-template-columns:minmax(0,124px) 1fr;column-gap:16px}
   .doc.solo h3{font-size:1.24rem}
 }
+a[href^="mailto:"]{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -357,7 +358,7 @@ footer .draft{margin-left:auto;border:1px solid #6C93A6;border-radius:999px;padd
       <a href="#praxis-team">Ärztin</a>
       <a href="#leistungen">Leistungen</a>
       <a href="#zeiten">Sprechstunden</a>
-      <a href="#rezept">Rezept bestellen</a>
+      <a href="#rezept">Rezept anfragen</a>
       <a href="#anfahrt">Anfahrt</a>
     </nav>
     <a class="tel" href="tel:+41447208508">044 720 85 08</a>
@@ -404,7 +405,7 @@ footer .draft{margin-left:auto;border:1px solid #6C93A6;border-radius:999px;padd
     <div class="intro">
       <h2>Hausarztpraxis seit 1980</h2>
       <p class="sub-m">Persönliche Beratung zu Ihren Gesundheitsfragen, 5 Minuten zu Fuss vom Bahnhof Oberrieden Dorf. Bei uns stehen die Patientinnen und Patienten im Vordergrund.</p>
-      <p>Dr. Ulrich Wissler hat die Praxis 1980 an der Alten Landstrasse gegründet. Seit 2010 führt sie Dr. medic. (RO) Patricia Lazar weiter.</p>
+      <p>Heute führt Dr. Patricia Lazar die Praxis an der Alten Landstrasse.</p>
       <p>Dr. Lazar ist seit 2010 als Ärztin in der Schweiz zugelassen. Dank regelmässiger Weiterbildung bleibt unser Team auf dem neusten Wissensstand.</p>
       <ul class="facts">
         <li><b>Hausarztmodell</b>Wir arbeiten im Hausarztmodell.</li>
@@ -420,7 +421,7 @@ footer .draft{margin-left:auto;border:1px solid #6C93A6;border-radius:999px;padd
       <div><dt>Neue Patienten</dt><dd class="tbd">Angabe folgt</dd></div>
       <div><dt>Sprachen</dt><dd class="tbd">Angabe folgt</dd></div>
       <div><dt>Versicherungsmodelle</dt><dd>Hausarztmodell</dd></div>
-      <div><dt>E-Mail</dt><dd><a href="mailto:praxis.lazar@hin.ch">praxis.lazar@hin.ch</a> (HIN)<br><a href="mailto:praxis.lazar@gmail.com">praxis.lazar@gmail.com</a></dd></div>
+      <div><dt>E-Mail</dt><dd><a href="mailto:praxis.lazar@gmail.com">praxis.lazar@gmail.com</a></dd></div>
     </dl>
   </div>
 </section>
@@ -494,18 +495,19 @@ footer .draft{margin-left:auto;border:1px solid #6C93A6;border-radius:999px;padd
 <section class="rx" id="rezept">
   <div class="wrap">
     <div>
-      <h2>Rezept bestellen</h2>
-      <p>Für Medikamente, die Sie bereits von uns erhalten. Wir melden uns telefonisch, falls etwas unklar ist.</p>
+      <h2>Rezept anfragen</h2>
+      <p>Für bestehende Patientinnen und Patienten dieser Praxis, die ein bereits von uns verschriebenes Medikament erneut benötigen. Wir melden uns telefonisch, falls etwas unklar ist.</p>
       <p class="fine">Aus Datenschutzgründen geben wir per E-Mail keine medizinischen Auskünfte. Bitte rufen Sie uns an: <a class="num" href="tel:+41447208508">044 720 85 08</a></p>
     </div>
     <form id="rxForm" novalidate>
-      <label>Vorname<input name="vorname" autocomplete="given-name" required></label>
-      <label>Name<input name="name" autocomplete="family-name" required></label>
-      <label>Geburtsdatum<input name="geb" placeholder="TT.MM.JJJJ" inputmode="numeric" autocomplete="bday" required></label>
-      <label>Telefon für Rückfragen<input name="tel" type="tel" autocomplete="tel" required></label>
-      <label class="full">Medikament <i>– Name, Stärke, Packungsgrösse</i><textarea name="med" required></textarea></label>
-      <label class="full">Bemerkung <i>– freiwillig</i><input name="bem"></label>
-      <button class="btn" type="submit">Rezept bestellen</button>
+      <p class="full"><strong>Vorschau</strong> · Die Eingabefelder sind deaktiviert.</p>
+      <label>Vorname<input disabled name="vorname" autocomplete="given-name" required></label>
+      <label>Name<input disabled name="name" autocomplete="family-name" required></label>
+      <label>Geburtsdatum<input disabled name="geb" placeholder="TT.MM.JJJJ" inputmode="numeric" autocomplete="bday" required></label>
+      <label>Telefon für Rückfragen<input disabled name="tel" type="tel" autocomplete="tel" required></label>
+      <label class="full">Medikament <i>– Name, Stärke, Packungsgrösse</i><textarea disabled name="med" required></textarea></label>
+      <label class="full">Bemerkung <i>– freiwillig</i><input disabled name="bem"></label>
+      <button class="btn" type="submit" disabled>Rezept anfragen</button>
       <p class="done" id="rxDone" role="status" hidden></p>
     </form>
   </div>
@@ -531,7 +533,7 @@ footer .draft{margin-left:auto;border:1px solid #6C93A6;border-radius:999px;padd
         <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#E09A45" stroke-width="1.5"/><circle cx="17" cy="17" r="8" fill="#E09A45"/></svg>
         <div>
           <h3>Hausarztpraxis Dr. medic. (RO) Lazar</h3>
-          <p>Alte Landstrasse 23<br>8942 Oberrieden<br><a class="num" href="tel:+41447208508">044 720 85 08</a> · Fax <span class="num">044 720 85 06</span><br><a href="mailto:praxis.lazar@gmail.com">praxis.lazar@gmail.com</a><br>HIN: <a href="mailto:praxis.lazar@hin.ch">praxis.lazar@hin.ch</a></p>
+          <p>Alte Landstrasse 23<br>8942 Oberrieden<br><a class="num" href="tel:+41447208508">044 720 85 08</a> · Fax <span class="num">044 720 85 06</span><br><a href="mailto:praxis.lazar@gmail.com">praxis.lazar@gmail.com</a></p>
           <p class="mailnote">Aus Datenschutzgründen geben wir per E-Mail keine medizinischen Auskünfte. Bitte rufen Sie uns an.</p>
           <ul class="reach" aria-label="Anfahrt">
             <li><b>Zu Fuss</b><span>5 Minuten ab Bahnhof Oberrieden Dorf, 10 Minuten ab Bahnhof Oberrieden See.</span></li>
@@ -540,7 +542,7 @@ footer .draft{margin-left:auto;border:1px solid #6C93A6;border-radius:999px;padd
           </ul>
           <div class="links">
             <a class="go" href="https://www.google.com/maps/dir/?api=1&destination=Alte+Landstrasse+23,+8942+Oberrieden" rel="noopener">Route planen →</a>
-            <a class="quiet" href="https://www.google.com/maps/search/?api=1&query=Alte+Landstrasse+23+8942+Oberrieden" rel="noopener">Bewertungen auf Google ansehen</a>
+            <a class="quiet" href="https://www.google.com/maps/search/?api=1&query=Alte+Landstrasse+23+8942+Oberrieden" rel="noopener">Standort auf Google Maps ansehen</a>
           </div>
         </div>
       </div>
@@ -568,8 +570,8 @@ footer .draft{margin-left:auto;border:1px solid #6C93A6;border-radius:999px;padd
 <footer>
   <div class="wrap">
     <span>© Hausarztpraxis Dr. medic. (RO) Lazar, Oberrieden</span>
-    <a href="#" title="folgt">Impressum</a>
-    <a href="#" title="folgt">Datenschutz</a>
+    <span>Impressum (folgt zur Aufschaltung)</span>
+    <span>Datenschutz (folgt zur Aufschaltung)</span>
     <span>Diese Website setzt selbst keine Cookies. Die Karte stammt von Google Maps.</span>
     <span class="draft">Entwurf</span>
   </div>
@@ -590,7 +592,7 @@ footer .draft{margin-left:auto;border:1px solid #6C93A6;border-radius:999px;padd
    One constant. Set NOTICE = null to hide the banner.
    text: the notice (a phone number in it becomes a tel: link). tag: small label, "" for none. */
 var NOTICE = {
-  text: "Beispiel: Die Praxis bleibt vom 24.12. bis 2.1. geschlossen. Notfall: 0800 33 66 55",
+  text: "Hier erscheinen aktuelle Ferienmeldungen der Praxis.",
   tag: "Beispiel"
 };
 (function(){
