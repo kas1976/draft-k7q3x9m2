@@ -493,24 +493,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 <svg class="ridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background:var(--mist)"><path fill="#EEF2F4" d="M0,56V30C60,19 120,19 180,30S300,41 360,30S480,19 540,30S660,41 720,30S840,19 900,30S1020,41 1080,30S1200,19 1260,30S1380,41 1440,30V56Z"/></svg>
 
 <section class="rx" id="rezept">
-  <div class="wrap">
-    <div>
-      <h2>Rezept anfragen</h2>
-      <p>Für bestehende Patientinnen und Patienten dieser Praxis, die ein bereits von uns verschriebenes Medikament erneut benötigen. Wir melden uns telefonisch, falls etwas unklar ist.</p>
-      <p class="fine">Aus Datenschutzgründen geben wir per E-Mail keine medizinischen Auskünfte. Bitte rufen Sie uns an: <a class="num" href="tel:+41447208508">044 720 85 08</a></p>
-    </div>
-    <form id="rxForm" novalidate>
-      <p class="full"><strong>Vorschau</strong> · Die Eingabefelder sind deaktiviert.</p>
-      <label>Vorname<input disabled name="vorname" autocomplete="given-name" required></label>
-      <label>Name<input disabled name="name" autocomplete="family-name" required></label>
-      <label>Geburtsdatum<input disabled name="geb" placeholder="TT.MM.JJJJ" inputmode="numeric" autocomplete="bday" required></label>
-      <label>Telefon für Rückfragen<input disabled name="tel" type="tel" autocomplete="tel" required></label>
-      <label class="full">Medikament <i>– Name, Stärke, Packungsgrösse</i><textarea disabled name="med" required></textarea></label>
-      <label class="full">Bemerkung <i>– freiwillig</i><input disabled name="bem"></label>
-      <button class="btn" type="submit" disabled>Rezept anfragen</button>
-      <p class="done" id="rxDone" role="status" hidden></p>
-    </form>
-  </div>
+  <div class="wrap"><div><h2>Wiederholungsrezept</h2><p>Sie sind bereits bei uns in Behandlung und benötigen ein von uns verschriebenes Medikament erneut? Rufen Sie uns während der Sprechstunden an.</p><p><a href="tel:+41447208508">Praxis anrufen · 044 720 85 08</a></p></div></div>
 </section>
 
 <svg class="ridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background:var(--paper)"><path fill="#1B4257" d="M0,56V26C60,37 120,37 180,26S300,15 360,26S480,37 540,26S660,15 720,26S840,37 900,26S1020,15 1080,26S1200,37 1260,26S1380,15 1440,26V56Z"/></svg>
@@ -922,19 +905,6 @@ addEventListener("scroll",function(){
 if(!reduce && matchMedia("(pointer:fine)").matches){
   hero.addEventListener("pointermove",function(e){ mx=e.clientX/innerWidth-.5; req(); });
 }
-
-/* ================= form ================= */
-document.getElementById("rxForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var f=e.target, bad=[].filter.call(f.querySelectorAll("[required]"),function(i){return !i.value.trim()}), out=document.getElementById("rxDone");
-  out.hidden=false;
-  [].forEach.call(f.querySelectorAll("[required]"),function(i){ i.setAttribute("aria-invalid", !i.value.trim()); });
-  if(bad.length){ out.textContent="Bitte füllen Sie noch aus: "+bad.map(function(i){return i.closest("label").childNodes[0].textContent.trim()}).join(", ")+"."; bad[0].focus(); return; }
-  /* Entwurf: nothing is sent anywhere. No fetch, no action, no storage. */
-  out.textContent="Entwurf: In der Live-Version wird die Bestellung verschlüsselt an die Praxis übermittelt.";
-});
-
-document.getElementById("rxForm").addEventListener("input",function(e){ if(e.target.value.trim()) e.target.removeAttribute("aria-invalid"); });
 
 /* ================= map: nothing from Google until asked ================= */
  (document.getElementById("mapBtn")||document.createElement("b")).addEventListener("click",function(){

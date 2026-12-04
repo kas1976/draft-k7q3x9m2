@@ -483,27 +483,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 </section>
 
 <section id="rezept">
-  <div class="wrap formgrid">
-    <div>
-      <p class="eyebrow">Wiederholungsrezept</p>
-      <h2>Rezept anfragen</h2>
-      <p class="intro">Für bestehende Patientinnen und Patienten dieser Praxis, die ein bereits von uns verschriebenes Medikament erneut benötigen. Bei Rückfragen rufen wir Sie an.</p>
-      <p class="small">Aus Datenschutzgründen geben wir per <span class="nb">E-Mail</span> keine medizinischen Auskünfte. Bitte rufen Sie uns an: <a href="tel:+41434880355">043 488 03 55</a>.</p>
-    </div>
-    <!-- Entwurf: Das Formular hat keine action und sendet nichts. Der Submit wird im Skript abgefangen. -->
-    <form id="rx" novalidate>
-      <p class="full"><strong>Vorschau</strong> · Die Eingabefelder sind deaktiviert.</p>
-      <label>Vorname<input disabled name="vorname" autocomplete="given-name" required></label>
-      <label>Name<input disabled name="name" autocomplete="family-name" required></label>
-      <label>Geburtsdatum<input disabled name="geb" placeholder="TT.MM.JJJJ" inputmode="numeric" autocomplete="bday" required></label>
-      <label>Telefon für Rückfragen<input disabled name="tel" type="tel" autocomplete="tel" required></label>
-      <label class="full">Medikament <span>– Name, Stärke und Packungsgrösse</span><textarea disabled name="med" required></textarea></label>
-      <label class="full">Bemerkung <span>– freiwillig</span><input disabled name="bem"></label>
-      <button class="btn btn-deep" type="submit" disabled>Rezept anfragen</button>
-      <p class="msg err" id="rxErr" role="alert" hidden>Bitte füllen Sie die markierten Felder aus.</p>
-      <p class="msg draft" id="rxDraft" role="status" hidden><b>Entwurf:</b> In der Live-Version wird die Bestellung verschlüsselt an die Praxis übermittelt.</p>
-    </form>
-  </div>
+  <div class="wrap"><div><h2>Wiederholungsrezept</h2><p>Sie sind bereits bei uns in Behandlung und benötigen ein von uns verschriebenes Medikament erneut? Rufen Sie uns während der Sprechstunden an.</p><p><a href="tel:+41434880355">Praxis anrufen · 043 488 03 55</a></p></div></div>
 </section>
 
 <section id="anfahrt" class="band">
@@ -632,15 +612,6 @@ var MAP_ADDRESS = "Buchgrindelstrasse 12, 8620 Wetzikon";
   $("todayHours").textContent=HOURS[d]?HOURS[d].map(span).join(" · "):(d===6&&SATURDAY_BY_APPOINTMENT?"Termine nach Vereinbarung":"Geschlossen");
   $("todayNote").textContent=st.text;
   $("todaySos").hidden=st.open;
-
-  /* Rezeptformular: sendet nichts (Entwurf) */
-  $("rx").addEventListener("submit",function(e){
-    e.preventDefault();
-    var ok=true;
-    [].forEach.call(this.querySelectorAll("[required]"),function(el){var bad=!el.value.trim();el.classList.toggle("bad",bad);if(bad)ok=false});
-    $("rxErr").hidden=ok;
-    $("rxDraft").hidden=false;
-  });
 
   /* Karte: Google wird erst nach dem Klick geladen */
   ($("mapload")||document.createElement("b")).addEventListener("click",function(){
