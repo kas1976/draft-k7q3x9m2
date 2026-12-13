@@ -55,10 +55,17 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
 .brand{font-family:var(--serif);font-size:25px;text-decoration:none;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .brand small{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.nav{display:flex;align-items:center;gap:30px}
+.nav{display:flex;align-items:center;gap:20px}
 .nav a.l{text-decoration:none;font-weight:500;font-size:16px;opacity:.92}
 .nav a.l:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
-.nav .btn{min-height:44px;padding:0 22px}
+.nav .btn{min-height:44px;padding:0 18px}
+.lang{display:flex;flex:none;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.38);border-radius:999px}
+.lang a{display:grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.08em;line-height:1;text-decoration:none;color:#fff;opacity:.88}
+.lang a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.lang a[aria-current]{background:var(--accent);color:var(--deep);opacity:1}
+html[lang|=en] tr.today th::after{content:"Today"}
+html[lang|=fr] tr.today th::after{content:"Aujourd’hui"}
+html[lang|=it] tr.today th::after{content:"Oggi"}
 
 /* hero */
 .hero{position:relative;color:#fff;background:var(--deep);overflow:hidden}
@@ -245,6 +252,7 @@ footer a{color:#fff}
 .doc .more{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .team-note{max-width:860px;margin:26px auto 0;text-align:center;color:var(--muted);font-size:16.5px}
 
+@media (max-width:1180px){.nav a.l{display:none}}
 @media (max-width:1100px){
   .know-card{grid-template-columns:repeat(4,1fr)}
   .know-title{grid-column:1/-1;border-radius:var(--r) var(--r) 0 0;padding-top:20px;padding-bottom:18px}
@@ -289,8 +297,9 @@ footer a{color:#fff}
   .notice{font-size:14.5px}
   .notice .wrap{align-items:flex-start;justify-content:flex-start;padding-top:10px;padding-bottom:10px}
   .notice .tag{margin-top:1px}
-  .top .wrap{height:68px}
+  .top .wrap{height:68px;gap:10px}
   .brand{font-size:23px}
+  .lang a{min-width:30px;height:30px;padding:0 6px;font-size:12.5px;letter-spacing:.04em}
   .brand small{display:none}
   .nav .btn{display:none}
   .hero-in{padding-top:92px;padding-bottom:128px;gap:32px}
@@ -369,6 +378,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
         <a class="l" href="#zeiten">Sprechstunden</a>
         <a class="l" href="#anfahrt">Anfahrt</a>
         <a class="btn btn-accent" href="tel:+41447208508"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>044 720 85 08</a>
+        <div class="lang" id="langPick" role="group" aria-label="Sprache"><a href="?lang=de" hreflang="de-CH" lang="de-CH" aria-label="Deutsch" data-l="de" aria-current="true">DE</a><a href="?lang=en" hreflang="en" lang="en" aria-label="English" data-l="en">EN</a><a href="?lang=fr" hreflang="fr-CH" lang="fr-CH" aria-label="Français" data-l="fr">FR</a><a href="?lang=it" hreflang="it-CH" lang="it-CH" aria-label="Italiano" data-l="it">IT</a></div>
       </nav>
     </div>
   </header>
@@ -552,7 +562,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
       <p class="revlink"><a href="https://www.google.com/maps/search/?api=1&query=Hausarztpraxis+Lazar+Alte+Landstrasse+23+8942+Oberrieden" rel="noopener noreferrer">Standort auf Google Maps ansehen</a></p>
       <div class="box sister">
         <div><p class="eyebrow">Schwesterpraxis</p><h3>Praxen Buchgrindel, Wetzikon</h3></div>
-        <a class="btn btn-accent" href="../wetzikon-b/index.html">Zur Praxis in Wetzikon</a>
+        <a class="btn btn-accent" href="../wetzikon-b/index.html" data-sib="../wetzikon-b/index.html">Zur Praxis in Wetzikon</a>
       </div>
     </div>
   </div>
@@ -579,8 +589,16 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 /* ---------- Einstellungen der Praxis ---------- */
 
 /* Hinweis ganz oben (Ferien, Abwesenheit). Kein Hinweis: var NOTICE = null;
-   tag ist freiwillig; Telefonnummern im Text werden automatisch anklickbar. */
-var NOTICE = { tag: "Beispiel", text: "So könnte Ihr Ferienhinweis aussehen." };
+   tag ist freiwillig; Telefonnummern im Text werden automatisch anklickbar.
+   Text pro Sprache (de, en, fr, it); fehlt eine Sprache, erscheint der deutsche Text.
+   Ein einfacher Text ("…") gilt für alle Sprachen. */
+var NOTICE = {
+  tag:  { de: "Beispiel", en: "Example", fr: "Exemple", it: "Esempio" },
+  text: { de: "So könnte Ihr Ferienhinweis aussehen.",
+          en: "This is how your holiday notice could look.",
+          fr: "Voici à quoi pourrait ressembler votre avis de vacances.",
+          it: "Ecco come potrebbe apparire il vostro avviso di vacanza." }
+};
 
 /* Sprechstunden in Minuten ab Mitternacht, 1 = Montag … 5 = Freitag. */
 var HOURS = {1:[[480,720],[840,1080]],2:[[480,720],[840,1080]],3:[[480,720],[840,1080]],4:[[480,720]],5:[[480,900]]};
@@ -590,20 +608,173 @@ var MAP_ADDRESS = "Alte Landstrasse 23, 8942 Oberrieden";
 
 /* ---------- ab hier keine Einstellungen mehr ---------- */
 (function(){
-  var DAYS=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
-  var SHORT=["So","Mo","Di","Mi","Do","Fr","Sa"];
+  var LANGS=["de","en","fr","it"],HTML_LANG={de:"de-CH",en:"en",fr:"fr-CH",it:"it-CH"};
+  /* Texte, die das Skript selbst erzeugt */
+  var L={
+    de:{days:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],short:["So","Mo","Di","Mi","Do","Fr","Sa"],
+      at:function(o,from){return (o.k===1?"morgen":"am "+o.day)+(from?" ab ":" um ")+o.t+" Uhr"},
+      open:function(t){return "Jetzt geöffnet bis "+t+" Uhr"},
+      sat:function(n){return "Samstag: Termine nur nach Vereinbarung – Sprechstunde wieder "+n},
+      closedToday:function(n){return "Heute geschlossen – öffnet "+n},
+      notYet:function(t){return "Noch geschlossen – öffnet heute um "+t+" Uhr"},
+      lunch:function(t){return "Mittagspause – wieder geöffnet ab "+t+" Uhr"},
+      pmClosed:function(n){return "Heute Nachmittag geschlossen – öffnet "+n},
+      closed:function(n){return "Geschlossen – öffnet "+n},
+      pmOff:'<span class="dl">nachmittags </span>geschlossen',cont:"durchgehend",appt:"Termine nach Vereinbarung",shut:"Geschlossen",
+      map:"Karte: ",offer:"Entwürfe vergleichen",picker:"Sprache"},
+    en:{days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],short:["Su","Mo","Tu","We","Th","Fr","Sa"],
+      at:function(o,from){return (o.k===1?"tomorrow":o.day)+(from?" from ":" at ")+o.t},
+      open:function(t){return "Open now until "+t},
+      sat:function(n){return "Saturday: by appointment only – regular hours resume "+n},
+      closedToday:function(n){return "Closed today – opens "+n},
+      notYet:function(t){return "Not open yet – opens today at "+t},
+      lunch:function(t){return "Lunch break – open again from "+t},
+      pmClosed:function(n){return "Closed this afternoon – opens "+n},
+      closed:function(n){return "Closed – opens "+n},
+      pmOff:'closed<span class="dl"> in the afternoon</span>',cont:"no lunch break",appt:"By appointment",shut:"Closed",
+      map:"Map: ",offer:"Compare designs",picker:"Language"},
+    fr:{days:["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],short:["Di","Lu","Ma","Me","Je","Ve","Sa"],
+      at:function(o,from){return (o.k===1?"demain":o.day.toLowerCase())+(from?" dès ":" à ")+o.t},
+      open:function(t){return "Actuellement ouvert jusqu’à "+t},
+      sat:function(n){return "Samedi : uniquement sur rendez-vous – reprise des consultations "+n},
+      closedToday:function(n){return "Fermé aujourd’hui – ouverture "+n},
+      notYet:function(t){return "Pas encore ouvert – ouverture aujourd’hui à "+t},
+      lunch:function(t){return "Pause de midi – réouverture à "+t},
+      pmClosed:function(n){return "Fermé cet après-midi – ouverture "+n},
+      closed:function(n){return "Fermé – ouverture "+n},
+      pmOff:'fermé<span class="dl"> l’après-midi</span>',cont:"sans interruption",appt:"Sur rendez-vous",shut:"Fermé",
+      map:"Carte : ",offer:"Comparer les maquettes",picker:"Langue"},
+    it:{days:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"],short:["Do","Lu","Ma","Me","Gi","Ve","Sa"],
+      at:function(o,from){return (o.k===1?"domani":o.day.toLowerCase())+(from?" dalle ":" alle ")+o.t},
+      open:function(t){return "Aperto ora fino alle "+t},
+      sat:function(n){return "Sabato: solo su appuntamento – visite di nuovo "+n},
+      closedToday:function(n){return "Oggi chiuso – riapre "+n},
+      notYet:function(t){return "Non ancora aperto – apre oggi alle "+t},
+      lunch:function(t){return "Pausa pranzo – riapre alle "+t},
+      pmClosed:function(n){return "Chiuso oggi pomeriggio – riapre "+n},
+      closed:function(n){return "Chiuso – riapre "+n},
+      pmOff:'chiuso<span class="dl"> il pomeriggio</span>',cont:"orario continuato",appt:"Su appuntamento",shut:"Chiuso",
+      map:"Mappa: ",offer:"Confrontare le bozze",picker:"Lingua"}
+  };
+  /* Seitentitel und Beschreibung: [Titel, Beschreibung] */
+  var META={
+    en:["Family doctor in Oberrieden – Hausarztpraxis Dr. medic. (RO) Patricia Lazar","Dr. Lazar’s family practice in Oberrieden, a 5-minute walk from Oberrieden Dorf station. Family doctor model, home visits and care in retirement and nursing homes. Appointments by phone on 044 720 85 08."],
+    fr:["Médecin de famille à Oberrieden – Hausarztpraxis Dr. medic. (RO) Patricia Lazar","Cabinet de médecine de famille Dr. Lazar à Oberrieden, à 5 minutes à pied de la gare d’Oberrieden Dorf. Modèle du médecin de famille, visites à domicile et suivi en EMS. Rendez-vous par téléphone au 044 720 85 08."],
+    it:["Medica di famiglia a Oberrieden – Hausarztpraxis Dr. medic. (RO) Patricia Lazar","Studio di medicina di famiglia Dr. Lazar a Oberrieden, a 5 minuti a piedi dalla stazione di Oberrieden Dorf. Modello del medico di famiglia, visite a domicilio e assistenza nelle case per anziani e di cura. Appuntamenti per telefono al 044 720 85 08."]
+  };
+  /* Feste Texte der Seite: deutscher Text → [Englisch, Französisch, Italienisch].
+     Wer einen deutschen Text im HTML ändert, muss den Schlüssel hier mitändern. */
+  var T={
+    "Zum Inhalt":["Skip to content","Aller au contenu","Vai al contenuto"],
+    "Hauptnavigation":["Main navigation","Navigation principale","Navigazione principale"],
+    "Schnellzugriff":["Quick access","Accès rapide","Accesso rapido"],
+    "Praxis":["Practice","Cabinet","Studio"],
+    "Leistungen":["Services","Prestations","Prestazioni"],
+    "Team":["Team","Équipe","Team"],
+    "Sprechstunden":["Opening hours","Horaires","Orari"],
+    "Anfahrt":["Directions","Accès","Come arrivare"],
+    "Hausarztpraxis · seit 1980":["General practice · since 1980","Médecine de famille · depuis 1980","Medicina di famiglia · dal 1980"],
+    "Ihre Hausärztin in Oberrieden":["Your family doctor in Oberrieden","Votre médecin de famille à Oberrieden","La vostra medica di famiglia a Oberrieden"],
+    "Persönliche Beratung zu Ihren Gesundheitsfragen, 5 Minuten zu Fuss vom Bahnhof Oberrieden Dorf. Bei uns stehen die Patientinnen und Patienten im Vordergrund.":["Personal advice on your health questions, a 5-minute walk from Oberrieden Dorf station. With us, our patients come first.","Des conseils personnalisés pour toutes vos questions de santé, à 5 minutes à pied de la gare d’Oberrieden Dorf. Chez nous, les patientes et les patients sont au centre.","Consulenza personale per le vostre domande sulla salute, a 5 minuti a piedi dalla stazione di Oberrieden Dorf. Da noi le pazienti e i pazienti sono al centro."],
+    "Termin vereinbaren":["Book an appointment","Prendre rendez-vous","Fissare un appuntamento"],
+    "Rezept anfragen":["Request a prescription","Demander une ordonnance","Richiedere una ricetta"],
+    "Notfall ausserhalb der Öffnungszeiten:":["Emergency outside opening hours:","Urgence en dehors des heures d’ouverture :","Emergenza fuori dagli orari di apertura:"],
+    "Porträt von Dr. Patricia Lazar":["Portrait of Dr. Patricia Lazar","Portrait de Dr. Patricia Lazar","Ritratto di Dr. Patricia Lazar"],
+    "Praktische Ärztin FMH, Fachärztin für Anästhesiologie FMH":["General practitioner FMH, Specialist in Anaesthesiology FMH","Médecin praticienne FMH, spécialiste en anesthésiologie FMH","Medico generico FMH, specialista in anestesiologia FMH"],
+    "Termine telefonisch":["Appointments by phone","Rendez-vous par téléphone","Appuntamenti per telefono"],
+    "Adresse":["Address","Adresse","Indirizzo"],
+    "5 Minuten vom Bahnhof Oberrieden Dorf":["5 minutes from Oberrieden Dorf station","À 5 minutes de la gare d’Oberrieden Dorf","A 5 minuti dalla stazione di Oberrieden Dorf"],
+    "Heute":["Today","Aujourd’hui","Oggi"],
+    "Notfall:":["Emergency:","Urgence :","Emergenza:"],
+    "Alle Sprechstunden":["All opening hours","Tous les horaires","Tutti gli orari"],
+    "Anrufen":["Call","Appeler","Chiamare"],
+    "Montag bis Freitag":["Monday to Friday","Du lundi au vendredi","Da lunedì a venerdì"],
+    "Dauermedikamente":["Long-term medication","Traitements de longue durée","Medicamenti a lungo termine"],
+    "Notfall":["Emergency","Urgence","Emergenza"],
+    "Geschichte der Praxis":["History of the practice","Histoire du cabinet","Storia dello studio"],
+    "Die Praxis an der Alten Landstrasse wird gegründet.":["The practice on Alte Landstrasse is founded.","Fondation du cabinet à l’Alte Landstrasse.","Viene fondato lo studio in Alte Landstrasse."],
+    "Dr. Patricia Lazar führt die Praxis.":["Dr. Patricia Lazar runs the practice.","Dr. Patricia Lazar dirige le cabinet.","Dr. Patricia Lazar dirige lo studio."],
+    "Die Praxis":["The practice","Le cabinet","Lo studio"],
+    "Hausarztpraxis an der Alten Landstrasse seit 1980":["A family practice on Alte Landstrasse since 1980","Cabinet de médecine de famille à l’Alte Landstrasse depuis 1980","Studio di medicina di famiglia in Alte Landstrasse dal 1980"],
+    "Hausarztmodell":["Family doctor model","Modèle du médecin de famille","Modello del medico di famiglia"],
+    "Wir arbeiten im Hausarztmodell.":["We work within the family doctor model.","Nous travaillons selon le modèle du médecin de famille.","Lavoriamo secondo il modello del medico di famiglia."],
+    "Auch zu Hause":["At home, too","Aussi à domicile","Anche a domicilio"],
+    "Hausbesuche und Betreuung in Alters- und Pflegeheimen.":["Home visits and care in retirement and nursing homes.","Visites à domicile et suivi dans les établissements médico-sociaux (EMS).","Visite a domicilio e assistenza nelle case per anziani e di cura."],
+    "Gut erreichbar":["Easy to reach","Facile d’accès","Facilmente raggiungibile"],
+    "5 Minuten zu Fuss vom Bahnhof Oberrieden Dorf, kostenlose Parkplätze hinter dem Gebäude.":["A 5-minute walk from Oberrieden Dorf station; free parking behind the building.","À 5 minutes à pied de la gare d’Oberrieden Dorf, places de parc gratuites derrière le bâtiment.","A 5 minuti a piedi dalla stazione di Oberrieden Dorf, parcheggi gratuiti dietro l’edificio."],
+    "Auf einen Blick":["At a glance","En bref","In breve"],
+    "Gut zu wissen":["Good to know","Bon à savoir","Buono a sapersi"],
+    "Neue Patienten":["New patients","Nouveaux patients","Nuovi pazienti"],
+    "Angabe folgt":["Details to follow","Information à suivre","Informazione in arrivo"],
+    "Aufnahme neuer Patientinnen und Patienten":["Whether new patients are being accepted","Accueil de nouvelles patientes et de nouveaux patients","Accettazione di nuovi pazienti"],
+    "Sprachen":["Languages","Langues","Lingue"],
+    "Sprachen in der Sprechstunde":["Languages spoken in consultations","Langues parlées en consultation","Lingue parlate durante le visite"],
+    "Versicherung":["Insurance","Assurance","Assicurazione"],
+    "Weitere Modelle und Ärztenetze: Angabe folgt":["Other models and doctor networks: details to follow","Autres modèles et réseaux de médecins : information à suivre","Altri modelli e reti di medici: informazione in arrivo"],
+    "E-Mail":["Email","E-mail","E-mail"],
+    "Für medizinische Fragen rufen Sie uns bitte an.":["For medical questions, please call us.","Pour les questions médicales, merci de nous appeler.","Per domande mediche vi preghiamo di chiamarci."],
+    "In der Praxis, zu Hause und im Heim":["At the practice, at home and in care homes","Au cabinet, à domicile et en EMS","In studio, a domicilio e in casa di cura"],
+    "Abklärung & Diagnostik":["Tests & diagnostics","Examens & diagnostic","Accertamenti & diagnostica"],
+    "Laboruntersuchungen":["Laboratory tests","Analyses de laboratoire","Analisi di laboratorio"],
+    "EKG":["ECG","ECG","ECG"],
+    "Präoperative, anästhesiologische Abklärungen":["Pre-operative anaesthesia assessments","Bilans préopératoires d’anesthésie","Valutazioni anestesiologiche preoperatorie"],
+    "Verkehrsmedizinische Untersuchungen":["Fitness-to-drive examinations","Examens de médecine du trafic","Visite di medicina del traffico"],
+    "Gruppe 1 und 2":["Groups 1 and 2","Groupes 1 et 2","Gruppi 1 e 2"],
+    "Behandlung":["Treatment","Traitements","Trattamenti"],
+    "Impfungen":["Vaccinations","Vaccinations","Vaccinazioni"],
+    "Infusionen":["Infusions","Perfusions","Infusioni"],
+    "Chronische Wundbehandlung":["Chronic wound care","Soins des plaies chroniques","Cura delle ferite croniche"],
+    "Maschinelle Lymphdrainage":["Mechanical lymphatic drainage","Drainage lymphatique mécanique","Linfodrenaggio meccanico"],
+    "Schmerztherapie":["Pain therapy","Traitement de la douleur","Terapia del dolore"],
+    "mit einem erfahrenen Professor für Anästhesie und Schmerztherapie":["with an experienced professor of anaesthesia and pain therapy","avec un professeur expérimenté en anesthésie et traitement de la douleur","con un professore esperto in anestesia e terapia del dolore"],
+    "Medikamentenabgabe":["Dispensing of medication","Remise de médicaments","Dispensazione di medicamenti"],
+    "Zu Hause & im Heim":["At home & in care homes","À domicile & en EMS","A domicilio & in casa di cura"],
+    "Hausbesuche":["Home visits","Visites à domicile","Visite a domicilio"],
+    "Betreuung in Alters- und Pflegeheimen":["Care in retirement and nursing homes","Suivi dans les établissements médico-sociaux (EMS)","Assistenza nelle case per anziani e di cura"],
+    "Betreuung in Institutionen für Menschen mit Beeinträchtigung":["Care in institutions for people with disabilities","Suivi dans les institutions pour personnes en situation de handicap","Assistenza negli istituti per persone con disabilità"],
+    "Termine telefonisch unter":["Appointments by phone on","Rendez-vous par téléphone au","Appuntamenti per telefono al"],
+    "Ihr Praxisteam":["Your practice team","Votre équipe du cabinet","Il vostro team dello studio"],
+    "Praktische Ärztin FMH":["General practitioner FMH","Médecin praticienne FMH","Medico generico FMH"],
+    "Fachärztin für Anästhesiologie FMH":["Specialist in Anaesthesiology FMH","Spécialiste en anesthésiologie FMH","Specialista in anestesiologia FMH"],
+    "Seit 2010 als Ärztin in der Schweiz zugelassen.":["Licensed to practise as a doctor in Switzerland since 2010.","Autorisée à exercer comme médecin en Suisse depuis 2010.","Autorizzata a esercitare come medico in Svizzera dal 2010."],
+    "Praxisassistenz":["Practice assistant","Assistante médicale","Assistente di studio medico"],
+    "Medizinische Praxisassistentin EFZ":["Medical practice assistant EFZ","Assistante médicale CFC","Assistente di studio medico AFC"],
+    "Dank regelmässiger Weiterbildung bleibt unser Team auf dem neusten Wissensstand.":["Thanks to regular further training, our team stays up to date.","Grâce à une formation continue régulière, notre équipe reste à la pointe des connaissances.","Grazie alla formazione continua regolare, il nostro team è sempre aggiornato."],
+    "Wann wir für Sie da sind":["When we are here for you","Quand nous sommes là pour vous","Quando siamo a vostra disposizione"],
+    ". Per E-Mail bitte 48 Stunden im Voraus, mit drei Terminvorschlägen.":[". By email, please write 48 hours in advance and suggest three possible appointment times.",". Par e-mail, merci de nous écrire 48 heures à l’avance en proposant trois dates de rendez-vous.",". Per e-mail vi preghiamo di scriverci 48 ore prima, proponendo tre date per l’appuntamento."],
+    "Medizinischer Notfall ausserhalb der Öffnungszeiten":["Medical emergency outside opening hours","Urgence médicale en dehors des heures d’ouverture","Emergenza medica fuori dagli orari di apertura"],
+    "Lebensbedrohlicher Notfall":["Life-threatening emergency","Urgence vitale","Emergenza con pericolo di vita"],
+    "Wiederholungsrezept":["Repeat prescription","Renouvellement d’ordonnance","Rinnovo della ricetta"],
+    "Sie sind bereits bei uns in Behandlung und benötigen ein von uns verschriebenes Medikament erneut? Rufen Sie uns während der Sprechstunden an.":["Already a patient of ours and need a medicine we prescribed again? Call us during opening hours.","Vous êtes déjà suivi chez nous et avez à nouveau besoin d’un médicament que nous vous avons prescrit ? Appelez-nous pendant les heures de consultation.","Siete già in cura da noi e avete di nuovo bisogno di un medicamento che vi abbiamo prescritto? Chiamateci durante gli orari di apertura."],
+    "Praxis anrufen · 044 720 85 08":["Call the practice · 044 720 85 08","Appeler le cabinet · 044 720 85 08","Chiamare lo studio · 044 720 85 08"],
+    "Anfahrt & Kontakt":["Directions & contact","Accès & contact","Come arrivare & contatti"],
+    "So finden Sie uns":["How to find us","Comment nous trouver","Come trovarci"],
+    "Route planen":["Plan your route","Planifier l’itinéraire","Calcolare il percorso"],
+    "Kontakt & Anreise":["Contact & getting here","Contact & accès","Contatti & come arrivare"],
+    "Telefon":["Phone","Téléphone","Telefono"],
+    "Zu Fuss":["On foot","À pied","A piedi"],
+    "5 Minuten ab Bahnhof Oberrieden Dorf, 10 Minuten ab Bahnhof Oberrieden See":["5 minutes from Oberrieden Dorf station, 10 minutes from Oberrieden See station","5 minutes depuis la gare d’Oberrieden Dorf, 10 minutes depuis la gare d’Oberrieden See","5 minuti dalla stazione di Oberrieden Dorf, 10 minuti dalla stazione di Oberrieden See"],
+    "Parkplätze kostenlos":["Free parking","Places de parc gratuites","Parcheggi gratuiti"],
+    "hinter dem Gebäude":["behind the building","derrière le bâtiment","dietro l’edificio"],
+    "Zugang":["Access","Accès","Accesso"],
+    "im Parterre, barrierefrei":["on the ground floor, step-free","au rez-de-chaussée, sans obstacles","al pianterreno, senza barriere"],
+    "Karte laden":["Load map","Afficher la carte","Caricare la mappa"],
+    "Beim Laden wird eine Verbindung zu Google Maps hergestellt.":["Loading the map connects you to Google Maps.","Le chargement de la carte établit une connexion avec Google Maps.","Caricando la mappa si stabilisce una connessione con Google Maps."],
+    "Standort auf Google Maps ansehen":["View location on Google Maps","Voir l’emplacement sur Google Maps","Vedere la posizione su Google Maps"],
+    "Schwesterpraxis":["Sister practice","Cabinet partenaire","Studio associato"],
+    "Zur Praxis in Wetzikon":["Go to the Wetzikon practice","Vers le cabinet de Wetzikon","Allo studio di Wetzikon"],
+    "Impressum (folgt zur Aufschaltung)":["Legal notice (to follow at launch)","Mentions légales (à suivre lors de la mise en ligne)","Note legali (seguiranno alla pubblicazione)"],
+    "Datenschutz (folgt zur Aufschaltung)":["Privacy policy (to follow at launch)","Protection des données (à suivre lors de la mise en ligne)","Protezione dei dati (seguirà alla pubblicazione)"],
+    "Diese Website setzt selbst keine Cookies. Die Karte stammt von Google Maps.":["This website does not set any cookies itself. The map is provided by Google Maps.","Ce site ne dépose lui-même aucun cookie. La carte provient de Google Maps.","Questo sito non imposta cookie propri. La mappa è fornita da Google Maps."],
+    "Entwurf":["Draft","Projet","Bozza"],
+    "Zeiten":["Hours","Horaires","Orari"],
+    "Route":["Route","Itinéraire","Percorso"]
+  };
+
   function $(id){return document.getElementById(id)}
   function f(m){var h=Math.floor(m/60),x=m%60;return h+"."+(x<10?"0":"")+x}
   function span(s){return f(s[0])+"–"+f(s[1])}
-
-  /* Hinweisbanner */
-  if(NOTICE&&NOTICE.text){
-    var esc=String(NOTICE.text).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});
-    $("noticeText").innerHTML=esc.replace(/\b0\d{2,3}(?: \d{2,3}){2,3}\b/g,function(n){
-      var d=n.replace(/ /g,"");return '<a href="tel:'+(d.indexOf("0800")===0?d:"+41"+d.slice(1))+'">'+n+"</a>"});
-    if(NOTICE.tag){$("noticeTag").textContent=NOTICE.tag;$("noticeTag").hidden=false}
-    $("notice").hidden=false;
-  }
+  function pick(v,lang){return v==null?"":typeof v==="string"?v:(v[lang]||v.de||"")}
 
   /* Uhrzeit in Europe/Zurich; Testuhr: ?now=2026-12-02T12:30 (Zürcher Ortszeit) */
   function zurichNow(){
@@ -614,52 +785,128 @@ var MAP_ADDRESS = "Alte Landstrasse 23, 8942 Oberrieden";
       .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
     return {d:{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday],now:(+p.hour%24)*60+ +p.minute};
   }
-  function nextOpening(d){
-    for(var k=1;k<=7;k++){var nd=(d+k)%7;if(HOURS[nd])return (k===1?"morgen":"am "+DAYS[nd])+" um "+f(HOURS[nd][0][0])+" Uhr"}
+  function nextOpening(S,d,from){
+    for(var k=1;k<=7;k++){var nd=(d+k)%7;if(HOURS[nd])return S.at({k:k,day:S.days[nd],t:f(HOURS[nd][0][0])},from)}
     return "";
   }
-  function status(d,now){
+  function status(S,d,now){
     var segs=HOURS[d]||[],i,last;
-    for(i=0;i<segs.length;i++)if(now>=segs[i][0]&&now<segs[i][1])return {open:true,text:"Jetzt geöffnet bis "+f(segs[i][1])+" Uhr"};
+    for(i=0;i<segs.length;i++)if(now>=segs[i][0]&&now<segs[i][1])return {open:true,text:S.open(f(segs[i][1]))};
     if(!segs.length){
-      if(d===6&&SATURDAY_BY_APPOINTMENT)return {open:false,text:"Samstag: Termine nur nach Vereinbarung – Sprechstunde wieder "+nextOpening(d).replace(" um "," ab ")};
-      return {open:false,text:"Heute geschlossen – öffnet "+nextOpening(d)};
+      if(d===6&&SATURDAY_BY_APPOINTMENT)return {open:false,text:S.sat(nextOpening(S,d,true))};
+      return {open:false,text:S.closedToday(nextOpening(S,d))};
     }
-    if(now<segs[0][0])return {open:false,text:"Noch geschlossen – öffnet heute um "+f(segs[0][0])+" Uhr"};
-    for(i=1;i<segs.length;i++)if(now<segs[i][0])return {open:false,text:"Mittagspause – wieder geöffnet ab "+f(segs[i][0])+" Uhr"};
+    if(now<segs[0][0])return {open:false,text:S.notYet(f(segs[0][0]))};
+    for(i=1;i<segs.length;i++)if(now<segs[i][0])return {open:false,text:S.lunch(f(segs[i][0]))};
     last=segs[segs.length-1][1];
-    if(last<=810&&now<1080)return {open:false,text:"Heute Nachmittag geschlossen – öffnet "+nextOpening(d)};
-    return {open:false,text:"Geschlossen – öffnet "+nextOpening(d)};
+    if(last<=810&&now<1080)return {open:false,text:S.pmClosed(nextOpening(S,d))};
+    return {open:false,text:S.closed(nextOpening(S,d))};
   }
 
-  var z=zurichNow(),d=z.d,st=status(d,z.now);
+  var z=zurichNow(),d=z.d;
 
-  /* Tabelle */
-  var rows="",i,s,cls;
-  for(i=1;i<=5;i++){
-    s=HOURS[i];if(!s)continue;
-    cls=i===d?' class="today"':"";
-    rows+="<tr"+cls+'><th scope="row"><span class="dl">'+DAYS[i]+'</span><span class="ds" aria-hidden="true">'+SHORT[i]+"</span></th><td>"+span(s[0])+"</td>"+
-      (s[1]?"<td>"+span(s[1])+"</td>":(s[0][1]<=810?'<td class="off"><span class="dl">nachmittags </span>geschlossen</td>':'<td class="off">durchgehend</td>'))+"</tr>";
+  /* Alles, was das Skript selbst schreibt, in der gewählten Sprache */
+  function render(lang){
+    var S=L[lang],st=status(S,d,z.now);
+
+    /* Hinweisbanner */
+    var nt=NOTICE&&pick(NOTICE.text,lang);
+    if(nt){
+      var esc=String(nt).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});
+      $("noticeText").innerHTML=esc.replace(/\b0\d{2,3}(?: \d{2,3}){2,3}\b/g,function(n){
+        var x=n.replace(/ /g,"");return '<a href="tel:'+(x.indexOf("0800")===0?x:"+41"+x.slice(1))+'">'+n+"</a>"});
+      var tg=pick(NOTICE.tag,lang);
+      $("noticeTag").textContent=tg;$("noticeTag").hidden=!tg;
+      $("notice").hidden=false;
+    }
+
+    /* Tabelle */
+    var rows="",i,s,cls;
+    for(i=1;i<=5;i++){
+      s=HOURS[i];if(!s)continue;
+      cls=i===d?' class="today"':"";
+      rows+="<tr"+cls+'><th scope="row"><span class="dl">'+S.days[i]+'</span><span class="ds" aria-hidden="true">'+S.short[i]+"</span></th><td>"+span(s[0])+"</td>"+
+        (s[1]?"<td>"+span(s[1])+"</td>":(s[0][1]<=810?'<td class="off">'+S.pmOff+"</td>":'<td class="off">'+S.cont+"</td>"))+"</tr>";
+    }
+    if(SATURDAY_BY_APPOINTMENT)rows+="<tr"+(d===6?' class="today"':"")+'><th scope="row"><span class="dl">'+S.days[6]+'</span><span class="ds" aria-hidden="true">'+S.short[6]+'</span></th><td colspan="2">'+S.appt+"</td></tr>";
+    $("hoursBody").innerHTML=rows;
+
+    /* Status im Kopf und in der Karte «Heute» */
+    $("status").classList.toggle("is-open",st.open);
+    $("statusText").textContent=st.text;
+    $("statusSos").hidden=st.open;
+    $("todayHours").textContent=HOURS[d]?HOURS[d].map(span).join(" · "):(d===6&&SATURDAY_BY_APPOINTMENT?S.appt:S.shut);
+    $("todayNote").textContent=st.text;
+    $("todaySos").hidden=st.open;
+
+    var fr=$("mapbox").querySelector("iframe");
+    if(fr)fr.title=S.map+MAP_ADDRESS;
   }
-  if(SATURDAY_BY_APPOINTMENT)rows+="<tr"+(d===6?' class="today"':"")+'><th scope="row"><span class="dl">Samstag</span><span class="ds" aria-hidden="true">Sa</span></th><td colspan="2">Termine nach Vereinbarung</td></tr>';
-  $("hoursBody").innerHTML=rows;
-
-  /* Status im Kopf und in der Karte «Heute» */
-  if(st.open)$("status").classList.add("is-open");
-  $("statusText").textContent=st.text;
-  $("statusSos").hidden=st.open;
-  $("todayHours").textContent=HOURS[d]?HOURS[d].map(span).join(" · "):(d===6&&SATURDAY_BY_APPOINTMENT?"Termine nach Vereinbarung":"Geschlossen");
-  $("todayNote").textContent=st.text;
-  $("todaySos").hidden=st.open;
 
   /* Karte: Google wird erst nach dem Klick geladen */
   ($("mapload")||document.createElement("b")).addEventListener("click",function(){
     var fr=document.createElement("iframe");
-    fr.title="Karte: "+MAP_ADDRESS;fr.referrerPolicy="no-referrer";
+    fr.title=L[cur].map+MAP_ADDRESS;fr.referrerPolicy="no-referrer";
     fr.src="https://www.google.com/maps?q="+encodeURIComponent(MAP_ADDRESS)+"&output=embed";
     var b=$("mapbox");b.innerHTML="";b.appendChild(fr);
   });
+
+  /* ---------- Sprache ---------- */
+  var SKIP="#hoursBody,#statusText,#todayHours,#todayNote,#noticeText,#noticeTag,#offerBack,.lang,script,style";
+  var DE_META=[document.title,document.querySelector('meta[name="description"]').content];
+  function key(s){return s.replace(/\s+/g," ").trim()}
+  function tr(de,idx){if(idx<0)return de;var t=T[key(de)];if(!t)return de;var m=/^\s*/.exec(de)[0],e=/\s*$/.exec(de)[0];return m+t[idx]+e}
+  function translate(lang){
+    var idx=LANGS.indexOf(lang)-1;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,list=[];
+    while((n=w.nextNode()))if(n.parentElement&&!n.parentElement.closest(SKIP)&&n.nodeValue.trim())list.push(n);
+    list.forEach(function(n){if(n.__de==null)n.__de=n.nodeValue;n.nodeValue=tr(n.__de,idx)});
+    document.querySelectorAll("[alt],[aria-label],[title]").forEach(function(el){
+      if(el.closest(".lang")||el.tagName==="IFRAME")return;
+      if(!el.__de)el.__de={};
+      ["alt","aria-label","title"].forEach(function(a){
+        if(!el.hasAttribute(a))return;
+        if(el.__de[a]==null)el.__de[a]=el.getAttribute(a);
+        el.setAttribute(a,tr(el.__de[a],idx));
+      });
+    });
+    document.title=idx<0?DE_META[0]:META[lang][0];
+    document.querySelector('meta[name="description"]').content=idx<0?DE_META[1]:META[lang][1];
+  }
+  var Q=new URLSearchParams(location.search),offerEn=Q.get("offer")==="en",cur="de";
+  function withLang(base,lang){var p=new URLSearchParams();if(offerEn)p.set("offer","en");p.set("lang",lang);return base+"?"+p.toString()}
+  function setLang(lang,remember){
+    if(LANGS.indexOf(lang)<0)lang="de";
+    cur=lang;
+    document.documentElement.lang=HTML_LANG[lang];
+    translate(lang);
+    render(lang);
+    var back=$("offerBack");if(back)back.textContent=L[lang].offer;
+    var pk=$("langPick");pk.setAttribute("aria-label",L[lang].picker);
+    pk.querySelectorAll("a").forEach(function(a){
+      var p=new URLSearchParams(location.search);p.set("lang",a.getAttribute("data-l"));a.href="?"+p.toString();
+      if(a.getAttribute("data-l")===lang)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
+    });
+    document.querySelectorAll("a[data-sib]").forEach(function(a){a.href=withLang(a.getAttribute("data-sib"),lang)});
+    if(remember){
+      try{localStorage.setItem("praxisLang",lang)}catch(e){}
+      try{var p=new URLSearchParams(location.search);p.set("lang",lang);history.replaceState(null,"","?"+p.toString()+location.hash)}catch(e){}
+    }
+  }
+  $("langPick").addEventListener("click",function(e){
+    var a=e.target.closest("a[data-l]");if(!a)return;
+    e.preventDefault();setLang(a.getAttribute("data-l"),true);
+  });
+  /* Reihenfolge: ?lang=… · ?offer=en ohne ?lang → Englisch · gespeicherte Wahl · Deutsch */
+  var start=Q.get("lang"),stored=null;
+  try{stored=localStorage.getItem("praxisLang")}catch(e){}
+  render("de");
+  function boot(){
+    if(LANGS.indexOf(start)>=0)setLang(start,true);
+    else setLang(offerEn?"en":(LANGS.indexOf(stored)>=0?stored:"de"),false);
+  }
+  /* erst nach dem ?offer=en-Skript unten anwenden */
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
 </script>
 <script>

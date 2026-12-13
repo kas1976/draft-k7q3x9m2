@@ -41,24 +41,36 @@ h2{font-size:clamp(2rem,3.6vw,3rem)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
 
-/* ---------- notice (holiday / absence), filled from NOTICE in the script ---------- */
-.notice{background:#143A33;color:#EAF2EE;font-family:var(--display);font-size:.96rem;line-height:1.35}
+/* ---------- top line: notice (holiday / absence, filled from NOTICE in the script) + language picker ---------- */
+.topline{background:#143A33;color:#EAF2EE;font-family:var(--display);font-size:.96rem;line-height:1.35}
+.topline[hidden]{display:none}
+.topline>.wrap{display:flex;align-items:center;gap:8px 20px;padding-top:7px;padding-bottom:7px;min-height:43px}
+.notice{display:flex;align-items:baseline;gap:12px;flex:1 1 auto;min-width:0}
 .notice[hidden]{display:none}
-.notice .wrap{display:flex;align-items:baseline;gap:12px;padding-top:11px;padding-bottom:11px}
 .notice p{margin:0}
 .notice .tag{flex:none;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid #6F958B;border-radius:999px;padding:1px 9px;color:#C4D8D1}
 .notice .tag:empty{display:none}
 .notice a{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .notice :focus-visible{outline-color:var(--copper2);box-shadow:none}
+/* language picker: one segmented control; in the top line from 481px, in the header row on phones */
+.lang{flex:none;margin-left:auto;display:flex;gap:2px;padding:2px;border:1px solid rgba(234,242,238,.42);border-radius:999px;font-family:var(--display);font-size:.78rem;font-weight:600;letter-spacing:.08em;line-height:1}
+.lang a{display:block;min-width:30px;padding:7px 7px 6px;border-radius:999px;text-align:center;text-decoration:none;color:inherit}
+.lang a:hover{background:rgba(234,242,238,.16)}
+.lang a[aria-current]{background:#EAF2EE;color:#143A33}
+.topline .lang :focus-visible{outline-color:var(--copper2);box-shadow:none}
+/* in the header (phones) it is a solid pill like the phone button, so it reads on sky, tree and night alike */
+.top .lang{background:var(--paper2);border-color:var(--paper2);color:#0F2A2A;box-shadow:0 1px 0 rgba(15,42,42,.08),0 8px 18px -12px rgba(8,30,28,.55)}
+.top .lang a:hover{background:rgba(15,42,42,.08)}
+.top .lang a[aria-current]{background:var(--pine);color:#fff}
 
 /* ---------- header ---------- */
 .top{position:sticky;top:0;margin-bottom:-72px;z-index:40;color:var(--hero-ink);transition:background .3s,color .3s,box-shadow .3s}
 .top .wrap{display:flex;align-items:center;gap:28px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:.01em}
 .brand svg{width:22px;height:22px;flex:none}
-.top nav{margin-left:14px;display:flex;gap:4px;font-family:var(--display);font-size:.98rem}
-.top nav a{text-decoration:none;padding:12px 11px;border-bottom:0;background:linear-gradient(currentColor,currentColor) no-repeat 11px calc(100% - 9px)/0 1px}
-.top nav a:hover,.top nav a:focus-visible{background-size:calc(100% - 22px) 1px}
+.top nav:not(.lang){margin-left:14px;display:flex;gap:4px;font-family:var(--display);font-size:.98rem}
+.top nav:not(.lang) a{text-decoration:none;padding:12px 11px;border-bottom:0;background:linear-gradient(currentColor,currentColor) no-repeat 11px calc(100% - 9px)/0 1px}
+.top nav:not(.lang) a:hover,.top nav:not(.lang) a:focus-visible{background-size:calc(100% - 22px) 1px}
 .top .tel{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;text-decoration:none;background:var(--paper2);color:#0F2A2A;border:1.5px solid var(--paper2);border-radius:999px;padding:10px 18px;font-size:.98rem;margin-left:auto;white-space:nowrap}
 .top.scrolled{background:rgba(238,243,240,.96);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .top.scrolled .tel{background:var(--pine);border-color:var(--pine);color:#fff}
@@ -143,7 +155,7 @@ section[id]{scroll-margin-top:64px}
 .week td{padding:13px 12px 13px 0;text-align:right}
 .week tr{border-bottom:1px solid rgba(15,42,42,.16);cursor:default}
 .week tr.sel{background:rgba(255,255,255,.55)}
-.week tr.today th::after{content:"heute";margin-left:10px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--pine);color:#fff;padding:2px 7px;border-radius:999px;vertical-align:2px}
+.week tr.today th::after{content:attr(data-today);margin-left:10px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--pine);color:#fff;padding:2px 7px;border-radius:999px;vertical-align:2px}
 .week .muted{color:var(--ink2)}
 .hnote{font-size:.98rem;color:var(--ink2);margin:16px 0 0;max-width:30em}
 .sos{margin-top:34px;background:var(--paper2);border:1.5px solid var(--alarm);border-radius:4px;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:center}
@@ -209,11 +221,11 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
 @media (max-width:900px){
   body{font-size:1.06rem;padding-bottom:64px}
   .wrap{padding:0 20px}
-  .top nav,.top .tel{display:none}
+  .top nav:not(.lang),.top .tel{display:none}
   .top{margin-bottom:-60px}
   .top .wrap{height:60px}
-  .notice{font-size:.92rem}
-  .notice .wrap{padding-top:9px;padding-bottom:9px}
+  .topline{font-size:.92rem}
+  .topline>.wrap{padding-top:6px;padding-bottom:6px}
   .hero{min-height:max(620px,min(calc(100svh - 64px - var(--nh,0px)),116vw))}
   /* the plate stands on a dark band below the drawing, so the closed-state text never covers the village */
   .hero{background:var(--fore)}
@@ -224,7 +236,7 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
   .call{left:20px;bottom:24px;max-width:calc(100% - 40px)}
   /* the header row is empty on the right below 900px: the demo control sits there */
   .top{pointer-events:none}
-  .top .brand{pointer-events:auto}
+  .top .brand,.top .lang{pointer-events:auto}
   .demo{right:20px;bottom:auto;top:10px;font-size:.74rem}
   .status{max-width:none}
   .demo button{padding:6px 8px}
@@ -306,6 +318,10 @@ footer .draft{margin-left:auto;border:1px solid #6F958B;border-radius:999px;padd
   .call .big{font-size:2.05rem}
   .status{padding-bottom:0;font-size:.98rem}
   .demo{top:auto;right:10px;bottom:70px}
+  /* phone: the language picker sits in the header row, right of the practice name */
+  .top .wrap{gap:10px}
+  .brand{font-size:1.04rem;min-width:0;line-height:1.15}
+  .lang a{min-width:28px;padding:8px 6px 7px}
   .know dl{grid-template-columns:1fr}
   .know dl>div{display:grid;grid-template-columns:11em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
   .know dd{margin:0}
@@ -327,25 +343,33 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 .map:not(:has(iframe)){aspect-ratio:auto;min-height:110px;display:grid;align-items:center}.map .load{position:static}.mapbox:not(:has(iframe)){min-height:100px}#offerBack{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}</style>
 </head>
 <body>
-<a class="skip" href="#inhalt">Zum Inhalt</a>
+<a class="skip" href="#inhalt" data-i="skip">Zum Inhalt</a>
 
-<!-- Hinweis (Ferien, Abwesenheit): Text steht in der Konstante NOTICE am Anfang des Skripts. NOTICE = null blendet den Balken aus. -->
-<aside class="notice" id="notice" aria-label="Hinweis der Praxis" hidden>
-  <div class="wrap"><span class="tag" id="noticeTag"></span><p id="noticeText"></p><a id="offerBack" href="../angebot/#entwuerfe">Entwürfe vergleichen</a></div>
-</aside>
+<!-- Oberste Zeile: Hinweis (Ferien, Abwesenheit) und Sprachwahl. Hinweistext steht in der Konstante NOTICE am Anfang des Skripts. NOTICE = null blendet den Hinweis aus. Übersetzungen: Skript "I18N" vor dem Hauptskript. -->
+<div class="topline" id="topline">
+  <div class="wrap">
+    <aside class="notice" id="notice" aria-label="Hinweis der Praxis" data-ia="aria-label:a.notice" hidden><span class="tag" id="noticeTag"></span><p id="noticeText"></p><a id="offerBack" href="../angebot/#entwuerfe">Entwürfe vergleichen</a></aside>
+    <nav class="lang" id="lang" aria-label="Sprache" data-ia="aria-label:a.lang">
+      <a href="?lang=de" hreflang="de-CH" lang="de-CH" data-l="de" aria-label="Deutsch" title="Deutsch">DE</a>
+      <a href="?lang=en" hreflang="en" lang="en" data-l="en" aria-label="English" title="English">EN</a>
+      <a href="?lang=fr" hreflang="fr-CH" lang="fr-CH" data-l="fr" aria-label="Français" title="Français">FR</a>
+      <a href="?lang=it" hreflang="it-CH" lang="it-CH" data-l="it" aria-label="Italiano" title="Italiano">IT</a>
+    </nav>
+  </div>
+</div>
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Praxen Buchgrindel, Startseite">
+    <a class="brand" href="#" aria-label="Praxen Buchgrindel, Startseite" data-ia="aria-label:a.home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 Q11 1.5 21 12 Q11 22.5 3 12Z" fill="currentColor"/><path d="M3 12H21" stroke="var(--paper)" stroke-width="1" opacity=".55"/></svg>
       Praxen Buchgrindel
     </a>
-    <nav aria-label="Hauptnavigation">
-      <a href="#aerzte">Ärzte</a>
-      <a href="#leistungen">Leistungen</a>
-      <a href="#zeiten">Sprechstunden</a>
-      <a href="#rezept">Rezept anfragen</a>
-      <a href="#anfahrt">Anfahrt</a>
+    <nav aria-label="Hauptnavigation" data-ia="aria-label:a.mainnav">
+      <a href="#aerzte" data-i="nav.docs">Ärzte</a>
+      <a href="#leistungen" data-i="nav.serv">Leistungen</a>
+      <a href="#zeiten" data-i="nav.hours">Sprechstunden</a>
+      <a href="#rezept" data-i="nav.rx">Rezept anfragen</a>
+      <a href="#anfahrt" data-i="nav.way">Anfahrt</a>
     </nav>
     <a class="tel" href="tel:+41434880355">043 488 03 55</a>
   </div>
@@ -353,65 +377,65 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 
 <main id="inhalt">
 <section class="hero" id="hero">
-  <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: Blick über das Zürcher Oberland mit Bachtel, Pfäffikersee und Buchen im Vordergrund"></svg>
+  <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: Blick über das Zürcher Oberland mit Bachtel, Pfäffikersee und Buchen im Vordergrund" data-ia="aria-label:a.scene"></svg>
   <div class="wrap">
-    <h1>Ihre Hausarztpraxis <em>in Wetzikon</em></h1>
-    <p class="sub">Persönliche Beratung zu Ihren Gesundheitsfragen. Bei uns steht der Mensch mit seinen Beschwerden im Vordergrund – wir begleiten Sie bestmöglich.</p>
+    <h1 data-i="h1">Ihre Hausarztpraxis <em>in Wetzikon</em></h1>
+    <p class="sub" data-i="sub">Persönliche Beratung zu Ihren Gesundheitsfragen. Bei uns steht der Mensch mit seinen Beschwerden im Vordergrund – wir begleiten Sie bestmöglich.</p>
     <div class="call">
       <div>
-        <small>Termine telefonisch</small>
+        <small data-i="call">Termine telefonisch</small>
         <a class="big" href="tel:+41434880355">043 488 03 55</a>
       </div>
-      <p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText">Sprechstunden siehe unten</span></p>
+      <p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText" data-i="status0">Sprechstunden siehe unten</span></p>
     </div>
   </div>
-  <div class="demo" role="group" aria-label="Demo-Schalter, nur im Entwurf: Tageszeit der Illustration" title="Nur im Entwurf sichtbar. Auf der Live-Seite folgt das Licht der Uhrzeit.">
-    <b>Demo</b><span>Licht testen</span>
-    <button type="button" data-ph="dawn">Morgen</button>
-    <button type="button" data-ph="day">Tag</button>
-    <button type="button" data-ph="dusk">Abend</button>
-    <button type="button" data-ph="night">Nacht</button>
+  <div class="demo" role="group" aria-label="Demo-Schalter, nur im Entwurf: Tageszeit der Illustration" title="Nur im Entwurf sichtbar. Auf der Live-Seite folgt das Licht der Uhrzeit." data-ia="aria-label:a.demo|title:t.demo">
+    <b data-i="demo.b">Demo</b><span data-i="demo.s">Licht testen</span>
+    <button type="button" data-ph="dawn" data-i="demo.dawn">Morgen</button>
+    <button type="button" data-ph="day" data-i="demo.day">Tag</button>
+    <button type="button" data-ph="dusk" data-i="demo.dusk">Abend</button>
+    <button type="button" data-ph="night" data-i="demo.night">Nacht</button>
   </div>
 </section>
 
 <section class="docs" id="aerzte">
   <div class="wrap">
     <div class="card">
-      <h2>Ihre Ärzte</h2>
+      <h2 data-i="docs.h">Ihre Ärzte</h2>
       <div class="duo">
         <div class="doc">
-          <figure><img src="antonescu-desk.jpg" width="600" height="600" alt="Porträt von Dr. Stefan Tudor Antonescu"></figure>
+          <figure><img src="antonescu-desk.jpg" width="600" height="600" alt="Porträt von Dr. Stefan Tudor Antonescu" data-ia="alt:alt.antonescu"></figure>
           <div class="t">Dr. med. (RO)</div>
           <h3>Stefan Tudor Antonescu</h3>
-          <ul><li>Praktischer Arzt FMH</li><li>Facharzt für Chirurgie FMH</li></ul>
+          <ul><li data-i="t.gpM">Praktischer Arzt FMH</li><li data-i="t.surg">Facharzt für Chirurgie FMH</li></ul>
         </div>
         <div class="doc">
-          <figure><img src="lazar-desk.jpg" width="460" height="460" alt="Porträt von Dr. Patricia Lazar"></figure>
+          <figure><img src="lazar-desk.jpg" width="460" height="460" alt="Porträt von Dr. Patricia Lazar" data-ia="alt:alt.lazar"></figure>
           <div class="t">Dr. med. (RO)</div>
           <h3>Patricia Lazar</h3>
-          <ul><li>Praktische Ärztin FMH</li><li>Fachärztin für Anästhesiologie FMH</li></ul>
+          <ul><li data-i="t.gpF">Praktische Ärztin FMH</li><li data-i="t.anaesth">Fachärztin für Anästhesiologie FMH</li></ul>
         </div>
       </div>
     </div>
     <div class="intro">
-      <h2>Zwei Hausärzte mit Facharzttitel</h2>
-      <p class="sub-m">Persönliche Beratung zu Ihren Gesundheitsfragen. Bei uns steht der Mensch mit seinen Beschwerden im Vordergrund – wir begleiten Sie bestmöglich.</p>
-      <p>Die Praxis wurde 2000 im Wetziker Quartier Robenhausen gegründet. Seit dem 1. April 2020 steht sie unter der Leitung von Dr. Lazar und Dr. Antonescu. Beide sind Hausärzte und bringen zusätzlich ihr Fachgebiet mit: Chirurgie und Anästhesiologie.</p>
+      <h2 data-i="intro.h">Zwei Hausärzte mit Facharzttitel</h2>
+      <p class="sub-m" data-i="sub">Persönliche Beratung zu Ihren Gesundheitsfragen. Bei uns steht der Mensch mit seinen Beschwerden im Vordergrund – wir begleiten Sie bestmöglich.</p>
+      <p data-i="intro.p">Die Praxis wurde 2000 im Wetziker Quartier Robenhausen gegründet. Seit dem 1. April 2020 steht sie unter der Leitung von Dr. Lazar und Dr. Antonescu. Beide sind Hausärzte und bringen zusätzlich ihr Fachgebiet mit: Chirurgie und Anästhesiologie.</p>
       <ul class="facts">
-        <li><b>Chirurgie &amp; Anästhesie</b>Chirurgie FMH und Anästhesiologie FMH unter einem Dach.</li>
-        <li><b>Röntgen im Haus</b>Digitale Röntgen­untersuchungen direkt in der Praxis.</li>
-        <li><b>Hausbesuche</b>Hausbesuche gehören zu unserem Angebot.</li>
+        <li data-i="fact1"><b>Chirurgie &amp; Anästhesie</b>Chirurgie FMH und Anästhesiologie FMH unter einem Dach.</li>
+        <li data-i="fact2"><b>Röntgen im Haus</b>Digitale Röntgen­untersuchungen direkt in der Praxis.</li>
+        <li data-i="fact3"><b>Hausbesuche</b>Hausbesuche gehören zu unserem Angebot.</li>
       </ul>
     </div>
   </div>
   <div class="wrap know">
-    <h2>Gut zu wissen</h2>
-    <!-- Vier offene Angaben: Antwort der Praxis einsetzen und die Klasse "tbd" entfernen. -->
+    <h2 data-i="know.h">Gut zu wissen</h2>
+    <!-- Vier offene Angaben: Antwort der Praxis einsetzen und die Klasse "tbd" entfernen (und die Übersetzungen im Skript I18N nachführen). -->
     <dl>
-      <div><dt>Neue Patienten</dt><dd class="tbd">Angabe folgt</dd></div>
-      <div><dt>Sprachen</dt><dd class="tbd">Angabe folgt</dd></div>
-      <div><dt>Versicherungsmodelle</dt><dd class="tbd">Angabe folgt</dd></div>
-      <div><dt>E-Mail</dt><dd><a href="mailto:info@praxen-buchgrindel.ch">info@praxen-buchgrindel.ch</a></dd></div>
+      <div><dt data-i="know.new">Neue Patienten</dt><dd class="tbd" data-i="know.tbd">Angabe folgt</dd></div>
+      <div><dt data-i="know.lang">Sprachen</dt><dd class="tbd" data-i="know.tbd">Angabe folgt</dd></div>
+      <div><dt data-i="know.ins">Versicherungsmodelle</dt><dd class="tbd" data-i="know.tbd">Angabe folgt</dd></div>
+      <div><dt data-i="know.mail">E-Mail</dt><dd><a href="mailto:info@praxen-buchgrindel.ch">info@praxen-buchgrindel.ch</a></dd></div>
     </dl>
   </div>
 </section>
@@ -421,37 +445,37 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 <section class="serv" id="leistungen">
   <div class="wrap">
     <div class="head">
-      <h2>Abklären, behandeln, begleiten</h2>
+      <h2 data-i="serv.h">Abklären, behandeln, begleiten</h2>
     </div>
     <div class="groups">
       <div class="group">
-        <h3>Abklärung &amp; Diagnostik</h3>
+        <h3 data-i="g.diag">Abklärung &amp; Diagnostik</h3>
         <ul>
-          <li>Laboruntersuchungen</li>
-          <li>EKG</li>
-          <li>Sonographie<small>Ultraschall</small></li>
-          <li>Duplexsonographie<small>Abklärung von Venen- und Arterienerkrankungen</small></li>
-          <li>Digitale Röntgenuntersuchungen</li>
-          <li>Schlafapnoe-Abklärungen</li>
+          <li data-i="s.lab">Laboruntersuchungen</li>
+          <li data-i="s.ecg">EKG</li>
+          <li data-i="s.sono">Sonographie<small>Ultraschall</small></li>
+          <li data-i="s.duplex">Duplexsonographie<small>Abklärung von Venen- und Arterienerkrankungen</small></li>
+          <li data-i="s.xray">Digitale Röntgenuntersuchungen</li>
+          <li data-i="s.apnoea">Schlafapnoe-Abklärungen</li>
         </ul>
       </div>
       <div class="group">
-        <h3>Behandlung</h3>
+        <h3 data-i="g.treat">Behandlung</h3>
         <ul>
-          <li>Impfungen</li>
-          <li>Infusionen</li>
-          <li>Chronische Wundbehandlung</li>
-          <li>Kleine operative Eingriffe</li>
-          <li>Ozontherapie<small>Infiltration und Eigenbluttherapie</small></li>
-          <li>Medikamentenabgabe</li>
+          <li data-i="s.vacc">Impfungen</li>
+          <li data-i="s.inf">Infusionen</li>
+          <li data-i="s.wound">Chronische Wundbehandlung</li>
+          <li data-i="s.minor">Kleine operative Eingriffe</li>
+          <li data-i="s.ozone">Ozontherapie<small>Infiltration und Eigenbluttherapie</small></li>
+          <li data-i="s.meds">Medikamentenabgabe</li>
         </ul>
       </div>
       <div class="group">
-        <h3>Abklärungen &amp; Hausbesuche</h3>
+        <h3 data-i="g.home">Abklärungen &amp; Hausbesuche</h3>
         <ul>
-          <li>Präoperative, anästhesiologische Abklärungen</li>
-          <li>Verkehrsmedizinische Untersuchungen<small>Gruppe 1 und 2</small></li>
-          <li>Hausbesuche</li>
+          <li data-i="s.preop">Präoperative, anästhesiologische Abklärungen</li>
+          <li data-i="s.traffic">Verkehrsmedizinische Untersuchungen<small>Gruppe 1 und 2</small></li>
+          <li data-i="s.visits">Hausbesuche</li>
         </ul>
       </div>
     </div>
@@ -462,19 +486,19 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 
 <section class="hours" id="zeiten">
   <div class="wrap">
-    <h2 id="hoursHead">Wann wir für Sie da sind</h2>
+    <h2 id="hoursHead" data-i="hours.h">Wann wir für Sie da sind</h2>
     <div class="hgrid">
       <div>
-        <svg class="arc" id="arc" viewBox="0 0 600 340" role="img" aria-label="Tagesbogen der Öffnungszeiten"></svg>
+        <svg class="arc" id="arc" viewBox="0 0 600 340" role="img" aria-label="Tagesbogen der Öffnungszeiten" data-ia="aria-label:a.arc"></svg>
       </div>
       <div>
-        <table class="week" id="week" aria-label="Öffnungszeiten der Woche"><tbody></tbody></table>
-        <p class="hnote">Termine telefonisch unter <a class="num" href="tel:+41434880355">043 488 03 55</a>. Samstag: Termine nach Vereinbarung.</p>
+        <table class="week" id="week" aria-label="Öffnungszeiten der Woche" data-ia="aria-label:a.week"><tbody></tbody></table>
+        <p class="hnote"><span data-i="hnote1">Termine telefonisch unter</span> <a class="num" href="tel:+41434880355">043 488 03 55</a><span data-i="hnote2">. Samstag: Termine nach Vereinbarung.</span></p>
         <div class="sos" id="notfall">
-          <p>Medizinischer Notfall ausserhalb der Öffnungszeiten</p>
+          <p data-i="sos1">Medizinischer Notfall ausserhalb der Öffnungszeiten</p>
           <a class="n1" href="tel:0800336655">0800 33 66 55</a>
           <hr>
-          <p>Lebensbedrohlicher Notfall</p>
+          <p data-i="sos2">Lebensbedrohlicher Notfall</p>
           <a class="n2" href="tel:144">144</a>
         </div>
       </div>
@@ -485,21 +509,21 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 <svg class="ridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background:var(--mist)"><path fill="#EEF3F0" d="M0,56V28C100,14 230,38 380,22C520,8 640,34 790,26C940,18 1060,40 1200,24C1310,12 1390,26 1440,18V56Z"/></svg>
 
 <section class="rx" id="rezept">
-  <div class="wrap"><div><h2>Wiederholungsrezept</h2><p>Sie sind bereits bei uns in Behandlung und benötigen ein von uns verschriebenes Medikament erneut? Rufen Sie uns während der Sprechstunden an.</p><p><a href="tel:+41434880355">Praxis anrufen · 043 488 03 55</a></p></div></div>
+  <div class="wrap"><div><h2 data-i="rx.h">Wiederholungsrezept</h2><p data-i="rx.p">Sie sind bereits bei uns in Behandlung und benötigen ein von uns verschriebenes Medikament erneut? Rufen Sie uns während der Sprechstunden an.</p><p><a href="tel:+41434880355"><span data-i="rx.call">Praxis anrufen</span> · 043 488 03 55</a></p></div></div>
 </section>
 
 <svg class="ridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background:var(--paper)"><path fill="#1F4D43" d="M0,56V34C90,30 150,16 230,12C300,10 360,30 470,34C600,38 700,22 820,20C940,18 1010,36 1120,38C1240,40 1350,20 1440,10V56Z"/></svg>
 
 <section class="way" id="anfahrt">
   <div class="wrap">
-    <h2>Anfahrt: im Oberland und am See</h2>
-    <svg class="section-svg" id="sect" viewBox="0 0 1200 250" role="img" aria-label="Schematischer Schnitt vom Bachtel über Wetzikon und den Pfannenstiel zum Zürichsee nach Oberrieden">
+    <h2 data-i="way.h">Anfahrt: im Oberland und am See</h2>
+    <svg class="section-svg" id="sect" viewBox="0 0 1200 250" role="img" aria-label="Schematischer Schnitt vom Bachtel über Wetzikon und den Pfannenstiel zum Zürichsee nach Oberrieden" data-ia="aria-label:a.sect">
       <g id="sectArt"></g>
       <g class="fit" data-px="11" text-anchor="middle">
         <text class="geo" x="170" y="24">BACHTEL</text>
         <text x="392" y="108" style="fill:#fff">WETZIKON</text>
         <text class="geo" x="640" y="72">PFANNENSTIEL</text>
-        <text x="900" y="238" style="fill:#0F2A2A">ZÜRICHSEE</text>
+        <text x="900" y="238" style="fill:#0F2A2A" data-i="sect.lake">ZÜRICHSEE</text>
         <text x="1014" y="132" style="fill:#fff">OBERRIEDEN</text>
       </g>
     </svg>
@@ -509,22 +533,22 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
         <div>
           <h3>Praxen Buchgrindel</h3>
           <p>Buchgrindelstrasse 12<br>8620 Wetzikon<br><a class="num" href="tel:+41434880355">043 488 03 55</a> · <a href="mailto:info@praxen-buchgrindel.ch">info@praxen-buchgrindel.ch</a></p>
-          <p class="mailnote">Aus Datenschutzgründen geben wir per E-Mail keine medizinischen Auskünfte. Bitte rufen Sie uns an.</p>
-          <ul class="reach" aria-label="Anfahrt">
-            <li><b>Bus</b><span>Linien 852 und 853 ab Bahnhof Wetzikon, Haltestelle Buchgrindel</span></li>
-            <li><b>Parkieren</b><span>Kostenlose Parkplätze inklusive Rollstuhlplatz, beschriftet «Besucher Arzt».</span></li>
+          <p class="mailnote" data-i="mailnote">Aus Datenschutzgründen geben wir per E-Mail keine medizinischen Auskünfte. Bitte rufen Sie uns an.</p>
+          <ul class="reach" aria-label="Anfahrt" data-ia="aria-label:a.reach">
+            <li><b>Bus</b><span data-i="reach.bus">Linien 852 und 853 ab Bahnhof Wetzikon, Haltestelle Buchgrindel</span></li>
+            <li><b data-i="reach.parkL">Parkieren</b><span data-i="reach.park">Kostenlose Parkplätze inklusive Rollstuhlplatz, beschriftet «Besucher Arzt».</span></li>
           </ul>
           <div class="links">
-            <a class="go" href="https://www.google.com/maps/dir/?api=1&destination=Buchgrindelstrasse+12,+8620+Wetzikon" rel="noopener">Route planen →</a>
-            <a class="quiet" href="https://www.google.com/maps/search/?api=1&query=Buchgrindelstrasse+12+8620+Wetzikon" rel="noopener">Standort auf Google Maps ansehen</a>
+            <a class="go" href="https://www.google.com/maps/dir/?api=1&destination=Buchgrindelstrasse+12,+8620+Wetzikon" rel="noopener" data-i="route">Route planen →</a>
+            <a class="quiet" href="https://www.google.com/maps/search/?api=1&query=Buchgrindelstrasse+12+8620+Wetzikon" rel="noopener" data-i="gmaps">Standort auf Google Maps ansehen</a>
           </div>
         </div>
       </div>
       <div>
         <div class="map" id="map">
-          <div class="load"><button type="button" id="mapBtn">Karte laden</button><small>Beim Laden wird eine Verbindung zu Google Maps hergestellt.</small></div>
+          <div class="load"><button type="button" id="mapBtn" data-i="map.btn">Karte laden</button><small data-i="map.note">Beim Laden wird eine Verbindung zu Google Maps hergestellt.</small></div>
         </div>
-        <p class="mapcap" id="mapCap">Karte von Google Maps.</p>
+        <p class="mapcap" id="mapCap" data-i="map.cap">Karte von Google Maps.</p>
       </div>
     </div>
     <div class="sister">
@@ -532,8 +556,8 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
         <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#E09A45" stroke-width="1.5"/><circle cx="17" cy="17" r="8" fill="#E09A45"/></svg>
         <div>
           <h3>Hausarztpraxis Dr. medic. (RO) Lazar, Oberrieden</h3>
-          <p>Unsere Schwesterpraxis am Zürichsee: Dr. Lazar führt auch die Hausarztpraxis in Oberrieden.</p>
-          <a class="go" href="../oberrieden-a/index.html">Zum Entwurf der Website für Oberrieden →</a>
+          <p data-i="sis.p">Unsere Schwesterpraxis am Zürichsee: Dr. Lazar führt auch die Hausarztpraxis in Oberrieden.</p>
+          <a class="go" href="../oberrieden-a/index.html" data-sib data-i="sis.go">Zum Entwurf der Website für Oberrieden →</a>
         </div>
       </div>
     </div>
@@ -544,41 +568,285 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 <footer>
   <div class="wrap">
     <span>© Praxen Buchgrindel, Wetzikon</span>
-    <span>Impressum (folgt zur Aufschaltung)</span>
-    <span>Datenschutz (folgt zur Aufschaltung)</span>
-    <span>Diese Website setzt selbst keine Cookies. Die Karte stammt von Google Maps.</span>
-    <span class="draft">Entwurf</span>
+    <span data-i="f.imp">Impressum (folgt zur Aufschaltung)</span>
+    <span data-i="f.priv">Datenschutz (folgt zur Aufschaltung)</span>
+    <span data-i="f.cookies">Diese Website setzt selbst keine Cookies. Die Karte stammt von Google Maps.</span>
+    <span class="draft" data-i="f.draft">Entwurf</span>
   </div>
 </footer>
 
-<nav class="bar" aria-label="Schnellzugriff">
-  <a href="tel:+41434880355">Anrufen</a>
-  <a href="#zeiten">Zeiten</a>
-  <a href="https://www.google.com/maps/dir/?api=1&destination=Buchgrindelstrasse+12,+8620+Wetzikon" rel="noopener">Route</a>
-  <a href="#notfall">Notfall</a>
+<nav class="bar" aria-label="Schnellzugriff" data-ia="aria-label:a.bar">
+  <a href="tel:+41434880355" data-i="bar.call">Anrufen</a>
+  <a href="#zeiten" data-i="bar.hours">Zeiten</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Buchgrindelstrasse+12,+8620+Wetzikon" rel="noopener" data-i="bar.route">Route</a>
+  <a href="#notfall" data-i="bar.sos">Notfall</a>
 </nav>
 
+<script>
+/* ================= languages (DE · EN · FR · IT) =================
+   German is the source and stays in the HTML. Elements with data-i="key" get their innerHTML from D[lang][key];
+   data-ia="attr:key|attr:key" does the same for attributes. Texts built by the page script come from R[lang].
+   Choice: ?lang=de|en|fr|it, else ?offer=en means English, else the last choice (localStorage), else German. */
+var I18N = (function(){
+"use strict";
+var LANGS=["de","en","fr","it"], HTML_LANG={de:"de-CH",en:"en",fr:"fr-CH",it:"it-CH"};
+var q=new URLSearchParams(location.search), offerEn=q.get("offer")==="en";
+function remember(l){ try{ localStorage.setItem("lang",l); }catch(e){} }
+function recall(){ try{ return localStorage.getItem("lang"); }catch(e){ return null; } }
+var lang=q.get("lang");
+if(LANGS.indexOf(lang)>=0) remember(lang);
+else{ lang = offerEn ? "en" : recall(); if(LANGS.indexOf(lang)<0) lang="de"; }
+
+var D={
+en:{
+"head.title":"GP practice in Wetzikon – Praxen Buchgrindel, Dr. Antonescu and Dr. Lazar",
+"head.desc":"Praxen Buchgrindel, your GP practice in Wetzikon: Dr. Stefan Antonescu and Dr. Patricia Lazar. Laboratory, ECG, ultrasound, digital X-ray, vaccinations and home visits. Appointments by phone on 043 488 03 55.",
+"skip":"Skip to content","a.notice":"Notice from the practice","a.lang":"Language","a.home":"Praxen Buchgrindel, home page","a.mainnav":"Main navigation",
+"nav.docs":"Doctors","nav.serv":"Services","nav.hours":"Hours","nav.rx":"Prescriptions","nav.way":"Directions",
+"a.scene":"Illustration: view across the Zurich Oberland with the Bachtel, Lake Pfäffikon and beech trees in the foreground",
+"h1":"Your GP practice <em>in Wetzikon</em>",
+"sub":"Personal advice on your health questions. With us, you and your complaints come first – and we support you as best we can.",
+"call":"Appointments by phone","status0":"Consultation hours below",
+"a.demo":"Demo switch, draft only: time of day in the illustration","t.demo":"Visible in the draft only. On the live site, the light follows the time of day.",
+"demo.b":"Demo","demo.s":"Test the light","demo.dawn":"Morning","demo.day":"Day","demo.dusk":"Evening","demo.night":"Night",
+"docs.h":"Your doctors","alt.antonescu":"Portrait of Dr. Stefan Tudor Antonescu","alt.lazar":"Portrait of Dr. Patricia Lazar",
+"t.gpM":"General Practitioner FMH","t.gpF":"General Practitioner FMH","t.surg":"Specialist in Surgery FMH","t.anaesth":"Specialist in Anaesthesiology FMH",
+"intro.h":"Two family doctors with specialist titles",
+"intro.p":"The practice was founded in 2000 in Robenhausen, a district of Wetzikon. Since 1 April 2020 it has been run by Dr. Lazar and Dr. Antonescu. Both are family doctors, and each also brings a specialty: surgery and anaesthesiology.",
+"fact1":"<b>Surgery &amp; anaesthesia</b>Surgery FMH and anaesthesiology FMH under one roof.",
+"fact2":"<b>X-rays on site</b>Digital X-ray examinations right here in the practice.",
+"fact3":"<b>Home visits</b>Home visits are part of what we offer.",
+"know.h":"Good to know","know.new":"New patients","know.lang":"Languages","know.ins":"Insurance models","know.mail":"E-mail","know.tbd":"Details to follow",
+"serv.h":"Assess, treat, support",
+"g.diag":"Assessment &amp; diagnostics","s.lab":"Laboratory tests","s.ecg":"ECG","s.sono":"Sonography<small>Ultrasound</small>",
+"s.duplex":"Duplex ultrasound<small>Assessment of venous and arterial disease</small>","s.xray":"Digital X-rays","s.apnoea":"Sleep apnoea assessments",
+"g.treat":"Treatment","s.vacc":"Vaccinations","s.inf":"Infusions","s.wound":"Chronic wound care","s.minor":"Minor surgical procedures",
+"s.ozone":"Ozone therapy<small>Infiltration and autologous blood therapy</small>","s.meds":"Dispensing of medicines",
+"g.home":"Assessments &amp; home visits","s.preop":"Pre-operative anaesthesia assessments","s.traffic":"Fitness-to-drive examinations<small>Groups 1 and 2</small>","s.visits":"Home visits",
+"hours.h":"When we are here for you","a.arc":"Opening hours over the day","a.week":"Opening hours for the week",
+"hnote1":"Appointments by phone on","hnote2":". Saturday: appointments by arrangement.",
+"sos1":"Medical emergency outside opening hours","sos2":"Life-threatening emergency",
+"rx.h":"Repeat prescription","rx.p":"Already a patient of ours and need a medicine we prescribed again? Call us during consultation hours.","rx.call":"Call the practice",
+"way.h":"Getting here: in the Oberland and by the lake",
+"a.sect":"Schematic cross-section from the Bachtel via Wetzikon and the Pfannenstiel to Lake Zurich and Oberrieden","sect.lake":"LAKE ZURICH",
+"mailnote":"For data protection reasons, we do not give medical information by e-mail. Please call us.",
+"a.reach":"Getting here","reach.bus":"Lines 852 and 853 from Wetzikon station, Buchgrindel stop","reach.parkL":"Parking",
+"reach.park":"Free parking, including a space for wheelchair users, signed “Besucher Arzt”.",
+"route":"Plan your route →","gmaps":"View location on Google Maps",
+"map.btn":"Load map","map.note":"Loading the map connects to Google Maps.","map.cap":"Map from Google Maps.",
+"sis.p":"Our sister practice on Lake Zurich: Dr. Lazar also runs the family practice in Oberrieden.","sis.go":"To the draft website for Oberrieden →",
+"f.imp":"Legal notice (to follow at launch)","f.priv":"Privacy policy (to follow at launch)","f.cookies":"This website sets no cookies of its own. The map comes from Google Maps.","f.draft":"Draft",
+"a.bar":"Quick access","bar.call":"Call","bar.hours":"Hours","bar.route":"Route","bar.sos":"Emergency",
+"offer":"Compare designs"
+},
+fr:{
+"head.title":"Cabinet médical à Wetzikon – Praxen Buchgrindel, Dr. Antonescu et Dr. Lazar",
+"head.desc":"Praxen Buchgrindel, votre cabinet médical à Wetzikon : Dr. Stefan Antonescu et Dr. Patricia Lazar. Laboratoire, ECG, échographie, radiographie numérique, vaccinations et visites à domicile. Rendez-vous par téléphone au 043 488 03 55.",
+"skip":"Aller au contenu","a.notice":"Avis du cabinet","a.lang":"Langue","a.home":"Praxen Buchgrindel, page d’accueil","a.mainnav":"Navigation principale",
+"nav.docs":"Médecins","nav.serv":"Prestations","nav.hours":"Horaires","nav.rx":"Ordonnances","nav.way":"Accès",
+"a.scene":"Illustration : vue sur l’Oberland zurichois avec le Bachtel, le lac de Pfäffikon et des hêtres au premier plan",
+"h1":"Votre cabinet médical <em>à Wetzikon</em>",
+"sub":"Des conseils personnalisés pour vos questions de santé. Chez nous, la personne et ses troubles passent avant tout – nous vous accompagnons au mieux.",
+"call":"Rendez-vous par téléphone","status0":"Horaires de consultation ci-dessous",
+"a.demo":"Sélecteur de démonstration, uniquement dans le projet : moment de la journée de l’illustration","t.demo":"Visible uniquement dans le projet. Sur le site en ligne, la lumière suit l’heure de la journée.",
+"demo.b":"Démo","demo.s":"Tester la lumière","demo.dawn":"Matin","demo.day":"Jour","demo.dusk":"Soir","demo.night":"Nuit",
+"docs.h":"Vos médecins","alt.antonescu":"Portrait du Dr. Stefan Tudor Antonescu","alt.lazar":"Portrait de la Dr. Patricia Lazar",
+"t.gpM":"Médecin praticien FMH","t.gpF":"Médecin praticienne FMH","t.surg":"Spécialiste en chirurgie FMH","t.anaesth":"Spécialiste en anesthésiologie FMH",
+"intro.h":"Deux médecins de famille avec titre de spécialiste",
+"intro.p":"Le cabinet a été fondé en 2000 dans le quartier de Robenhausen, à Wetzikon. Depuis le 1er avril 2020, il est dirigé par la Dr. Lazar et le Dr. Antonescu. Tous deux sont médecins de famille et apportent en plus leur spécialité : la chirurgie et l’anesthésiologie.",
+"fact1":"<b>Chirurgie &amp; anesthésie</b>Chirurgie FMH et anesthésiologie FMH sous un même toit.",
+"fact2":"<b>Radiologie sur place</b>Radiographies numériques directement au cabinet.",
+"fact3":"<b>Visites à domicile</b>Les visites à domicile font partie de nos prestations.",
+"know.h":"Bon à savoir","know.new":"Nouveaux patients","know.lang":"Langues","know.ins":"Modèles d’assurance","know.mail":"E-mail","know.tbd":"Information à venir",
+"serv.h":"Examiner, traiter, accompagner",
+"g.diag":"Examens &amp; diagnostic","s.lab":"Analyses de laboratoire","s.ecg":"ECG","s.sono":"Échographie<small>Ultrasons</small>",
+"s.duplex":"Écho-Doppler<small>Examen des maladies veineuses et artérielles</small>","s.xray":"Radiographies numériques","s.apnoea":"Examens de l’apnée du sommeil",
+"g.treat":"Traitements","s.vacc":"Vaccinations","s.inf":"Perfusions","s.wound":"Traitement des plaies chroniques","s.minor":"Petites interventions chirurgicales",
+"s.ozone":"Ozonothérapie<small>Infiltration et autohémothérapie</small>","s.meds":"Remise de médicaments",
+"g.home":"Bilans &amp; visites à domicile","s.preop":"Bilans préopératoires et anesthésiologiques","s.traffic":"Examens de médecine du trafic<small>Groupes 1 et 2</small>","s.visits":"Visites à domicile",
+"hours.h":"Quand nous sommes là pour vous","a.arc":"Heures d’ouverture au fil de la journée","a.week":"Heures d’ouverture de la semaine",
+"hnote1":"Rendez-vous par téléphone au","hnote2":". Samedi : sur rendez-vous.",
+"sos1":"Urgence médicale en dehors des heures d’ouverture","sos2":"Urgence vitale",
+"rx.h":"Renouvellement d’ordonnance","rx.p":"Vous êtes déjà suivi chez nous et avez de nouveau besoin d’un médicament que nous vous avons prescrit ? Appelez-nous pendant les heures de consultation.","rx.call":"Appeler le cabinet",
+"way.h":"Accès : dans l’Oberland et au bord du lac",
+"a.sect":"Coupe schématique du Bachtel à Oberrieden, par Wetzikon, le Pfannenstiel et le lac de Zurich","sect.lake":"LAC DE ZURICH",
+"mailnote":"Pour des raisons de protection des données, nous ne donnons aucun renseignement médical par e-mail. Merci de nous appeler.",
+"a.reach":"Accès","reach.bus":"Lignes 852 et 853 depuis la gare de Wetzikon, arrêt Buchgrindel","reach.parkL":"Parking",
+"reach.park":"Places de parc gratuites, dont une place pour fauteuil roulant, signalées « Besucher Arzt ».",
+"route":"Planifier l’itinéraire →","gmaps":"Voir l’emplacement sur Google Maps",
+"map.btn":"Charger la carte","map.note":"Le chargement établit une connexion avec Google Maps.","map.cap":"Carte de Google Maps.",
+"sis.p":"Notre cabinet partenaire au bord du lac de Zurich : la Dr. Lazar dirige aussi le cabinet de médecine de famille d’Oberrieden.","sis.go":"Vers le projet de site pour Oberrieden →",
+"f.imp":"Mentions légales (à venir lors de la mise en ligne)","f.priv":"Protection des données (à venir lors de la mise en ligne)","f.cookies":"Ce site ne dépose lui-même aucun cookie. La carte provient de Google Maps.","f.draft":"Projet",
+"a.bar":"Accès rapide","bar.call":"Appeler","bar.hours":"Horaires","bar.route":"Itinéraire","bar.sos":"Urgence",
+"offer":"Comparer les projets"
+},
+it:{
+"head.title":"Studio medico a Wetzikon – Praxen Buchgrindel, Dr. Antonescu e Dr. Lazar",
+"head.desc":"Praxen Buchgrindel, il vostro studio medico a Wetzikon: Dr. Stefan Antonescu e Dr. Patricia Lazar. Laboratorio, ECG, ecografia, radiografia digitale, vaccinazioni e visite a domicilio. Appuntamenti per telefono al numero 043 488 03 55.",
+"skip":"Vai al contenuto","a.notice":"Avviso dello studio","a.lang":"Lingua","a.home":"Praxen Buchgrindel, pagina iniziale","a.mainnav":"Navigazione principale",
+"nav.docs":"Medici","nav.serv":"Prestazioni","nav.hours":"Orari","nav.rx":"Ricette","nav.way":"Come arrivare",
+"a.scene":"Illustrazione: vista sull’Oberland zurighese con il Bachtel, il lago di Pfäffikon e faggi in primo piano",
+"h1":"Il vostro studio medico <em>a Wetzikon</em>",
+"sub":"Consulenza personale per le vostre domande sulla salute. Da noi al centro c’è la persona con i suoi disturbi – vi accompagniamo nel miglior modo possibile.",
+"call":"Appuntamenti per telefono","status0":"Orari di consultazione qui sotto",
+"a.demo":"Selettore demo, solo nella bozza: momento della giornata nell’illustrazione","t.demo":"Visibile solo nella bozza. Sul sito pubblicato la luce segue l’ora del giorno.",
+"demo.b":"Demo","demo.s":"Prova la luce","demo.dawn":"Mattino","demo.day":"Giorno","demo.dusk":"Sera","demo.night":"Notte",
+"docs.h":"I vostri medici","alt.antonescu":"Ritratto del Dr. Stefan Tudor Antonescu","alt.lazar":"Ritratto della Dr. Patricia Lazar",
+"t.gpM":"Medico generico FMH","t.gpF":"Medica generica FMH","t.surg":"Specialista in chirurgia FMH","t.anaesth":"Specialista in anestesiologia FMH",
+"intro.h":"Due medici di famiglia con titolo di specialista",
+"intro.p":"Lo studio è stato fondato nel 2000 nel quartiere di Robenhausen, a Wetzikon. Dal 1° aprile 2020 è diretto dalla Dr. Lazar e dal Dr. Antonescu. Entrambi sono medici di famiglia e portano in più la propria specializzazione: chirurgia e anestesiologia.",
+"fact1":"<b>Chirurgia &amp; anestesia</b>Chirurgia FMH e anestesiologia FMH sotto lo stesso tetto.",
+"fact2":"<b>Radiologia in sede</b>Radiografie digitali direttamente in studio.",
+"fact3":"<b>Visite a domicilio</b>Le visite a domicilio fanno parte della nostra offerta.",
+"know.h":"Buono a sapersi","know.new":"Nuovi pazienti","know.lang":"Lingue","know.ins":"Modelli assicurativi","know.mail":"E-mail","know.tbd":"Informazione in arrivo",
+"serv.h":"Accertare, curare, accompagnare",
+"g.diag":"Accertamenti &amp; diagnostica","s.lab":"Analisi di laboratorio","s.ecg":"ECG","s.sono":"Ecografia<small>Ultrasuoni</small>",
+"s.duplex":"Ecografia Doppler<small>Accertamento delle malattie venose e arteriose</small>","s.xray":"Radiografie digitali","s.apnoea":"Accertamenti dell’apnea del sonno",
+"g.treat":"Trattamenti","s.vacc":"Vaccinazioni","s.inf":"Infusioni","s.wound":"Cura delle ferite croniche","s.minor":"Piccoli interventi chirurgici",
+"s.ozone":"Ozonoterapia<small>Infiltrazione e autoemoterapia</small>","s.meds":"Dispensazione di medicamenti",
+"g.home":"Valutazioni &amp; visite a domicilio","s.preop":"Valutazioni preoperatorie anestesiologiche","s.traffic":"Esami di medicina del traffico<small>Gruppi 1 e 2</small>","s.visits":"Visite a domicilio",
+"hours.h":"Quando siamo qui per voi","a.arc":"Arco della giornata con gli orari d’apertura","a.week":"Orari d’apertura della settimana",
+"hnote1":"Appuntamenti per telefono al numero","hnote2":". Sabato: su appuntamento.",
+"sos1":"Emergenza medica fuori dagli orari d’apertura","sos2":"Emergenza con pericolo di vita",
+"rx.h":"Rinnovo della ricetta","rx.p":"Siete già in cura da noi e avete di nuovo bisogno di un medicamento che vi abbiamo prescritto? Chiamateci durante gli orari di consultazione.","rx.call":"Chiamare lo studio",
+"way.h":"Come arrivare: nell’Oberland e sul lago",
+"a.sect":"Sezione schematica dal Bachtel a Oberrieden, passando per Wetzikon, il Pfannenstiel e il lago di Zurigo","sect.lake":"LAGO DI ZURIGO",
+"mailnote":"Per motivi di protezione dei dati non diamo informazioni mediche per e-mail. Vi preghiamo di telefonarci.",
+"a.reach":"Come arrivare","reach.bus":"Linee 852 e 853 dalla stazione di Wetzikon, fermata Buchgrindel","reach.parkL":"Posteggio",
+"reach.park":"Posteggi gratuiti, compreso un posto per sedie a rotelle, contrassegnati «Besucher Arzt».",
+"route":"Pianifica il percorso →","gmaps":"Vedi la posizione su Google Maps",
+"map.btn":"Carica la mappa","map.note":"Caricando la mappa ci si collega a Google Maps.","map.cap":"Mappa di Google Maps.",
+"sis.p":"Il nostro studio gemello sul lago di Zurigo: la Dr. Lazar dirige anche lo studio medico di famiglia di Oberrieden.","sis.go":"Alla bozza del sito per Oberrieden →",
+"f.imp":"Note legali (seguiranno alla pubblicazione)","f.priv":"Protezione dei dati (seguirà alla pubblicazione)","f.cookies":"Questo sito non imposta cookie propri. La mappa proviene da Google Maps.","f.draft":"Bozza",
+"a.bar":"Accesso rapido","bar.call":"Chiama","bar.hours":"Orari","bar.route":"Percorso","bar.sos":"Emergenza",
+"offer":"Confronta le bozze"
+}
+};
+
+/* texts the page script builds at runtime (opening status, hours table, arc, map) */
+function dot(m){ return Math.floor(m/60)+"."+("0"+m%60).slice(-2); }
+function hfr(m){ return Math.floor(m/60)+"h"+("0"+m%60).slice(-2); }
+var R={
+de:{days:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"], time:dot,
+  clock:function(m){ return dot(m)+" Uhr"; }, on:function(d){ return "am "+this.days[d]; }, at:function(m){ return "ab "+this.clock(m); }, tomorrow:"morgen",
+  open:function(m){ return "<b>Jetzt geöffnet</b> bis "+this.clock(m); }, lunch:function(m){ return "<b>Mittagspause</b> – wieder geöffnet ab "+this.clock(m); },
+  later:function(m){ return "<b>Geschlossen</b> – heute geöffnet ab "+this.clock(m); }, appt:function(n){ return "<b>Heute nur nach Vereinbarung</b> – Sprechstunde wieder "+n; },
+  closed:function(n){ return "<b>Geschlossen</b> – "+n+" wieder geöffnet"; },
+  lOpen:"jetzt geöffnet", lLunch:"Mittagspause", lClosed:"geschlossen", lAppt:"nach Vereinbarung", apptLong:"Termine nach Vereinbarung",
+  sos:"Notfall ausserhalb der Öffnungszeiten: ", practice:"Praxis", h6:"6 Uhr", h20:"20 Uhr", today:"heute",
+  mapTitle:function(a){ return "Google Maps: "+a; }, mapCap:"Karte von Google Maps."},
+en:{days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], time:dot,
+  clock:dot, on:function(d){ return "on "+this.days[d]; }, at:function(m){ return "at "+this.clock(m); }, tomorrow:"tomorrow",
+  open:function(m){ return "<b>Open now</b> until "+this.clock(m); }, lunch:function(m){ return "<b>Lunch break</b> – open again at "+this.clock(m); },
+  later:function(m){ return "<b>Closed</b> – opens today at "+this.clock(m); }, appt:function(n){ return "<b>Today by appointment only</b> – regular hours again "+n; },
+  closed:function(n){ return "<b>Closed</b> – open again "+n; },
+  lOpen:"open now", lLunch:"lunch break", lClosed:"closed", lAppt:"by appointment", apptLong:"By appointment",
+  sos:"Emergency outside opening hours: ", practice:"Practice", h6:"6.00", h20:"20.00", today:"today",
+  mapTitle:function(a){ return "Map: "+a+" (Google Maps)"; }, mapCap:"Map from Google Maps."},
+fr:{days:["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"], time:hfr,
+  clock:hfr, on:function(d){ return this.days[d].toLowerCase(); }, at:function(m){ return "à "+this.clock(m); }, tomorrow:"demain",
+  open:function(m){ return "<b>Ouvert</b> jusqu’à "+this.clock(m); }, lunch:function(m){ return "<b>Pause de midi</b> – réouverture à "+this.clock(m); },
+  later:function(m){ return "<b>Fermé</b> – ouverture aujourd’hui à "+this.clock(m); }, appt:function(n){ return "<b>Aujourd’hui uniquement sur rendez-vous</b> – consultations à nouveau "+n; },
+  closed:function(n){ return "<b>Fermé</b> – réouverture "+n; },
+  lOpen:"ouvert", lLunch:"pause de midi", lClosed:"fermé", lAppt:"sur rendez-vous", apptLong:"Sur rendez-vous",
+  sos:"Urgence en dehors des heures d’ouverture : ", practice:"Cabinet", h6:"6h", h20:"20h", today:"aujourd’hui",
+  mapTitle:function(a){ return "Carte : "+a+" (Google Maps)"; }, mapCap:"Carte de Google Maps."},
+it:{days:["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"], time:dot,
+  clock:dot, on:function(d){ return this.days[d].toLowerCase(); }, at:function(m){ return "alle "+this.clock(m); }, tomorrow:"domani",
+  open:function(m){ return "<b>Aperto ora</b> fino alle "+this.clock(m); }, lunch:function(m){ return "<b>Pausa pranzo</b> – riapre alle "+this.clock(m); },
+  later:function(m){ return "<b>Chiuso</b> – oggi apre alle "+this.clock(m); }, appt:function(n){ return "<b>Oggi solo su appuntamento</b> – consultazioni di nuovo "+n; },
+  closed:function(n){ return "<b>Chiuso</b> – riapre "+n; },
+  lOpen:"aperto ora", lLunch:"pausa pranzo", lClosed:"chiuso", lAppt:"su appuntamento", apptLong:"Su appuntamento",
+  sos:"Emergenza fuori orario: ", practice:"Studio", h6:"ore 6", h20:"ore 20", today:"oggi",
+  mapTitle:function(a){ return "Mappa: "+a+" (Google Maps)"; }, mapCap:"Mappa di Google Maps."}
+};
+
+/* German originals, read once from the page */
+var els=[].slice.call(document.querySelectorAll("[data-i]"));
+els.forEach(function(e){ e._de=e.innerHTML; });
+var aels=[].slice.call(document.querySelectorAll("[data-ia]"));
+aels.forEach(function(e){ e._de={}; e.getAttribute("data-ia").split("|").forEach(function(p){ var a=p.split(":")[0]; e._de[a]=e.getAttribute(a); }); });
+var meta=document.querySelector('meta[name="description"]'), deHead={title:document.title, desc:meta.getAttribute("content")};
+var back=document.getElementById("offerBack"), deBack={href:back.getAttribute("href"), text:back.textContent};
+var sibs=[].slice.call(document.querySelectorAll("a[data-sib]"));
+sibs.forEach(function(a){ a._base=a.getAttribute("href").split("?")[0]; });
+var picker=document.getElementById("lang"), topline=document.getElementById("topline"), notice=document.getElementById("notice");
+var hooks=[];
+
+function tx(k, de){ if(lang==="de") return de; var v=D[lang][k]; if(v==null){ console.warn("i18n: no "+lang+" text for "+k); return de; } return v; }
+function urlFor(l){ var p=new URLSearchParams(location.search); p.set("lang",l); return "?"+p.toString()+location.hash; }
+function apply(){
+  document.documentElement.lang=HTML_LANG[lang];
+  els.forEach(function(e){ var v=tx(e.getAttribute("data-i"), e._de); if(e.innerHTML!==v) e.innerHTML=v; });
+  aels.forEach(function(e){ e.getAttribute("data-ia").split("|").forEach(function(p){ var a=p.split(":"); e.setAttribute(a[0], tx(a[1], e._de[a[0]])); }); });
+  document.title=tx("head.title", deHead.title);
+  meta.setAttribute("content", tx("head.desc", deHead.desc));
+  [].forEach.call(picker.querySelectorAll("a[data-l]"), function(a){
+    var l=a.getAttribute("data-l"); a.setAttribute("href", urlFor(l));
+    if(l===lang) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current");
+  });
+  /* links to the sister demo carry the language (and ?offer=en, as before) */
+  sibs.forEach(function(a){ var p=new URLSearchParams(); if(offerEn) p.set("offer","en"); p.set("lang",lang); a.setAttribute("href", a._base+"?"+p.toString()); });
+  /* "Entwürfe vergleichen": with ?offer=en always the English offer (unchanged behaviour); otherwise in the page language */
+  if(offerEn){ back.href="../angebot/en.html#entwuerfe"; back.textContent="Compare designs"; }
+  else{ back.setAttribute("href", lang==="en" ? "../angebot/en.html#entwuerfe" : deBack.href); back.textContent=tx("offer", deBack.text); }
+  hooks.forEach(function(f){ f(); });
+}
+function set(l){
+  if(LANGS.indexOf(l)<0 || l===lang) return;
+  lang=l; remember(l);
+  try{ history.replaceState(null,"",urlFor(l)); }catch(e){}
+  apply();
+}
+picker.addEventListener("click",function(ev){
+  var a=ev.target.closest&&ev.target.closest("a[data-l]"); if(!a) return;
+  ev.preventDefault(); set(a.getAttribute("data-l"));
+});
+/* phones: the picker moves into the header row (right of the practice name); from 481px it sits in the top line */
+var phone=matchMedia("(max-width:480px)"), head=document.querySelector(".top .wrap");
+function place(){
+  if(phone.matches){ if(picker.parentNode!==head) head.appendChild(picker); }
+  else if(picker.parentNode!==topline.firstElementChild) topline.firstElementChild.appendChild(picker);
+  topline.hidden = notice.hidden && picker.parentNode!==topline.firstElementChild;
+}
+phone.addEventListener("change",function(){ place(); dispatchEvent(new Event("resize")); });
+place(); apply();
+return {
+  get lang(){ return lang; },
+  r:function(){ return R[lang]; },
+  pick:function(v){ return (v && typeof v==="object") ? (v[lang]!=null ? v[lang] : v.de) : v; },
+  onChange:function(f){ hooks.push(f); },
+  place:place
+};
+})();
+</script>
 <script>
 (function(){
 "use strict";
 
 /* ================= notice banner =================
    One constant. Set NOTICE = null to hide the banner.
-   text: the notice (a phone number in it becomes a tel: link). tag: small label, "" for none. */
+   text: the notice (a phone number in it becomes a tel: link). tag: small label, "" for none.
+   Each may be one string (shown in every language) or one per language {de:"…", en:"…", fr:"…", it:"…"};
+   a language left out shows the German text. */
 var NOTICE = {
-  text: "So könnte Ihr Ferienhinweis aussehen.",
-  tag: "Beispiel"
+  text: {de:"So könnte Ihr Ferienhinweis aussehen.", en:"This is how your holiday notice could look.", fr:"Voici à quoi pourrait ressembler votre avis de vacances.", it:"Ecco come potrebbe apparire il vostro avviso di vacanza."},
+  tag: {de:"Beispiel", en:"Example", fr:"Exemple", it:"Esempio"}
 };
 (function(){
-  var box=document.getElementById("notice");
-  function size(){ document.documentElement.style.setProperty("--nh",(box.hidden?0:box.offsetHeight)+"px"); }
-  if(NOTICE && NOTICE.text){
-    var safe=NOTICE.text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    document.getElementById("noticeText").innerHTML=safe.replace(/0\d{2,3}(?: \d{2,3}){2,3}/g,function(n){ var d=n.replace(/ /g,""); return '<a href="tel:'+(d.indexOf("0800")===0?d:"+41"+d.slice(1))+'">'+n+'</a>'; });
-    document.getElementById("noticeTag").textContent=NOTICE.tag||"";
-    box.hidden=false;
+  var box=document.getElementById("notice"), line=document.getElementById("topline");
+  function size(){ document.documentElement.style.setProperty("--nh",(line.hidden?0:line.offsetHeight)+"px"); }
+  function render(){
+    var text=NOTICE && I18N.pick(NOTICE.text);
+    if(text){
+      var safe=text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      document.getElementById("noticeText").innerHTML=safe.replace(/0\d{2,3}(?: \d{2,3}){2,3}/g,function(n){ var d=n.replace(/ /g,""); return '<a href="tel:'+(d.indexOf("0800")===0?d:"+41"+d.slice(1))+'">'+n+'</a>'; });
+      document.getElementById("noticeTag").textContent=I18N.pick(NOTICE.tag)||"";
+      box.hidden=false;
+    }
+    I18N.place(); size();
   }
-  size(); addEventListener("resize",size);
+  render(); I18N.onChange(render); addEventListener("resize",size);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(size);
 })();
 
@@ -597,24 +865,25 @@ function zurich(){
   var d = {Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6}[o.weekday];
   return {day:d, min:(+o.hour%24)*60 + +o.minute};
 }
-var DAYS = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+/* day names, times and status texts come from I18N.r() in the current language; times stay 24-hour */
 var H = [ [[480,720],[780,1050]], [[480,720],[780,1080]], [[480,780]], [[480,720],[780,1050]], [[480,720],[780,960]], [], [] ];
-function fmt(m){ return Math.floor(m/60) + "." + ("0"+m%60).slice(-2); }
-var SOS = '<span class="sos-line">Notfall ausserhalb der Öffnungszeiten: <a href="tel:0800336655">0800 33 66 55</a></span>';
+function T(){ return I18N.r(); }
+function fmt(m){ return T().time(m); }
+function sos(){ return '<span class="sos-line">'+T().sos+'<a href="tel:0800336655">0800 33 66 55</a></span>'; }
 function nextOpen(z){
-  for(var k=1;k<=7;k++){ var d=(z.day+k)%7; if(H[d].length) return (k===1?"morgen":"am "+DAYS[d])+" ab "+fmt(H[d][0][0])+"\u00a0Uhr"; }
+  for(var k=1;k<=7;k++){ var d=(z.day+k)%7; if(H[d].length) return (k===1?T().tomorrow:T().on(d))+" "+T().at(H[d][0][0]); }
 }
 function status(){
-  var z = zurich(), today = H[z.day], i;
+  var z = zurich(), today = H[z.day], i, t=T();
   for(i=0;i<today.length;i++){
-    if(z.min>=today[i][0] && z.min<today[i][1]) return {open:true, label:"jetzt geöffnet", text:"<b>Jetzt geöffnet</b> bis "+fmt(today[i][1])+"\u00a0Uhr", z:z};
+    if(z.min>=today[i][0] && z.min<today[i][1]) return {open:true, label:t.lOpen, text:t.open(today[i][1]), z:z};
   }
   for(i=0;i<today.length;i++){
-    if(z.min<today[i][0]) return {open:false, label:i>0?"Mittagspause":"geschlossen",
-      text:(i>0 ? "<b>Mittagspause</b> – wieder geöffnet ab " : "<b>Geschlossen</b> – heute geöffnet ab ")+fmt(today[i][0])+"\u00a0Uhr"+SOS, z:z};
+    if(z.min<today[i][0]) return {open:false, label:i>0?t.lLunch:t.lClosed,
+      text:(i>0 ? t.lunch(today[i][0]) : t.later(today[i][0]))+sos(), z:z};
   }
-  if(z.day===5) return {open:false, label:"nach Vereinbarung", text:"<b>Heute nur nach Vereinbarung</b> – Sprechstunde wieder "+nextOpen(z)+SOS, z:z};
-  return {open:false, label:"geschlossen", text:"<b>Geschlossen</b> – "+nextOpen(z)+" wieder geöffnet"+SOS, z:z};
+  if(z.day===5) return {open:false, label:t.lAppt, text:t.appt(nextOpen(z))+sos(), z:z};
+  return {open:false, label:t.lClosed, text:t.closed(nextOpen(z))+sos(), z:z};
 }
 
 /* ================= palettes ================= */
@@ -804,7 +1073,7 @@ function paint(){
   orb.setAttribute("cx",ox); orb.setAttribute("cy",oy); orb.setAttribute("r",ph==="night"?30:36);
   cut.setAttribute("cx",ox+14); cut.setAttribute("cy",oy-9); cut.setAttribute("r",27);
   document.querySelectorAll(".pw").forEach(function(w){ w.setAttribute("fill", st.open ? "#FFD46B" : (ph==="night"?"#0B1730":"#3B4B49")); });
-  document.getElementById("sceneLabel").textContent = "Praxis – "+st.label;
+  document.getElementById("sceneLabel").textContent = T().practice+" – "+st.label;
   document.getElementById("statusText").innerHTML = st.text;
   document.getElementById("status").classList.toggle("is-open", st.open);
   document.querySelectorAll(".demo button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.ph===ph); });
@@ -827,26 +1096,26 @@ function drawArc(d, z){
       s+='<text x="'+f1(p[0])+'" y="'+f1(p[1]+5)+'" font-size="15" font-weight="500" text-anchor="'+(p[0]<270?"end":p[0]>330?"start":(i?"start":"end"))+'">'+fmt(m)+'</text>'; });
   });
   if(d===z.day && z.min>=360 && z.min<=1200){ var n=pt(z.min,236); s+='<circle cx="'+f1(n[0])+'" cy="'+f1(n[1])+'" r="15" fill="#F2B632" stroke="#EEF3F0" stroke-width="4"/>'; }
-  s+='<text x="300" y="222" font-size="34" font-weight="500" text-anchor="middle" letter-spacing="-.5">'+DAYS[d]+'</text>';
-  var line = H[d].length ? H[d].map(function(b){return fmt(b[0])+"–"+fmt(b[1])}).join("  ·  ") : (d===5?"Termine nach Vereinbarung":"geschlossen");
+  s+='<text x="300" y="222" font-size="34" font-weight="500" text-anchor="middle" letter-spacing="-.5">'+T().days[d]+'</text>';
+  var line = H[d].length ? H[d].map(function(b){return fmt(b[0])+"–"+fmt(b[1])}).join("  ·  ") : (d===5?T().apptLong:T().lClosed);
   s+='<text x="300" y="256" font-size="17" text-anchor="middle" fill-opacity=".8">'+line+'</text>';
-  s+='<text x="40" y="324" font-size="13" fill-opacity=".85">6 Uhr</text><text x="560" y="324" font-size="13" text-anchor="end" fill-opacity=".85">20 Uhr</text><text x="300" y="324" font-size="13" text-anchor="middle" fill-opacity=".85">'+(d===z.day?"heute":"")+'</text>';
-  arc.innerHTML=s;
+  s+='<text x="40" y="324" font-size="13" fill-opacity=".85">'+T().h6+'</text><text x="560" y="324" font-size="13" text-anchor="end" fill-opacity=".85">'+T().h20+'</text><text x="300" y="324" font-size="13" text-anchor="middle" fill-opacity=".85">'+(d===z.day?T().today:"")+'</text>';
+  arc.innerHTML=s; sel=d;
   tb.querySelectorAll("tr").forEach(function(r,i){ r.classList.toggle("sel",i===d); });
 }
 function buildWeek(z){
   var s="";
   for(var d=0;d<7;d++){
-    var v = H[d].length ? H[d].map(function(b){return fmt(b[0])+"–"+fmt(b[1])}).join(" · ") : (d===5?'<span class="muted">nach Vereinbarung</span>':'<span class="muted">geschlossen</span>');
-    s+='<tr tabindex="0" data-d="'+d+'"'+(d===z.day?' class="today"':'')+'><th scope="row">'+DAYS[d]+'</th><td>'+v+'</td></tr>';
+    var v = H[d].length ? H[d].map(function(b){return fmt(b[0])+"–"+fmt(b[1])}).join(" · ") : (d===5?'<span class="muted">'+T().lAppt+'</span>':'<span class="muted">'+T().lClosed+'</span>');
+    s+='<tr tabindex="0" data-d="'+d+'"'+(d===z.day?' class="today"':'')+'><th scope="row" data-today="'+T().today+'">'+T().days[d]+'</th><td>'+v+'</td></tr>';
   }
   tb.innerHTML=s;
   tb.querySelectorAll("tr").forEach(function(r){
     function go(){ drawArc(+r.dataset.d, zurich()); }
     r.addEventListener("mouseenter",go); r.addEventListener("focus",go); r.addEventListener("click",go);
   });
-  document.getElementById("week").addEventListener("mouseleave",function(){ drawArc(zurich().day, zurich()); });
 }
+document.getElementById("week").addEventListener("mouseleave",function(){ drawArc(zurich().day, zurich()); });
 
 /* ================= parallax ================= */
 var layers=[].slice.call(scene.querySelectorAll("[data-d]")), mx=0, sy=0, tick=false;
@@ -865,9 +1134,9 @@ if(!reduce && matchMedia("(pointer:fine)").matches){
  (document.getElementById("mapBtn")||document.createElement("b")).addEventListener("click",function(){
   var box=document.getElementById("map"), f=document.createElement("iframe");
   f.src="https://www.google.com/maps?q=Buchgrindelstrasse+12,+8620+Wetzikon&output=embed";
-  f.title="Google Maps: Buchgrindelstrasse 12, 8620 Wetzikon"; f.loading="lazy"; f.referrerPolicy="no-referrer"; f.tabIndex=0;
+  f.title=T().mapTitle("Buchgrindelstrasse 12, 8620 Wetzikon"); f.loading="lazy"; f.referrerPolicy="no-referrer"; f.tabIndex=0;
   box.innerHTML=""; box.appendChild(f); f.focus();
-  document.getElementById("mapCap").textContent="Karte von Google Maps.";
+  document.getElementById("mapCap").textContent=T().mapCap;
 });
 
 /* ================= go ================= */
@@ -875,16 +1144,13 @@ frame();
 var st=paint(); buildWeek(st.z); drawArc(st.z.day, st.z);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 setInterval(function(){ var s=paint(); drawArc(s.z.day,s.z); },60000);
+/* language switch: rebuild everything the script wrote */
+I18N.onChange(function(){
+  var s=paint(); buildWeek(s.z); drawArc(s.z.day, s.z); fit();
+  var f=document.querySelector("#map iframe"); if(f) f.title=T().mapTitle("Buchgrindelstrasse 12, 8620 Wetzikon");
+});
 })();
 </script>
-<script>
-if (new URLSearchParams(location.search).get('offer') === 'en') {
-  const back = document.getElementById('offerBack');
-  back.href = '../angebot/en.html#entwuerfe';
-  back.textContent = 'Compare designs';
-  document.querySelectorAll('a[href^="../"][href$="/index.html"]').forEach(link => {
-    link.search = '?offer=en';
-  });
-}
-</script></body>
+<!-- ?offer=en (link from the English offer): "Entwürfe vergleichen" points to the English offer and links to the sister
+     demo carry ?offer=en. Both are handled in the I18N script above, which also makes English the default language then. --></body>
 </html>
